@@ -78,10 +78,7 @@ void main() {
 
       result.match((err) => fail('Expected Right, got Left($err)'), (response) {
         expect(response.items, hasLength(1));
-        expect(
-          response.items.first.baseDateTime,
-          DateTime.utc(2026, 12, 24, 6, 0),
-        );
+        expect(response.items.first.baseDateTime, DateTime(2026, 12, 24, 6, 0));
         expect(response.items.first.weatherCategory, WeatherCategory.t1h);
         expect(response.items.first.numericValue, -1.5);
       });
@@ -153,11 +150,11 @@ void main() {
           expect(response.items, hasLength(1));
           expect(
             response.items.first.baseDateTime,
-            DateTime.utc(2026, 12, 24, 5, 0),
+            DateTime(2026, 12, 24, 5, 0),
           );
           expect(
             response.items.first.forecastDateTime,
-            DateTime.utc(2026, 12, 24, 6, 0),
+            DateTime(2026, 12, 24, 6, 0),
           );
           expect(response.items.first.nx, 55);
           expect(response.items.first.ny, 127);

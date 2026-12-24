@@ -72,25 +72,25 @@ abstract final class ShortTermDateTimeResolver {
 
   static DateTime _resolveNowcastKst(DateTime kst) {
     return kst.minute < 10
-        ? DateTime.utc(
+        ? DateTime(
             kst.year,
             kst.month,
             kst.day,
             kst.hour,
           ).subtract(const Duration(hours: 1))
-        : DateTime.utc(kst.year, kst.month, kst.day, kst.hour);
+        : DateTime(kst.year, kst.month, kst.day, kst.hour);
   }
 
   static DateTime _resolveUltraForecastKst(DateTime kst) {
     return kst.minute < 45
-        ? DateTime.utc(
+        ? DateTime(
             kst.year,
             kst.month,
             kst.day,
             kst.hour,
             30,
           ).subtract(const Duration(hours: 1))
-        : DateTime.utc(kst.year, kst.month, kst.day, kst.hour, 30);
+        : DateTime(kst.year, kst.month, kst.day, kst.hour, 30);
   }
 
   static DateTime _resolveShortTermKst(DateTime kst) {
@@ -98,8 +98,8 @@ abstract final class ShortTermDateTimeResolver {
     return switch (_shortTermReleaseHours
         .where((hour) => totalMinutes >= hour * 60 + 10)
         .lastOrNull) {
-      final hour? => DateTime.utc(kst.year, kst.month, kst.day, hour),
-      null => DateTime.utc(
+      final hour? => DateTime(kst.year, kst.month, kst.day, hour),
+      null => DateTime(
         kst.year,
         kst.month,
         kst.day,

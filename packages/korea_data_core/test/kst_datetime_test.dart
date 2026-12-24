@@ -13,14 +13,15 @@ void main() {
     });
 
     test('formats midnight as 0000 instead of 2400', () {
-      final kstMidnight = DateTime.utc(2026, 1, 1, 0, 5);
+      final kstMidnight = DateTime(2026, 1, 1, 0, 5);
       expect(KstDateTime.formatDate(kstMidnight), '20260101');
       expect(KstDateTime.formatTime(kstMidnight), '0005');
     });
 
     test('tryParse parses valid yyyyMMdd and HHmm', () {
       final parsed = KstDateTime.tryParse('20261224', '0500');
-      expect(parsed, DateTime.utc(2026, 12, 24, 5, 0));
+      expect(parsed, DateTime(2026, 12, 24, 5, 0));
+      expect(parsed?.isUtc, isFalse);
     });
 
     test('tryParse returns null on invalid input', () {

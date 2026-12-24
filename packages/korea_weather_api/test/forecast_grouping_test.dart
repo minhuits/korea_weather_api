@@ -3,9 +3,9 @@ import 'package:test/test.dart';
 
 void main() {
   group('ForecastGroup & Domain Helpers', () {
-    final baseTime = DateTime.utc(2026, 12, 24, 5, 0);
-    final fcst06 = DateTime.utc(2026, 12, 24, 6, 0);
-    final fcst07 = DateTime.utc(2026, 12, 24, 7, 0);
+    final baseTime = DateTime(2026, 12, 24, 5, 0);
+    final fcst06 = DateTime(2026, 12, 24, 6, 0);
+    final fcst07 = DateTime(2026, 12, 24, 7, 0);
 
     test(
       'groups ShortTermForecastItem chronologically and parses domain values',

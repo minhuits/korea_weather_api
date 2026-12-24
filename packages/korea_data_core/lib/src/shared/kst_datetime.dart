@@ -25,8 +25,7 @@ abstract final class KstDateTime {
   static String formatDateTime(DateTime kstDateTime) =>
       kstDateTime.toKmaDateTime();
 
-  /// Parses `yyyyMMdd` + `HHmm` strings into a KST [DateTime] (stored in UTC
-  /// fields for timezone-independent comparison).
+  /// Parses `yyyyMMdd` + `HHmm` strings into a KST [DateTime] (`DateTime.new`).
   static DateTime? tryParse(String date, String time) {
     if (date.length != 8 || time.length != 4) return null;
     return switch ((
@@ -36,7 +35,7 @@ abstract final class KstDateTime {
       int.tryParse(time.substring(0, 2)),
       int.tryParse(time.substring(2, 4)),
     )) {
-      (final y?, final m?, final d?, final h?, final min?) => DateTime.utc(
+      (final y?, final m?, final d?, final h?, final min?) => DateTime(
         y,
         m,
         d,
@@ -50,8 +49,20 @@ abstract final class KstDateTime {
 
 /// Functional pipeline extensions for KST conversion & KMA date/time formatting.
 extension KstDateTimeX on DateTime {
-  /// Converts this [DateTime] to KST (UTC+9) wall-clock fields.
-  DateTime toKst() => toUtc().add(KstDateTime.kstOffset);
+  /// Converts this [DateTime] to KST (UTC+9) as a standard `DateTime.new` instance.
+  DateTime toKst() {
+    final shifted = toUtc().add(KstDateTime.kstOffset);
+    return DateTime(
+      shifted.year,
+      shifted.month,
+      shifted.day,
+      shifted.hour,
+      shifted.minute,
+      shifted.second,
+      shifted.millisecond,
+      shifted.microsecond,
+    );
+  }
 
   /// Formats this KST [DateTime] as `yyyyMMdd`.
   String toKmaDate() =>

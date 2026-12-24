@@ -12,7 +12,7 @@ void main() {
         final resolved = ShortTermDateTimeResolver.resolveUltraShortNowcast(
           WeatherBaseTime.auto(kst(2026, 12, 24, 0, 9)),
         );
-        expect(resolved, DateTime.utc(2026, 12, 23, 23, 0));
+        expect(resolved, DateTime(2026, 12, 23, 23, 0));
       });
 
       test('uses 0000 at 00:10 KST (never 2400)', () {
@@ -28,7 +28,7 @@ void main() {
         final resolved = ShortTermDateTimeResolver.resolveUltraShortNowcast(
           WeatherBaseTime.auto(yesterday),
         );
-        expect(resolved, DateTime.utc(2025, 2, 28, 23, 0));
+        expect(resolved, DateTime(2025, 2, 28, 23, 0));
       });
     });
 
@@ -37,14 +37,14 @@ void main() {
         final resolved = ShortTermDateTimeResolver.resolveUltraShortForecast(
           WeatherBaseTime.auto(kst(2026, 12, 24, 0, 44)),
         );
-        expect(resolved, DateTime.utc(2026, 12, 23, 23, 30));
+        expect(resolved, DateTime(2026, 12, 23, 23, 30));
       });
 
       test('uses current hour HH30 at 00:45 KST', () {
         final resolved = ShortTermDateTimeResolver.resolveUltraShortForecast(
           WeatherBaseTime.auto(kst(2026, 12, 24, 0, 45)),
         );
-        expect(resolved, DateTime.utc(2026, 12, 24, 0, 30));
+        expect(resolved, DateTime(2026, 12, 24, 0, 30));
       });
     });
 
@@ -53,26 +53,26 @@ void main() {
         final resolved = ShortTermDateTimeResolver.resolveShortTermForecast(
           WeatherBaseTime.auto(kst(2026, 1, 1, 2, 9)),
         );
-        expect(resolved, DateTime.utc(2025, 12, 31, 23, 0));
+        expect(resolved, DateTime(2025, 12, 31, 23, 0));
       });
 
       test('snaps to 0200 at 02:10 KST', () {
         final resolved = ShortTermDateTimeResolver.resolveShortTermForecast(
           WeatherBaseTime.auto(kst(2026, 12, 24, 2, 10)),
         );
-        expect(resolved, DateTime.utc(2026, 12, 24, 2, 0));
+        expect(resolved, DateTime(2026, 12, 24, 2, 0));
       });
 
       test('snaps to 0500 at 07:59 KST and 2300 at 23:10 KST', () {
         final morning = ShortTermDateTimeResolver.resolveShortTermForecast(
           WeatherBaseTime.auto(kst(2026, 12, 24, 7, 59)),
         );
-        expect(morning, DateTime.utc(2026, 12, 24, 5, 0));
+        expect(morning, DateTime(2026, 12, 24, 5, 0));
 
         final lateNight = ShortTermDateTimeResolver.resolveShortTermForecast(
           WeatherBaseTime.auto(kst(2026, 12, 24, 23, 10)),
         );
-        expect(lateNight, DateTime.utc(2026, 12, 24, 23, 0));
+        expect(lateNight, DateTime(2026, 12, 24, 23, 0));
       });
     });
 
@@ -108,7 +108,7 @@ void main() {
         final resolved = ShortTermDateTimeResolver.resolveShortTermForecast(
           exact,
         );
-        expect(resolved, DateTime.utc(2026, 12, 20, 14, 0));
+        expect(resolved, DateTime(2026, 12, 20, 14, 0));
       });
     });
   });
