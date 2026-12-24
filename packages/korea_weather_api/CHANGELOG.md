@@ -4,6 +4,7 @@
 * **BREAKING**: Removed Flutter SDK dependency, `pretty_dio_logger`, `intl`, and global `WeatherHttpOverrides`. Upgraded HTTP layer to `dio` v5 + `error_guard_dio` via `KoreaDataHttpClient`.
 * **BREAKING**: Redesigned Public API around `KoreaWeatherClient` (`client.shortTerm.*`) returning `KoreaDataTask<KoreaDataResponse<T>>` (`fpdart` + `error_guard_fpdart`).
 * **FIX**: Fixed `ShortTermDateTimeResolver` to compute release times strictly from passed `DateTime` in KST (UTC+9), resolving historical date lookup (Issue #1), midnight `2400` formatting bug, and `ForecastVersion` `month - 30` bug.
+* **FEAT**: Added Mid-term Forecast (`MidFcstInfoService`) service namespace (`client.midTerm.*`): `getOutlook`, `getLandForecast`, `getTemperature`, `getSeaForecast` with `toDailyForecasts()` helpers and `MidTermDateTimeResolver` (`0600` / `1800`).
 * **FEAT**: Adopted 3-way separation of concerns: `dart_mappable` (models & `FlexibleIntHook`), `superclass` (merged API request DTOs), and `zard` (runtime schema validation).
 * **FEAT**: Added `KoreaLocation.fromLatLng` & `KoreaLocation.grid`, `WeatherBaseTime.auto` & `WeatherBaseTime.manual`, `KoreaDataException` with `KoreaDataErrorType` & `KoreaDataApiErrorCode` enums, `xml2json` unified JSON/XML parsing, and `ForecastGroup` domain helpers (`groupByForecastTime`).
 

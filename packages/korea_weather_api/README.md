@@ -1,12 +1,14 @@
 # korea_weather_api
 
-기상청 단기예보 (`VilageFcstInfoService_2.0`) 조회서비스 Open API를 Pure Dart 3로 연동하는 패키지입니다.  
+기상청 단기예보(`VilageFcstInfoService_2.0`) 및 중기예보(`MidFcstInfoService`) 조회서비스 Open API를 Pure Dart 3로 연동하는 패키지입니다.  
 Flutter(iOS, Android, Web, macOS, Windows, Linux)와 Dart 서버/CLI 모든 플랫폼에서 사용할 수 있습니다.
 
 ## 주요 특징 (v2.0.0)
 
 - **Pure Dart 3 패키지**: `flutter` SDK 및 `WeatherHttpOverrides`(전역 SSL 우회) 제거
-- **서비스 네임스페이스 API**: `client.shortTerm.*` (`getUltraShortNowcast`, `getUltraShortForecast`, `getShortTermForecast`, `getForecastVersion`)
+- **서비스 네임스페이스 API**:
+  - `client.shortTerm.*`: `getUltraShortNowcast`, `getUltraShortForecast`, `getShortTermForecast`, `getForecastVersion`
+  - `client.midTerm.*`: `getOutlook`, `getLandForecast`, `getTemperature`, `getSeaForecast`
 - **`fpdart` + `error_guard` 기반 에러 처리**: `KoreaDataTask<KoreaDataResponse<T>>` (`TaskEither`) 반환, `KoreaDataErrorType` / `KoreaDataApiErrorCode` enum 패턴 매칭
 - **JSON + XML 통합 파싱**: `DataType.json` / `DataType.xml` 선택 지원, 게이트웨이 XML 에러 자동 폴백
 - **정확한 KST 발표시각 보정**: 현재 시각뿐만 아니라 과거 날짜(어제 날씨 등)도 KST(UTC+9) 기준으로 자동 계산 + `WeatherBaseTime.exact(DateTime)` 수동 지정 지원 (요청·응답 모델 모두 `DateTime` 기반)

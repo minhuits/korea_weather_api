@@ -5,14 +5,14 @@ import 'package:korea_data_core/korea_data_core.dart'
         KoreaDataConfig,
         KoreaDataHttpClient,
         KoreaDataLogger;
-
-import 'package:korea_weather_api/src/index.dart' show ShortTermForecastService;
+import 'package:korea_weather_api/src/index.dart'
+    show MidTermForecastService, ShortTermForecastService;
 
 /// Top-level facade client for Korea Meteorological Administration (KMA) Open APIs.
 ///
 /// Access endpoints through service namespaces:
 /// - [shortTerm]: 단기예보 조회서비스 (`VilageFcstInfoService_2.0`)
-/// - *(Phase 2)* `midTerm`: 중기예보 조회서비스 (`MidFcstInfoService`)
+/// - [midTerm]: 중기예보 조회서비스 (`MidFcstInfoService`)
 final class KoreaWeatherClient {
   KoreaWeatherClient({
     required String serviceKey,
@@ -30,6 +30,12 @@ final class KoreaWeatherClient {
       defaultDataType: dataType,
       timeout: timeout,
     );
+    midTerm = MidTermForecastService(
+      serviceKey: serviceKey,
+      httpClient: _httpClient,
+      defaultDataType: dataType,
+      timeout: timeout,
+    );
   }
 
   final KoreaDataHttpClient _httpClient;
@@ -37,6 +43,9 @@ final class KoreaWeatherClient {
 
   /// 단기예보 조회서비스 (`VilageFcstInfoService_2.0`) service namespace.
   late final ShortTermForecastService shortTerm;
+
+  /// 중기예보 조회서비스 (`MidFcstInfoService`) service namespace.
+  late final MidTermForecastService midTerm;
 
   /// Releases the underlying HTTP client if owned by this instance.
   void close() {

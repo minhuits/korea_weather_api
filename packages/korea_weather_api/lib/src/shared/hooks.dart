@@ -10,9 +10,30 @@ final class FlexibleIntHook extends MappingHook {
   Object? beforeDecode(Object? value) => ResponseParser.coerceInt(value) ?? 0;
 }
 
+/// Nullable variant of [FlexibleIntHook] that preserves `null` when absent.
+final class FlexibleNullableIntHook extends MappingHook {
+  const FlexibleNullableIntHook();
+
+  @override
+  Object? beforeDecode(Object? value) => ResponseParser.coerceInt(value);
+}
+
+/// Nullable double [MappingHook] coercing JSON `num` and XML Parker `String` into `double?`.
+final class FlexibleNullableDoubleHook extends MappingHook {
+  const FlexibleNullableDoubleHook();
+
+  @override
+  Object? beforeDecode(Object? value) => switch (value) {
+    final double v => v,
+    final num v => v.toDouble(),
+    final String s => double.tryParse(s.trim()),
+    _ => null,
+  };
+}
+
 /// `dart_mappable` class-level [MappingHook] that combines KMA's separate
 /// `baseDate` + `baseTime` and `fcstDate` + `fcstTime` string fields into
-/// strongly-typed KST [DateTime] fields (`baseDateTime`, `forecastDateTime`).
+/// strongly-typed [DateTime] fields (`baseDateTime`, `forecastDateTime`).
 final class KmaDateTimeHook extends MappingHook {
   const KmaDateTimeHook();
 

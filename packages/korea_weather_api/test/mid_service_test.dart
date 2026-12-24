@@ -1,0 +1,287 @@
+import 'package:korea_weather_api/korea_weather_api.dart';
+import 'package:test/test.dart';
+
+final class _FakeHttpClient implements KoreaDataHttpClient {
+  _FakeHttpClient(this._handler);
+
+  final Future<KoreaDataHttpResponse> Function(Uri uri) _handler;
+  Uri? lastUri;
+
+  @override
+  Future<KoreaDataHttpResponse> get(
+    Uri uri, {
+    Map<String, String>? headers,
+    Duration? timeout,
+  }) {
+    lastUri = uri;
+    return _handler(uri);
+  }
+
+  @override
+  void close() {}
+}
+
+void main() {
+  group('MidTermForecastService', () {
+    test(
+      'fetches and parses MidOutlookItem JSON response (getMidFcst)',
+      () async {
+        final fakeHttp = _FakeHttpClient(
+          (_) async => KoreaDataHttpResponse.create(
+            statusCode: 200,
+            body: '''
+          {
+            "response": {
+              "header": {"resultCode": "00", "resultMsg": "NORMAL_SERVICE"},
+              "body": {
+                "dataType": "JSON",
+                "items": {
+                  "item": [
+                    {"wfSv": "○ (하늘상태) 이번 예보기간에는 전국이 대체로 맑겠습니다."}
+                  ]
+                },
+                "pageNo": 1,
+                "numOfRows": 10,
+                "totalCount": 1
+              }
+            }
+          }
+          ''',
+          ),
+        );
+
+        final client = KoreaWeatherClient(
+          serviceKey: 'test-key',
+          httpClient: fakeHttp,
+        );
+
+        final result = await client.midTerm
+            .getOutlook(
+              stnId: '108',
+              baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
+            )
+            .run();
+
+        expect(fakeHttp.lastUri?.path, KmaApiConfig.midTermOutlookPath);
+        expect(fakeHttp.lastUri?.queryParameters['stnId'], '108');
+        expect(fakeHttp.lastUri?.queryParameters['tmFc'], '202612240600');
+
+        result.match((err) => fail('Expected Right, got Left($err)'), (res) {
+          expect(res.items, hasLength(1));
+          expect(res.items.first.wfSv, contains('대체로 맑겠습니다'));
+        });
+      },
+    );
+
+    test(
+      'fetches and parses MidLandItem JSON and converts to daily forecasts',
+      () async {
+        final fakeHttp = _FakeHttpClient(
+          (_) async => KoreaDataHttpResponse.create(
+            statusCode: 200,
+            body: '''
+          {
+            "response": {
+              "header": {"resultCode": "00", "resultMsg": "NORMAL_SERVICE"},
+              "body": {
+                "dataType": "JSON",
+                "items": {
+                  "item": [
+                    {
+                      "regId": "11B00000",
+                      "rnSt4Am": 20,
+                      "rnSt4Pm": 30,
+                      "rnSt5Am": 10,
+                      "rnSt5Pm": 10,
+                      "rnSt6Am": 0,
+                      "rnSt6Pm": 0,
+                      "rnSt7Am": 20,
+                      "rnSt7Pm": 40,
+                      "rnSt8": 30,
+                      "rnSt9": 20,
+                      "rnSt10": 10,
+                      "wf4Am": "구름많음",
+                      "wf4Pm": "흐림",
+                      "wf8": "맑음"
+                    }
+                  ]
+                },
+                "pageNo": 1,
+                "numOfRows": 10,
+                "totalCount": 1
+              }
+            }
+          }
+          ''',
+          ),
+        );
+
+        final client = KoreaWeatherClient(
+          serviceKey: 'test-key',
+          httpClient: fakeHttp,
+        );
+
+        final result = await client.midTerm
+            .getLandForecast(
+              regId: '11B00000',
+              baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 18, 0)),
+            )
+            .run();
+
+        expect(fakeHttp.lastUri?.queryParameters['regId'], '11B00000');
+        expect(fakeHttp.lastUri?.queryParameters['tmFc'], '202612241800');
+
+        result.match((err) => fail('Expected Right, got Left($err)'), (res) {
+          final days = res.items.first.toDailyForecasts();
+          expect(days, hasLength(7)); // 4..10 (day 3 omitted when absent)
+          expect(days.first.dayOffset, 4);
+          expect(days.first.rainProbabilityAm, 20);
+          expect(days.first.weatherAm, '구름많음');
+          expect(days.last.dayOffset, 10);
+          expect(days.last.rainProbability, 10);
+        });
+      },
+    );
+
+    test(
+      'fetches and parses MidTemperatureItem XML (Parker int coercion)',
+      () async {
+        final fakeHttp = _FakeHttpClient(
+          (_) async => KoreaDataHttpResponse.create(
+            statusCode: 200,
+            body: '''
+          <?xml version="1.0" encoding="UTF-8"?>
+          <response>
+            <header>
+              <resultCode>00</resultCode>
+              <resultMsg>NORMAL_SERVICE</resultMsg>
+            </header>
+            <body>
+              <dataType>XML</dataType>
+              <items>
+                <item>
+                  <regId>11B10101</regId>
+                  <taMin4>-5</taMin4>
+                  <taMax4>3</taMax4>
+                  <taMin10>-2</taMin10>
+                  <taMax10>6</taMax10>
+                </item>
+              </items>
+              <pageNo>1</pageNo>
+              <numOfRows>10</numOfRows>
+              <totalCount>1</totalCount>
+            </body>
+          </response>
+          ''',
+          ),
+        );
+
+        final client = KoreaWeatherClient(
+          serviceKey: 'test-key',
+          dataType: DataType.xml,
+          httpClient: fakeHttp,
+        );
+
+        final result = await client.midTerm
+            .getTemperature(
+              regId: '11B10101',
+              baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
+            )
+            .run();
+
+        result.match((err) => fail('Expected Right, got Left($err)'), (res) {
+          final item = res.items.first;
+          expect(item.regId, '11B10101');
+          expect(item.taMin3, isNull);
+          expect(item.taMin4, -5);
+          expect(item.taMax4, 3);
+          final days = item.toDailyForecasts();
+          expect(days.first.dayOffset, 4);
+          expect(days.first.minTemperature, -5);
+          expect(days.last.maxTemperature, 6);
+        });
+      },
+    );
+
+    test(
+      'fetches and parses MidSeaItem XML (Parker double coercion)',
+      () async {
+        final fakeHttp = _FakeHttpClient(
+          (_) async => KoreaDataHttpResponse.create(
+            statusCode: 200,
+            body: '''
+          <?xml version="1.0" encoding="UTF-8"?>
+          <response>
+            <header>
+              <resultCode>00</resultCode>
+              <resultMsg>NORMAL_SERVICE</resultMsg>
+            </header>
+            <body>
+              <dataType>XML</dataType>
+              <items>
+                <item>
+                  <regId>12A20000</regId>
+                  <wf4Am>구름많음</wf4Am>
+                  <wh4AAm>1.0</wh4AAm>
+                  <wh4BAm>2.5</wh4BAm>
+                  <wh10A>0.5</wh10A>
+                  <wh10B>1.5</wh10B>
+                </item>
+              </items>
+              <pageNo>1</pageNo>
+              <numOfRows>10</numOfRows>
+              <totalCount>1</totalCount>
+            </body>
+          </response>
+          ''',
+          ),
+        );
+
+        final client = KoreaWeatherClient(
+          serviceKey: 'test-key',
+          dataType: DataType.xml,
+          httpClient: fakeHttp,
+        );
+
+        final result = await client.midTerm
+            .getSeaForecast(
+              regId: '12A20000',
+              baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
+            )
+            .run();
+
+        result.match((err) => fail('Expected Right, got Left($err)'), (res) {
+          final days = res.items.first.toDailyForecasts();
+          expect(days.first.waveMinAm, 1.0);
+          expect(days.first.waveMaxAm, 2.5);
+          expect(days.last.waveMax, 1.5);
+        });
+      },
+    );
+
+    test(
+      'returns Left(KoreaDataException.validation) on blank regId or stnId',
+      () async {
+        final client = KoreaWeatherClient(
+          serviceKey: 'test-key',
+          httpClient: _FakeHttpClient(
+            (_) async =>
+                KoreaDataHttpResponse.create(statusCode: 200, body: ''),
+          ),
+        );
+
+        final blankStn = await client.midTerm.getOutlook(stnId: '  ').run();
+        blankStn.match(
+          (err) => expect(err.type, KoreaDataErrorType.validation),
+          (_) => fail('Expected Left on blank stnId'),
+        );
+
+        final blankReg = await client.midTerm.getTemperature(regId: '').run();
+        blankReg.match(
+          (err) => expect(err.type, KoreaDataErrorType.validation),
+          (_) => fail('Expected Left on blank regId'),
+        );
+      },
+    );
+  });
+}
