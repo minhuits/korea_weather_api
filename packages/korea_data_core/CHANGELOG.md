@@ -1,3 +1,7 @@
+## 1.0.1
+
+* **DOCS**: Added detailed usage examples (`KoreaLocation`, `DataPortalDateTime`, `DataPortalGateway`) and `data.go.kr` API key issuance guide to README.
+
 ## 1.0.0
 
 * Initial release of `korea_data_core` shared Korean Public Data Portal (`apis.data.go.kr`) core package.

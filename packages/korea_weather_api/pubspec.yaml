@@ -1,5 +1,5 @@
 name: korea_weather_api
-version: 2.0.0
+version: 2.0.1
 description: Pure Dart client for Korea Meteorological Administration (KMA) Short-term & Mid-term Forecast Open APIs (기상청 단기예보·중기예보 조회서비스).
 repository: https://github.com/minhuits/korea_weather_api
 resolution: workspace

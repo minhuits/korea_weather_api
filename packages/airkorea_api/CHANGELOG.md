@@ -1,3 +1,7 @@
+## 1.0.1
+
+* **DOCS**: Added end-to-end 3-step location-to-air-quality usage examples, regional forecast examples, and `data.go.kr` API key issuance guide to README.
+
 ## 1.0.0
 
 * Initial release of `airkorea_api` built on `korea_data_core` (Pure Dart 3, FSD architecture).

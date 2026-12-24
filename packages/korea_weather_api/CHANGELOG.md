@@ -1,3 +1,7 @@
+## 2.0.1
+
+* **DOCS**: Added detailed short-term/mid-term usage examples, v1.x to v2.0.0 migration `diff` & mapping table, and `data.go.kr` API key issuance guide to README.
+
 ## 2.0.0
 
 * **BREAKING**: Migrated to Pure Dart 3 (`sdk: ^3.8.0`) within a Dart Pub Workspace monorepo (`korea_data_core`, `korea_weather_api`, `airkorea_api`).
