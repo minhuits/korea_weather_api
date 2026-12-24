@@ -3,6 +3,8 @@ library;
 
 export 'src/index.dart'
     show
+        CompactDateTime,
+        CompactDateTimeX,
         DataType,
         DioKoreaDataClient,
         GeoCoordinate,
@@ -22,8 +24,6 @@ export 'src/index.dart'
         KoreaDataResponse,
         KoreaDataTask,
         KoreaLocation,
-        KstDateTime,
-        KstDateTimeX,
         LambertConformalConic,
         PaginationInfo,
         PayloadDecoder,

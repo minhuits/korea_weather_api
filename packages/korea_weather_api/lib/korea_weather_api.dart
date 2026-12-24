@@ -3,6 +3,8 @@ library;
 
 export 'package:korea_data_core/korea_data_core.dart'
     show
+        CompactDateTime,
+        CompactDateTimeX,
         DataType,
         DioKoreaDataClient,
         GeoCoordinate,
@@ -21,8 +23,6 @@ export 'package:korea_data_core/korea_data_core.dart'
         KoreaDataResponse,
         KoreaDataTask,
         KoreaLocation,
-        KstDateTime,
-        KstDateTimeX,
         PaginationInfo,
         ResponseHeader,
         UriRedactionX;

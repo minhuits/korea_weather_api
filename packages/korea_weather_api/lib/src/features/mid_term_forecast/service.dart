@@ -72,23 +72,15 @@ final class MidTermForecastService {
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) {
-    final effectiveType = dataType ?? defaultDataType;
-    return _executor.execute(
-      path: KmaApiConfig.midTermLandPath,
-      dataType: effectiveType,
-      buildQuery: () => _requestBuilder
-          .buildRegion(
-            regId: regId,
-            baseTime: baseTime,
-            pageNo: pageNo,
-            numOfRows: numOfRows,
-            dataType: effectiveType,
-          )
-          .toQueryParameters(),
-      fromMap: MidLandItem.fromMap,
-    );
-  }
+  }) => _executeRegion(
+    path: KmaApiConfig.midTermLandPath,
+    regId: regId,
+    baseTime: baseTime,
+    pageNo: pageNo,
+    numOfRows: numOfRows,
+    dataType: dataType,
+    fromMap: MidLandItem.fromMap,
+  );
 
   /// 중기기온조회 (`getMidTa`).
   ///
@@ -99,23 +91,15 @@ final class MidTermForecastService {
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) {
-    final effectiveType = dataType ?? defaultDataType;
-    return _executor.execute(
-      path: KmaApiConfig.midTermTemperaturePath,
-      dataType: effectiveType,
-      buildQuery: () => _requestBuilder
-          .buildRegion(
-            regId: regId,
-            baseTime: baseTime,
-            pageNo: pageNo,
-            numOfRows: numOfRows,
-            dataType: effectiveType,
-          )
-          .toQueryParameters(),
-      fromMap: MidTemperatureItem.fromMap,
-    );
-  }
+  }) => _executeRegion(
+    path: KmaApiConfig.midTermTemperaturePath,
+    regId: regId,
+    baseTime: baseTime,
+    pageNo: pageNo,
+    numOfRows: numOfRows,
+    dataType: dataType,
+    fromMap: MidTemperatureItem.fromMap,
+  );
 
   /// 중기해상예보조회 (`getMidSeaFcst`).
   ///
@@ -126,10 +110,28 @@ final class MidTermForecastService {
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
+  }) => _executeRegion(
+    path: KmaApiConfig.midTermSeaPath,
+    regId: regId,
+    baseTime: baseTime,
+    pageNo: pageNo,
+    numOfRows: numOfRows,
+    dataType: dataType,
+    fromMap: MidSeaItem.fromMap,
+  );
+
+  KoreaDataTask<KoreaDataResponse<T>> _executeRegion<T>({
+    required String path,
+    required String regId,
+    required WeatherBaseTime? baseTime,
+    required int pageNo,
+    required int numOfRows,
+    required DataType? dataType,
+    required T Function(Map<String, dynamic> map) fromMap,
   }) {
     final effectiveType = dataType ?? defaultDataType;
     return _executor.execute(
-      path: KmaApiConfig.midTermSeaPath,
+      path: path,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder
           .buildRegion(
@@ -140,7 +142,7 @@ final class MidTermForecastService {
             dataType: effectiveType,
           )
           .toQueryParameters(),
-      fromMap: MidSeaItem.fromMap,
+      fromMap: fromMap,
     );
   }
 }

@@ -13,10 +13,16 @@ final class GridCoordinate {
       .min(1, message: 'ny must be >= 1')
       .max(253, message: 'ny must be <= 253');
 
+  /// Default Seoul City Hall grid X (`60`).
+  static const int seoulNx = 60;
+
+  /// Default Seoul City Hall grid Y (`127`).
+  static const int seoulNy = 127;
+
   /// Creates a `zard`-validated [GridCoordinate] (defaults to Seoul `60, 127`).
   ///
   /// Throws [KoreaDataException] (`KoreaDataErrorType.validation`) when out of KMA grid bounds.
-  factory GridCoordinate.validated({int nx = 60, int ny = 127}) {
+  factory GridCoordinate.validated({int nx = seoulNx, int ny = seoulNy}) {
     final nxResult = _nxSchema.safeParse(nx);
     if (!nxResult.success) {
       throw KoreaDataException.validation(
@@ -35,7 +41,8 @@ final class GridCoordinate {
   }
 
   /// Seoul City Hall grid coordinate (`nx: 60, ny: 127`).
-  factory GridCoordinate.seoul() => const GridCoordinate(nx: 60, ny: 127);
+  factory GridCoordinate.seoul() =>
+      const GridCoordinate(nx: seoulNx, ny: seoulNy);
 
   /// Grid X coordinate (`1`..`149`).
   final int nx;

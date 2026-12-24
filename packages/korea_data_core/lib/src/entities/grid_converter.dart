@@ -7,6 +7,12 @@ import 'package:korea_data_core/src/index.dart'
 /// Delegates mathematical projection to [LambertConformalConic] and handles
 /// KMA grid offset/rounding and domain validation.
 abstract final class GridConverter {
+  /// KMA grid cell rounding offset (`+1.5` before floor -> 1-indexed cell).
+  static const double _gridRoundingOffset = 1.5;
+
+  /// KMA grid 1-indexed origin offset subtracted during inverse projection.
+  static const double _gridOriginIndexOffset = 1.0;
+
   static final LambertConformalConic _kmaProjection = LambertConformalConic(
     earthRadiusKm: 6371.00877,
     gridSpacingKm: 5.0,
@@ -28,8 +34,8 @@ abstract final class GridConverter {
       longitude: longitude,
     );
     return GridCoordinate.validated(
-      nx: (x + 1.5).floor(),
-      ny: (y + 1.5).floor(),
+      nx: (x + _gridRoundingOffset).floor(),
+      ny: (y + _gridRoundingOffset).floor(),
     );
   }
 
@@ -40,8 +46,8 @@ abstract final class GridConverter {
   /// Converts a KMA [GridCoordinate] back into an approximate WGS84 [GeoCoordinate].
   static GeoCoordinate toGeo(GridCoordinate grid) {
     final (:latitude, :longitude) = _kmaProjection.inverse(
-      x: grid.nx - 1.0,
-      y: grid.ny - 1.0,
+      x: grid.nx - _gridOriginIndexOffset,
+      y: grid.ny - _gridOriginIndexOffset,
     );
     return GeoCoordinate.validated(latitude: latitude, longitude: longitude);
   }

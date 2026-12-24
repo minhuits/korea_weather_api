@@ -1,6 +1,6 @@
 /// Pure Dart compact `yyyyMMdd` / `HHmm` / `yyyyMMddHHmm` datetime formatting
 /// and parsing utilities without requiring `package:intl`.
-abstract final class KstDateTime {
+abstract final class CompactDateTime {
   /// Formats [dateTime] as `yyyyMMdd` (e.g. `20261224`).
   static String formatDate(DateTime dateTime) => dateTime.toCompactDate();
 
@@ -62,7 +62,7 @@ abstract final class KstDateTime {
 }
 
 /// Functional pipeline extensions for compact date/time formatting.
-extension KstDateTimeX on DateTime {
+extension CompactDateTimeX on DateTime {
   /// Formats this [DateTime] as compact `yyyyMMdd`.
   String toCompactDate() =>
       '${year.toString().padLeft(4, '0')}'

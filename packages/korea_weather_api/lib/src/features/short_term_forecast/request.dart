@@ -4,7 +4,7 @@ import 'package:korea_data_core/korea_data_core.dart'
     show
         DataType,
         KoreaLocation,
-        KstDateTimeX,
+        CompactDateTimeX,
         QueryValidator,
         ServiceKeyNormalizer;
 import 'package:korea_weather_api/src/index.dart'

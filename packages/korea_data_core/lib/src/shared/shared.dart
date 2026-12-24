@@ -9,5 +9,5 @@ export 'api/response_parser.dart';
 export 'api/service_key_normalizer.dart';
 export 'config.dart';
 export 'exception.dart';
-export 'kst_datetime.dart';
+export 'compact_datetime.dart';
 export 'lcc_projection.dart';

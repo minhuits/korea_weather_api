@@ -9,8 +9,8 @@ final class KoreaLocation {
   /// Creates a [KoreaLocation] from WGS84 [latitude] & [longitude] (defaults to Seoul),
   /// automatically validating and computing the corresponding KMA [GridCoordinate].
   factory KoreaLocation.fromLatLng({
-    double latitude = 37.5635694,
-    double longitude = 126.9800083,
+    double latitude = GeoCoordinate.seoulLatitude,
+    double longitude = GeoCoordinate.seoulLongitude,
   }) {
     final geo = GeoCoordinate.validated(
       latitude: latitude,
@@ -22,7 +22,10 @@ final class KoreaLocation {
 
   /// Creates a [KoreaLocation] directly from validated KMA grid coordinates
   /// (defaults to Seoul `nx: 60, ny: 127`).
-  factory KoreaLocation.grid({int nx = 60, int ny = 127}) {
+  factory KoreaLocation.grid({
+    int nx = GridCoordinate.seoulNx,
+    int ny = GridCoordinate.seoulNy,
+  }) {
     return KoreaLocation(
       grid: GridCoordinate.validated(nx: nx, ny: ny),
     );
@@ -30,8 +33,14 @@ final class KoreaLocation {
 
   /// Default Seoul City Hall location (`nx: 60, ny: 127`).
   static const KoreaLocation seoul = KoreaLocation(
-    grid: GridCoordinate(nx: 60, ny: 127),
-    geo: GeoCoordinate(latitude: 37.5635694, longitude: 126.9800083),
+    grid: GridCoordinate(
+      nx: GridCoordinate.seoulNx,
+      ny: GridCoordinate.seoulNy,
+    ),
+    geo: GeoCoordinate(
+      latitude: GeoCoordinate.seoulLatitude,
+      longitude: GeoCoordinate.seoulLongitude,
+    ),
   );
 
   /// KMA grid coordinate (`nx`, `ny`).
