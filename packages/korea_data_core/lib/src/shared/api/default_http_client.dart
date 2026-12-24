@@ -18,8 +18,8 @@ extension UriRedactionX on Uri {
       return this;
     }
     final redacted = Map<String, String>.from(queryParameters);
-    if (redacted.containsKey('serviceKey')) redacted['serviceKey'] = '***';
-    if (redacted.containsKey('ServiceKey')) redacted['ServiceKey'] = '***';
+    if (redacted.containsKey('serviceKey')) redacted['serviceKey'] = 'REDACTED';
+    if (redacted.containsKey('ServiceKey')) redacted['ServiceKey'] = 'REDACTED';
     return replace(queryParameters: redacted);
   }
 }

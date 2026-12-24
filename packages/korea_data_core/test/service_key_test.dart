@@ -37,7 +37,7 @@ void main() {
         'pageNo': '1',
       });
       final redacted = uri.redactingServiceKey();
-      expect(redacted.queryParameters['serviceKey'], '***');
+      expect(redacted.queryParameters['serviceKey'], 'REDACTED');
       expect(redacted.queryParameters['pageNo'], '1');
     });
   });

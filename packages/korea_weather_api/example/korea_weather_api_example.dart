@@ -41,6 +41,12 @@ Future<void> main() async {
         );
       }
     });
+    final outlook = await client.midTerm.fetchOutlook(stationId: '108').run();
+    outlook.match((err) => stderr.writeln('Mid-term failed: $err'), (response) {
+      if (response.items.isNotEmpty) {
+        stdout.writeln('\n[중기전망]\n${response.items.first.wfSv}');
+      }
+    });
   } finally {
     client.close();
   }

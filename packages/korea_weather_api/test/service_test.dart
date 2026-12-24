@@ -193,6 +193,46 @@ void main() {
           (err) => expect(err.type, KoreaDataErrorType.network),
           (_) => fail('Expected Left on network error'),
         );
+
+        final badDateHttp = _FakeHttpClient(
+          (_) async => KoreaDataHttpResponse.make(
+            statusCode: 200,
+            body: '''
+            {
+              "response": {
+                "header": {"resultCode": "00", "resultMsg": "NORMAL_SERVICE"},
+                "body": {
+                  "dataType": "JSON",
+                  "items": {
+                    "item": [
+                      {
+                        "baseDate": "99999999",
+                        "baseTime": "9999",
+                        "category": "T1H",
+                        "nx": 60,
+                        "ny": 127,
+                        "obsrValue": "10"
+                      }
+                    ]
+                  },
+                  "pageNo": 1,
+                  "numOfRows": 1,
+                  "totalCount": 1
+                }
+              }
+            }
+            ''',
+          ),
+        );
+        final badDateClient = KoreaWeatherClient(
+          serviceKey: 'key',
+          httpClient: badDateHttp,
+        );
+        final parseRes = await badDateClient.shortTerm.fetchNowcast().run();
+        parseRes.match(
+          (err) => expect(err.type, KoreaDataErrorType.parse),
+          (_) => fail('Expected Left on invalid baseDate/baseTime'),
+        );
       },
     );
   });
