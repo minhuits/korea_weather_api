@@ -9,7 +9,7 @@ import 'package:korea_weather_api/src/index.dart'
 ///
 /// Every method returns a standard [DateTime] (`DateTime.new`) computed strictly
 /// from the provided reference timestamp — supporting both current and historical dates.
-abstract final class ShortTermDateTimeResolver {
+abstract final class ShortTermSchedule {
   /// 초단기실황 API 데이터 제공 시작 분 (매시 10분).
   static const int _nowcastReleaseMinute = 10;
 
@@ -29,34 +29,34 @@ abstract final class ShortTermDateTimeResolver {
   static const List<int> _shortTermReleaseHours = [2, 5, 8, 11, 14, 17, 20, 23];
 
   /// Resolves release [DateTime] for 초단기실황조회 (`getUltraSrtNcst`).
-  static DateTime resolveUltraShortNowcast(WeatherBaseTime baseTime) =>
+  static DateTime resolveNowcast(WeatherBaseTime baseTime) =>
       switch (baseTime) {
         ExactWeatherBaseTime(:final dateTime) => dateTime,
         AutoWeatherBaseTime(:final dateTime) => _resolveNowcast(dateTime),
       };
 
   /// Resolves release [DateTime] for 초단기예보조회 (`getUltraSrtFcst`).
-  static DateTime resolveUltraShortForecast(WeatherBaseTime baseTime) =>
+  static DateTime resolveUltraForecast(WeatherBaseTime baseTime) =>
       switch (baseTime) {
         ExactWeatherBaseTime(:final dateTime) => dateTime,
         AutoWeatherBaseTime(:final dateTime) => _resolveUltraForecast(dateTime),
       };
 
   /// Resolves release [DateTime] for 단기예보조회 (`getVilageFcst`).
-  static DateTime resolveShortTermForecast(WeatherBaseTime baseTime) =>
+  static DateTime resolveForecast(WeatherBaseTime baseTime) =>
       switch (baseTime) {
         ExactWeatherBaseTime(:final dateTime) => dateTime,
         AutoWeatherBaseTime(:final dateTime) => _resolveShortTerm(dateTime),
       };
 
   /// Resolves [DateTime] for 예보버전조회 (`getFcstVersion`) according to [fileType].
-  static DateTime resolveForecastVersion(
+  static DateTime resolveVersion(
     ForecastFileType fileType,
     WeatherBaseTime baseTime,
   ) => switch (fileType) {
-    ForecastFileType.odam => resolveUltraShortNowcast(baseTime),
-    ForecastFileType.vsrt => resolveUltraShortForecast(baseTime),
-    ForecastFileType.shrt => resolveShortTermForecast(baseTime),
+    ForecastFileType.odam => resolveNowcast(baseTime),
+    ForecastFileType.vsrt => resolveUltraForecast(baseTime),
+    ForecastFileType.shrt => resolveForecast(baseTime),
   };
 
   static DateTime _resolveNowcast(DateTime dt) {

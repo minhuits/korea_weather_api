@@ -1,7 +1,7 @@
 import 'package:korea_data_core/korea_data_core.dart'
     show
         DataType,
-        KoreaDataExecutor,
+        KoreaDataGateway,
         KoreaDataHttpClient,
         KoreaDataResponse,
         KoreaDataTask,
@@ -14,32 +14,32 @@ import 'package:korea_weather_api/src/index.dart'
         GridForecastRequestX,
         KmaApiConfig,
         ShortTermForecastItem,
-        ShortTermRequestBuilder,
+        ShortTermQuery,
         UltraShortForecastItem,
         UltraShortNowcastItem,
         WeatherBaseTime;
 
 /// Thin endpoint facade for KMA 단기예보 조회서비스 (`VilageFcstInfoService_2.0`).
 ///
-/// Delegates request validation/assembly to [ShortTermRequestBuilder] and
-/// HTTP dispatch/parsing/error boundaries to [KoreaDataExecutor].
+/// Delegates request validation/assembly to [ShortTermQuery] and
+/// HTTP dispatch/parsing/error boundaries to [KoreaDataGateway].
 final class ShortTermForecastService {
   ShortTermForecastService({
     required String serviceKey,
     required KoreaDataHttpClient httpClient,
     this.defaultDataType = DataType.json,
     Duration? timeout,
-  }) : _requestBuilder = ShortTermRequestBuilder(serviceKey: serviceKey),
-       _executor = KoreaDataExecutor(httpClient: httpClient, timeout: timeout);
+  }) : _query = ShortTermQuery(serviceKey: serviceKey),
+       _gateway = KoreaDataGateway(httpClient: httpClient, timeout: timeout);
 
-  final ShortTermRequestBuilder _requestBuilder;
-  final KoreaDataExecutor _executor;
+  final ShortTermQuery _query;
+  final KoreaDataGateway _gateway;
 
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
   /// 초단기실황조회 (`getUltraSrtNcst`).
-  KoreaDataTask<KoreaDataResponse<UltraShortNowcastItem>> getUltraShortNowcast({
+  KoreaDataTask<KoreaDataResponse<UltraShortNowcastItem>> fetchNowcast({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -47,11 +47,11 @@ final class ShortTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.execute(
+    return _gateway.fetch(
       path: KmaApiConfig.ultraShortNowcastPath,
       dataType: effectiveType,
-      buildQuery: () => _requestBuilder
-          .buildUltraShortNowcast(
+      buildQuery: () => _query
+          .buildNowcast(
             location: location,
             baseTime: baseTime,
             pageNo: pageNo,
@@ -64,8 +64,7 @@ final class ShortTermForecastService {
   }
 
   /// 초단기예보조회 (`getUltraSrtFcst`).
-  KoreaDataTask<KoreaDataResponse<UltraShortForecastItem>>
-  getUltraShortForecast({
+  KoreaDataTask<KoreaDataResponse<UltraShortForecastItem>> fetchUltraForecast({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -73,11 +72,11 @@ final class ShortTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.execute(
+    return _gateway.fetch(
       path: KmaApiConfig.ultraShortForecastPath,
       dataType: effectiveType,
-      buildQuery: () => _requestBuilder
-          .buildUltraShortForecast(
+      buildQuery: () => _query
+          .buildUltraForecast(
             location: location,
             baseTime: baseTime,
             pageNo: pageNo,
@@ -90,7 +89,7 @@ final class ShortTermForecastService {
   }
 
   /// 단기예보조회 (`getVilageFcst`).
-  KoreaDataTask<KoreaDataResponse<ShortTermForecastItem>> getShortTermForecast({
+  KoreaDataTask<KoreaDataResponse<ShortTermForecastItem>> fetchForecast({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -98,11 +97,11 @@ final class ShortTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.execute(
+    return _gateway.fetch(
       path: KmaApiConfig.shortTermForecastPath,
       dataType: effectiveType,
-      buildQuery: () => _requestBuilder
-          .buildShortTermForecast(
+      buildQuery: () => _query
+          .buildForecast(
             location: location,
             baseTime: baseTime,
             pageNo: pageNo,
@@ -115,7 +114,7 @@ final class ShortTermForecastService {
   }
 
   /// 예보버전조회 (`getFcstVersion`).
-  KoreaDataTask<KoreaDataResponse<ForecastVersionItem>> getForecastVersion({
+  KoreaDataTask<KoreaDataResponse<ForecastVersionItem>> fetchVersion({
     ForecastFileType fileType = ForecastFileType.odam,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -123,11 +122,11 @@ final class ShortTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.execute(
+    return _gateway.fetch(
       path: KmaApiConfig.forecastVersionPath,
       dataType: effectiveType,
-      buildQuery: () => _requestBuilder
-          .buildForecastVersion(
+      buildQuery: () => _query
+          .buildVersion(
             fileType: fileType,
             baseTime: baseTime,
             pageNo: pageNo,

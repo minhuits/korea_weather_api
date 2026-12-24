@@ -7,8 +7,8 @@ Flutter(iOS, Android, Web, macOS, Windows, Linux)와 Dart 서버/CLI 모든 플�
 
 - **Pure Dart 3 패키지**: `flutter` SDK 및 `WeatherHttpOverrides`(전역 SSL 우회) 제거
 - **서비스 네임스페이스 API**:
-  - `client.shortTerm.*`: `getUltraShortNowcast`, `getUltraShortForecast`, `getShortTermForecast`, `getForecastVersion`
-  - `client.midTerm.*`: `getOutlook`, `getLandForecast`, `getTemperature`, `getSeaForecast`
+  - `client.shortTerm.*`: `fetchNowcast`, `fetchUltraForecast`, `fetchForecast`, `fetchVersion`
+  - `client.midTerm.*`: `fetchOutlook`, `fetchLand`, `fetchTemperature`, `fetchSea`
 - **`fpdart` + `error_guard` 기반 에러 처리**: `KoreaDataTask<KoreaDataResponse<T>>` (`TaskEither`) 반환, `KoreaDataErrorType` / `KoreaDataApiErrorCode` enum 패턴 매칭
 - **JSON + XML 통합 파싱**: `DataType.json` / `DataType.xml` 선택 지원, 게이트웨이 XML 에러 자동 폴백
 - **정확한 KST 발표시각 보정**: 현재 시각뿐만 아니라 과거 날짜(어제 날씨 등)도 KST(UTC+9) 기준으로 자동 계산 + `WeatherBaseTime.exact(DateTime)` 수동 지정 지원 (요청·응답 모델 모두 `DateTime` 기반)
@@ -34,7 +34,7 @@ Future<void> main() async {
     );
 
     final result = await client.shortTerm
-        .getShortTermForecast(
+        .fetchForecast(
           location: seoul,
           baseTime: WeatherBaseTime.auto(
             DateTime.now().subtract(const Duration(days: 1)),

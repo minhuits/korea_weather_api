@@ -9,12 +9,12 @@ import 'package:korea_data_core/src/index.dart'
         KoreaDataException,
         KoreaDataResponse,
         PaginationInfo,
-        PayloadDecoder,
+        Payload,
         ResponseHeader;
 
 /// Parses decoded Korean Public Data Portal response envelopes into
 /// [KoreaDataResponse<T>] using a pure `Either.flatMap` pipeline.
-abstract final class ResponseParser {
+abstract final class ResponseEnvelope {
   static final _headerSchema = z.map({
     'resultCode': z.string().min(1),
     'resultMsg': z.string(),
@@ -26,7 +26,7 @@ abstract final class ResponseParser {
     required DataType requestedType,
     required T Function(Map<String, dynamic> json) fromJson,
   }) {
-    return PayloadDecoder.decode(body)
+    return Payload.decode(body)
         .flatMap(_rejectGatewayError)
         .flatMap(_extractResponseObject)
         .flatMap(
@@ -55,7 +55,7 @@ abstract final class ResponseParser {
   }
 
   /// Coerces an `int`, `num`, or numeric `String` into an `int?`.
-  static int? coerceInt(Object? value) => PayloadDecoder.coerceInt(value);
+  static int? coerceInt(Object? value) => Payload.coerceInt(value);
 
   static KoreaDataEither<Map<String, dynamic>> _rejectGatewayError(
     Map<String, dynamic> rootMap,
@@ -156,9 +156,9 @@ abstract final class ResponseParser {
     }
 
     final pagination = PaginationInfo(
-      pageNo: PayloadDecoder.coerceInt(bodyRaw['pageNo']) ?? 1,
-      numOfRows: PayloadDecoder.coerceInt(bodyRaw['numOfRows']) ?? 0,
-      totalCount: PayloadDecoder.coerceInt(bodyRaw['totalCount']) ?? 0,
+      pageNo: Payload.coerceInt(bodyRaw['pageNo']) ?? 1,
+      numOfRows: Payload.coerceInt(bodyRaw['numOfRows']) ?? 0,
+      totalCount: Payload.coerceInt(bodyRaw['totalCount']) ?? 0,
     );
 
     final actualDataType = DataType.fromString(

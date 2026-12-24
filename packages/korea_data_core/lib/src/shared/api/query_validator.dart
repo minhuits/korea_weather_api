@@ -2,8 +2,8 @@ import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/src/index.dart' show KoreaDataException;
 
-/// Shared `zard` schema validator for common Public Data Portal query parameters.
-abstract final class QueryValidator {
+/// Shared `zard` schema rules for common Public Data Portal pagination parameters.
+abstract final class PaginationQuery {
   static final _positiveIntSchema = z.int().min(
     1,
     message: 'Value must be >= 1.',
@@ -12,10 +12,7 @@ abstract final class QueryValidator {
   /// Validates [pageNo] and [numOfRows] (`>= 1`).
   ///
   /// Throws [KoreaDataException] (`KoreaDataErrorType.validation`) on failure.
-  static void validatePagination({
-    required int pageNo,
-    required int numOfRows,
-  }) {
+  static void validate({required int pageNo, required int numOfRows}) {
     final pageCheck = _positiveIntSchema.safeParse(pageNo);
     if (!pageCheck.success) {
       throw KoreaDataException.validation(

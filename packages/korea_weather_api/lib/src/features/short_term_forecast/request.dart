@@ -1,14 +1,9 @@
 import 'package:superclass/superclass.dart';
 
 import 'package:korea_data_core/korea_data_core.dart'
-    show
-        DataType,
-        KoreaLocation,
-        CompactDateTimeX,
-        QueryValidator,
-        ServiceKeyNormalizer;
+    show CompactDateTimeX, DataType, KoreaLocation, PaginationQuery, ServiceKey;
 import 'package:korea_weather_api/src/index.dart'
-    show ForecastFileType, ShortTermDateTimeResolver, WeatherBaseTime;
+    show ForecastFileType, ShortTermSchedule, WeatherBaseTime;
 
 part 'request.superclass.dart';
 
@@ -27,7 +22,7 @@ class KmaBaseRequest {
   final int numOfRows;
   final DataType dataType;
 
-  /// Resolved KST timestamp formatted to `base_date`/`base_time` or `basedatetime`
+  /// Resolved timestamp formatted to `base_date`/`base_time` or `basedatetime`
   /// at the HTTP query boundary.
   final DateTime baseDateTime;
 }
@@ -82,71 +77,71 @@ extension ForecastVersionRequestX on ForecastVersionRequest {
 }
 
 /// Builds validated `superclass` request DTOs for KMA `VilageFcstInfoService_2.0`.
-final class ShortTermRequestBuilder {
-  ShortTermRequestBuilder({required String serviceKey})
-    : _serviceKey = ServiceKeyNormalizer.normalize(serviceKey);
+final class ShortTermQuery {
+  ShortTermQuery({required String serviceKey})
+    : _serviceKey = ServiceKey.normalize(serviceKey);
 
   final String _serviceKey;
 
-  GridForecastRequest buildUltraShortNowcast({
+  GridForecastRequest buildNowcast({
     required KoreaLocation location,
     required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
     required DataType dataType,
-  }) => _buildGridRequest(
+  }) => _buildGrid(
     location: location,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
     dataType: dataType,
-    resolveTime: ShortTermDateTimeResolver.resolveUltraShortNowcast,
+    resolveTime: ShortTermSchedule.resolveNowcast,
   );
 
-  GridForecastRequest buildUltraShortForecast({
+  GridForecastRequest buildUltraForecast({
     required KoreaLocation location,
     required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
     required DataType dataType,
-  }) => _buildGridRequest(
+  }) => _buildGrid(
     location: location,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
     dataType: dataType,
-    resolveTime: ShortTermDateTimeResolver.resolveUltraShortForecast,
+    resolveTime: ShortTermSchedule.resolveUltraForecast,
   );
 
-  GridForecastRequest buildShortTermForecast({
+  GridForecastRequest buildForecast({
     required KoreaLocation location,
     required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
     required DataType dataType,
-  }) => _buildGridRequest(
+  }) => _buildGrid(
     location: location,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
     dataType: dataType,
-    resolveTime: ShortTermDateTimeResolver.resolveShortTermForecast,
+    resolveTime: ShortTermSchedule.resolveForecast,
   );
 
-  ForecastVersionRequest buildForecastVersion({
+  ForecastVersionRequest buildVersion({
     required ForecastFileType fileType,
     required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
     required DataType dataType,
   }) {
-    QueryValidator.validatePagination(pageNo: pageNo, numOfRows: numOfRows);
+    PaginationQuery.validate(pageNo: pageNo, numOfRows: numOfRows);
     return ForecastVersionRequest(
       serviceKey: _serviceKey,
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: ShortTermDateTimeResolver.resolveForecastVersion(
+      baseDateTime: ShortTermSchedule.resolveVersion(
         fileType,
         baseTime ?? WeatherBaseTime.auto(),
       ),
@@ -154,7 +149,7 @@ final class ShortTermRequestBuilder {
     );
   }
 
-  GridForecastRequest _buildGridRequest({
+  GridForecastRequest _buildGrid({
     required KoreaLocation location,
     required WeatherBaseTime? baseTime,
     required int pageNo,
@@ -162,7 +157,7 @@ final class ShortTermRequestBuilder {
     required DataType dataType,
     required DateTime Function(WeatherBaseTime) resolveTime,
   }) {
-    QueryValidator.validatePagination(pageNo: pageNo, numOfRows: numOfRows);
+    PaginationQuery.validate(pageNo: pageNo, numOfRows: numOfRows);
     return GridForecastRequest(
       serviceKey: _serviceKey,
       pageNo: pageNo,

@@ -3,9 +3,9 @@ import 'package:test/test.dart';
 import 'package:korea_data_core/korea_data_core.dart';
 
 void main() {
-  group('GridConverter & KoreaLocation', () {
+  group('KmaGrid & KoreaLocation', () {
     test('converts Seoul City Hall lat/lng to (60, 127)', () {
-      final grid = GridConverter.toGrid(
+      final grid = KmaGrid.fromLatLng(
         latitude: 37.56356944444444,
         longitude: 126.98000833333333,
       );
@@ -23,7 +23,7 @@ void main() {
     });
 
     test('converts Jeju City lat/lng to (53, 38)', () {
-      final grid = GridConverter.toGrid(latitude: 33.4996, longitude: 126.5312);
+      final grid = KmaGrid.fromLatLng(latitude: 33.4996, longitude: 126.5312);
       expect(grid.nx, 53);
       expect(grid.ny, 38);
     });

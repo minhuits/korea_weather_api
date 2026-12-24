@@ -6,7 +6,7 @@ import 'package:korea_data_core/src/index.dart' show KoreaDataException;
 /// Normalizes Korean Public Data Portal (`data.go.kr`) service keys so that
 /// passing either the **Encoding** key or the **Decoding** key works safely
 /// with Dart's `Uri.https` query encoding without double-encoding `%2B`/`%2F`/`%3D`.
-abstract final class ServiceKeyNormalizer {
+abstract final class ServiceKey {
   static final _keySchema = z.string().min(1, message: 'serviceKey is empty.');
 
   static final _percentEncodedPattern = RegExp(r'%[0-9A-Fa-f]{2}');

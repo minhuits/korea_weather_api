@@ -10,7 +10,7 @@ final class _FakeHttpClient implements KoreaDataHttpClient {
   bool closed = false;
 
   @override
-  Future<KoreaDataHttpResponse> fetch(
+  Future<KoreaDataHttpResponse> request(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,
@@ -65,7 +65,7 @@ void main() {
       );
 
       final result = await client.shortTerm
-          .getUltraShortNowcast(
+          .fetchNowcast(
             location: KoreaLocation.seoul,
             baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
           )
@@ -126,7 +126,7 @@ void main() {
         );
 
         final result = await client.shortTerm
-            .getShortTermForecast(
+            .fetchForecast(
               location: KoreaLocation.grid(nx: 55, ny: 127),
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 5, 0)),
             )
@@ -165,14 +165,14 @@ void main() {
           httpClient: http500,
         );
 
-        final res500 = await client500.shortTerm.getForecastVersion().run();
+        final res500 = await client500.shortTerm.fetchVersion().run();
         res500.match((err) {
           expect(err.type, KoreaDataErrorType.http);
           expect(err.statusCode, 500);
         }, (_) => fail('Expected Left on HTTP 500'));
 
         final validationRes = await client500.shortTerm
-            .getUltraShortForecast(pageNo: 0)
+            .fetchUltraForecast(pageNo: 0)
             .run();
         validationRes.match(
           (err) => expect(err.type, KoreaDataErrorType.validation),
@@ -188,9 +188,7 @@ void main() {
           serviceKey: 'key',
           httpClient: throwingHttp,
         );
-        final networkRes = await networkClient.shortTerm
-            .getUltraShortNowcast()
-            .run();
+        final networkRes = await networkClient.shortTerm.fetchNowcast().run();
         networkRes.match(
           (err) => expect(err.type, KoreaDataErrorType.network),
           (_) => fail('Expected Left on network error'),

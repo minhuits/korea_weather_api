@@ -1,7 +1,7 @@
 import 'package:korea_data_core/korea_data_core.dart'
     show
         DataType,
-        KoreaDataExecutor,
+        KoreaDataGateway,
         KoreaDataHttpClient,
         KoreaDataResponse,
         KoreaDataTask;
@@ -14,24 +14,24 @@ import 'package:korea_weather_api/src/index.dart'
         MidRegionRequestX,
         MidSeaItem,
         MidTemperatureItem,
-        MidTermRequestBuilder,
+        MidTermQuery,
         WeatherBaseTime;
 
 /// Thin endpoint facade for KMA 중기예보 조회서비스 (`MidFcstInfoService`).
 ///
-/// Delegates request validation/assembly to [MidTermRequestBuilder] and
-/// HTTP dispatch/parsing/error boundaries to [KoreaDataExecutor].
+/// Delegates request validation/assembly to [MidTermQuery] and
+/// HTTP dispatch/parsing/error boundaries to [KoreaDataGateway].
 final class MidTermForecastService {
   MidTermForecastService({
     required String serviceKey,
     required KoreaDataHttpClient httpClient,
     this.defaultDataType = DataType.json,
     Duration? timeout,
-  }) : _requestBuilder = MidTermRequestBuilder(serviceKey: serviceKey),
-       _executor = KoreaDataExecutor(httpClient: httpClient, timeout: timeout);
+  }) : _query = MidTermQuery(serviceKey: serviceKey),
+       _gateway = KoreaDataGateway(httpClient: httpClient, timeout: timeout);
 
-  final MidTermRequestBuilder _requestBuilder;
-  final KoreaDataExecutor _executor;
+  final MidTermQuery _query;
+  final KoreaDataGateway _gateway;
 
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
@@ -39,7 +39,7 @@ final class MidTermForecastService {
   /// 중기전망조회 (`getMidFcst`).
   ///
   /// [stnId] defaults to `'108'` (전국).
-  KoreaDataTask<KoreaDataResponse<MidOutlookItem>> getOutlook({
+  KoreaDataTask<KoreaDataResponse<MidOutlookItem>> fetchOutlook({
     String stnId = '108',
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -47,10 +47,10 @@ final class MidTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.execute(
+    return _gateway.fetch(
       path: KmaApiConfig.midTermOutlookPath,
       dataType: effectiveType,
-      buildQuery: () => _requestBuilder
+      buildQuery: () => _query
           .buildOutlook(
             stnId: stnId,
             baseTime: baseTime,
@@ -66,13 +66,13 @@ final class MidTermForecastService {
   /// 중기육상예보조회 (`getMidLandFcst`).
   ///
   /// Example [regId]: `'11B00000'` (서울·인천·경기도).
-  KoreaDataTask<KoreaDataResponse<MidLandItem>> getLandForecast({
+  KoreaDataTask<KoreaDataResponse<MidLandItem>> fetchLand({
     required String regId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _executeRegion(
+  }) => _fetchRegion(
     path: KmaApiConfig.midTermLandPath,
     regId: regId,
     baseTime: baseTime,
@@ -85,13 +85,13 @@ final class MidTermForecastService {
   /// 중기기온조회 (`getMidTa`).
   ///
   /// Example [regId]: `'11B10101'` (서울).
-  KoreaDataTask<KoreaDataResponse<MidTemperatureItem>> getTemperature({
+  KoreaDataTask<KoreaDataResponse<MidTemperatureItem>> fetchTemperature({
     required String regId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _executeRegion(
+  }) => _fetchRegion(
     path: KmaApiConfig.midTermTemperaturePath,
     regId: regId,
     baseTime: baseTime,
@@ -104,13 +104,13 @@ final class MidTermForecastService {
   /// 중기해상예보조회 (`getMidSeaFcst`).
   ///
   /// Example [regId]: `'12A20000'` (서해중부).
-  KoreaDataTask<KoreaDataResponse<MidSeaItem>> getSeaForecast({
+  KoreaDataTask<KoreaDataResponse<MidSeaItem>> fetchSea({
     required String regId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _executeRegion(
+  }) => _fetchRegion(
     path: KmaApiConfig.midTermSeaPath,
     regId: regId,
     baseTime: baseTime,
@@ -120,7 +120,7 @@ final class MidTermForecastService {
     fromMap: MidSeaItem.fromMap,
   );
 
-  KoreaDataTask<KoreaDataResponse<T>> _executeRegion<T>({
+  KoreaDataTask<KoreaDataResponse<T>> _fetchRegion<T>({
     required String path,
     required String regId,
     required WeatherBaseTime? baseTime,
@@ -130,10 +130,10 @@ final class MidTermForecastService {
     required T Function(Map<String, dynamic> map) fromMap,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.execute(
+    return _gateway.fetch(
       path: path,
       dataType: effectiveType,
-      buildQuery: () => _requestBuilder
+      buildQuery: () => _query
           .buildRegion(
             regId: regId,
             baseTime: baseTime,

@@ -4,13 +4,13 @@ import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/korea_data_core.dart'
     show
+        CompactDateTimeX,
         DataType,
         KoreaDataException,
-        CompactDateTimeX,
-        QueryValidator,
-        ServiceKeyNormalizer;
+        PaginationQuery,
+        ServiceKey;
 import 'package:korea_weather_api/src/index.dart'
-    show KmaBaseRequest, MidTermDateTimeResolver, WeatherBaseTime;
+    show KmaBaseRequest, MidTermSchedule, WeatherBaseTime;
 
 part 'request.superclass.dart';
 
@@ -63,9 +63,9 @@ extension MidRegionRequestX on MidRegionRequest {
 }
 
 /// Builds `zard`-validated `superclass` request DTOs for KMA `MidFcstInfoService`.
-final class MidTermRequestBuilder {
-  MidTermRequestBuilder({required String serviceKey})
-    : _serviceKey = ServiceKeyNormalizer.normalize(serviceKey);
+final class MidTermQuery {
+  MidTermQuery({required String serviceKey})
+    : _serviceKey = ServiceKey.normalize(serviceKey);
 
   static final _codeSchema = z.string().min(
     1,
@@ -81,16 +81,14 @@ final class MidTermRequestBuilder {
     required int numOfRows,
     required DataType dataType,
   }) {
-    QueryValidator.validatePagination(pageNo: pageNo, numOfRows: numOfRows);
+    PaginationQuery.validate(pageNo: pageNo, numOfRows: numOfRows);
     final normalizedStnId = _validateCode(stnId, fieldName: 'stnId');
     return MidOutlookRequest(
       serviceKey: _serviceKey,
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: MidTermDateTimeResolver.resolve(
-        baseTime ?? WeatherBaseTime.auto(),
-      ),
+      baseDateTime: MidTermSchedule.resolve(baseTime ?? WeatherBaseTime.auto()),
       stnId: normalizedStnId,
     );
   }
@@ -102,16 +100,14 @@ final class MidTermRequestBuilder {
     required int numOfRows,
     required DataType dataType,
   }) {
-    QueryValidator.validatePagination(pageNo: pageNo, numOfRows: numOfRows);
+    PaginationQuery.validate(pageNo: pageNo, numOfRows: numOfRows);
     final normalizedRegId = _validateCode(regId, fieldName: 'regId');
     return MidRegionRequest(
       serviceKey: _serviceKey,
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: MidTermDateTimeResolver.resolve(
-        baseTime ?? WeatherBaseTime.auto(),
-      ),
+      baseDateTime: MidTermSchedule.resolve(baseTime ?? WeatherBaseTime.auto()),
       regId: normalizedRegId,
     );
   }

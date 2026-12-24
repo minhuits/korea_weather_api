@@ -12,7 +12,7 @@ final class AirKoreaClient {
     KoreaDataHttpClient? httpClient,
     Duration timeout = KoreaDataConfig.defaultTimeout,
     KoreaDataLogger? onLog,
-  }) : _serviceKey = ServiceKeyNormalizer.normalize(serviceKey),
+  }) : _serviceKey = ServiceKey.normalize(serviceKey),
        _httpClient =
            httpClient ??
            DioKoreaDataClient(defaultTimeout: timeout, onLog: onLog),

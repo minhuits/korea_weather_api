@@ -3,24 +3,24 @@ import 'package:test/test.dart';
 import 'package:korea_data_core/korea_data_core.dart';
 
 void main() {
-  group('ServiceKeyNormalizer', () {
+  group('ServiceKey', () {
     test('returns decoded key as-is', () {
       const decoded = 'abc+123/def==';
-      expect(ServiceKeyNormalizer.normalize(decoded), decoded);
+      expect(ServiceKey.normalize(decoded), decoded);
     });
 
     test('decodes percent-encoded key once to prevent double-encoding', () {
       const encoded = 'abc%2B123%2Fdef%3D%3D';
-      expect(ServiceKeyNormalizer.normalize(encoded), 'abc+123/def==');
+      expect(ServiceKey.normalize(encoded), 'abc+123/def==');
     });
 
     test('trims surrounding whitespace', () {
-      expect(ServiceKeyNormalizer.normalize('  my-key  '), 'my-key');
+      expect(ServiceKey.normalize('  my-key  '), 'my-key');
     });
 
     test('throws KoreaDataException.validation on empty or blank key', () {
       expect(
-        () => ServiceKeyNormalizer.normalize('   '),
+        () => ServiceKey.normalize('   '),
         throwsA(
           isA<KoreaDataException>().having(
             (e) => e.type,

@@ -1,5 +1,5 @@
 import 'package:korea_data_core/src/index.dart'
-    show GeoCoordinate, GridConverter, GridCoordinate;
+    show GeoCoordinate, GridCoordinate, KmaGrid;
 
 /// Domain-neutral Korean location model supporting both WGS84 latitude/longitude
 /// and KMA DFS grid (`nx`, `ny`) coordinates.
@@ -16,7 +16,7 @@ final class KoreaLocation {
       latitude: latitude,
       longitude: longitude,
     );
-    final grid = GridConverter.fromGeo(geo);
+    final grid = KmaGrid.fromGeo(geo);
     return KoreaLocation(grid: grid, geo: geo);
   }
 

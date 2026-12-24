@@ -9,7 +9,7 @@ final class _FakeHttpClient implements KoreaDataHttpClient {
   Uri? lastUri;
 
   @override
-  Future<KoreaDataHttpResponse> fetch(
+  Future<KoreaDataHttpResponse> request(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,
@@ -57,7 +57,7 @@ void main() {
         );
 
         final result = await client.midTerm
-            .getOutlook(
+            .fetchOutlook(
               stnId: '108',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
@@ -123,7 +123,7 @@ void main() {
         );
 
         final result = await client.midTerm
-            .getLandForecast(
+            .fetchLand(
               regId: '11B00000',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 18, 0)),
             )
@@ -184,7 +184,7 @@ void main() {
         );
 
         final result = await client.midTerm
-            .getTemperature(
+            .fetchTemperature(
               regId: '11B10101',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
@@ -245,7 +245,7 @@ void main() {
         );
 
         final result = await client.midTerm
-            .getSeaForecast(
+            .fetchSea(
               regId: '12A20000',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
@@ -271,13 +271,13 @@ void main() {
           ),
         );
 
-        final blankStn = await client.midTerm.getOutlook(stnId: '  ').run();
+        final blankStn = await client.midTerm.fetchOutlook(stnId: '  ').run();
         blankStn.match(
           (err) => expect(err.type, KoreaDataErrorType.validation),
           (_) => fail('Expected Left on blank stnId'),
         );
 
-        final blankReg = await client.midTerm.getTemperature(regId: '').run();
+        final blankReg = await client.midTerm.fetchTemperature(regId: '').run();
         blankReg.match(
           (err) => expect(err.type, KoreaDataErrorType.validation),
           (_) => fail('Expected Left on blank regId'),

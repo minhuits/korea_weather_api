@@ -25,7 +25,7 @@ Future<void> main() async {
     );
 
     final result = await client.shortTerm
-        .getShortTermForecast(location: seoul, numOfRows: 60)
+        .fetchForecast(location: seoul, numOfRows: 60)
         .run();
 
     result.match((err) => stderr.writeln('Failed: $err'), (response) {

@@ -9,7 +9,7 @@ import 'package:korea_data_core/src/index.dart'
 
 /// Decodes raw JSON or XML payloads (via `xml2json` Parker format) into a
 /// normalized `Map<String, dynamic>`, returning [KoreaDataEither].
-abstract final class PayloadDecoder {
+abstract final class Payload {
   /// Decodes a raw JSON or XML string [body] into a root JSON object map.
   static KoreaDataEither<Map<String, dynamic>> decode(String body) {
     final trimmed = body.trim();

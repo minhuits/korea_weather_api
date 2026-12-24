@@ -9,15 +9,15 @@ import 'package:korea_data_core/src/index.dart'
         KoreaDataHttpResponse,
         KoreaDataResponse,
         KoreaDataTask,
-        ResponseParser;
+        ResponseEnvelope;
 
-/// Reusable functional execution pipeline for Korean Public Data Portal GET endpoints.
+/// Reusable functional gateway for Korean Public Data Portal GET endpoints.
 ///
-/// Composes URI construction -> HTTP dispatch -> status verification ->
-/// [ResponseParser.parseEither] via `TaskEither.flatMap`, leaving Dart
+/// Composes URI construction -> HTTP request -> status verification ->
+/// [ResponseEnvelope.parseEither] via `TaskEither.flatMap`, leaving Dart
 /// `Error` / `UncheckedError` uncaught per `error_guard` conventions.
-final class KoreaDataExecutor {
-  const KoreaDataExecutor({
+final class KoreaDataGateway {
+  const KoreaDataGateway({
     required KoreaDataHttpClient httpClient,
     this.host = KoreaDataConfig.host,
     this.timeout,
@@ -31,19 +31,19 @@ final class KoreaDataExecutor {
   /// Optional per-request timeout override.
   final Duration? timeout;
 
-  /// Executes a GET request to [path] using [buildQuery] and parses items with [fromMap].
-  KoreaDataTask<KoreaDataResponse<T>> execute<T>({
+  /// Fetches and parses a GET endpoint at [path] using [buildQuery] and [fromMap].
+  KoreaDataTask<KoreaDataResponse<T>> fetch<T>({
     required String path,
     required DataType dataType,
     required Map<String, String> Function() buildQuery,
     required T Function(Map<String, dynamic> map) fromMap,
   }) {
     return _buildUri(path, buildQuery)
-        .flatMap((uri) => _dispatch(uri, path))
+        .flatMap((uri) => _sendRequest(uri, path))
         .flatMap((response) => _ensureOk(response, path))
         .flatMap(
           (response) => TaskEither.fromEither(
-            ResponseParser.parseEither<T>(
+            ResponseEnvelope.parseEither<T>(
               body: response.body,
               requestedType: dataType,
               fromJson: fromMap,
@@ -71,10 +71,10 @@ final class KoreaDataExecutor {
     );
   }
 
-  KoreaDataTask<KoreaDataHttpResponse> _dispatch(Uri uri, String path) {
+  KoreaDataTask<KoreaDataHttpResponse> _sendRequest(Uri uri, String path) {
     return TaskEither(() async {
       try {
-        return Right(await _httpClient.fetch(uri, timeout: timeout));
+        return Right(await _httpClient.request(uri, timeout: timeout));
       } on KoreaDataException catch (e) {
         return Left(e);
       } on Exception catch (e) {

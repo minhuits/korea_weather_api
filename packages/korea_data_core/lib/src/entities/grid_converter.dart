@@ -6,7 +6,7 @@ import 'package:korea_data_core/src/index.dart'
 ///
 /// Delegates mathematical projection to [LambertConformalConic] and handles
 /// KMA grid offset/rounding and domain validation.
-abstract final class GridConverter {
+abstract final class KmaGrid {
   /// KMA grid cell rounding offset (`+1.5` before floor -> 1-indexed cell).
   static const double _gridRoundingOffset = 1.5;
 
@@ -25,7 +25,7 @@ abstract final class GridConverter {
   );
 
   /// Converts WGS84 [latitude] & [longitude] into a validated KMA [GridCoordinate].
-  static GridCoordinate toGrid({
+  static GridCoordinate fromLatLng({
     required double latitude,
     required double longitude,
   }) {
@@ -41,7 +41,7 @@ abstract final class GridConverter {
 
   /// Converts a [GeoCoordinate] into a KMA [GridCoordinate].
   static GridCoordinate fromGeo(GeoCoordinate geo) =>
-      toGrid(latitude: geo.latitude, longitude: geo.longitude);
+      fromLatLng(latitude: geo.latitude, longitude: geo.longitude);
 
   /// Converts a KMA [GridCoordinate] back into an approximate WGS84 [GeoCoordinate].
   static GeoCoordinate toGeo(GridCoordinate grid) {
@@ -56,11 +56,11 @@ abstract final class GridConverter {
 /// Functional conversion extensions on [GeoCoordinate].
 extension GeoCoordinateX on GeoCoordinate {
   /// Converts this WGS84 coordinate to a KMA [GridCoordinate].
-  GridCoordinate toGrid() => GridConverter.fromGeo(this);
+  GridCoordinate toGrid() => KmaGrid.fromGeo(this);
 }
 
 /// Functional conversion extensions on [GridCoordinate].
 extension GridCoordinateX on GridCoordinate {
   /// Converts this KMA grid coordinate back to an approximate [GeoCoordinate].
-  GeoCoordinate toGeo() => GridConverter.toGeo(this);
+  GeoCoordinate toGeo() => KmaGrid.toGeo(this);
 }
