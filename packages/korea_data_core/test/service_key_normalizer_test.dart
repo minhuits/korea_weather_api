@@ -1,5 +1,6 @@
-import 'package:korea_data_core/korea_data_core.dart';
 import 'package:test/test.dart';
+
+import 'package:korea_data_core/korea_data_core.dart';
 
 void main() {
   group('ServiceKeyNormalizer', () {

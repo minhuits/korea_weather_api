@@ -1,4 +1,5 @@
 import 'package:dart_mappable/dart_mappable.dart';
+
 import 'package:korea_data_core/korea_data_core.dart';
 
 /// `dart_mappable` field [MappingHook] that coerces both JSON `int` and

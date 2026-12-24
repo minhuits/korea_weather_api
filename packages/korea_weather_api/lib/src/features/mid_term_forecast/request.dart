@@ -1,3 +1,7 @@
+import 'package:string_extensions/string_extensions.dart';
+import 'package:superclass/superclass.dart';
+import 'package:zard/zard.dart';
+
 import 'package:korea_data_core/korea_data_core.dart'
     show
         DataType,
@@ -7,9 +11,6 @@ import 'package:korea_data_core/korea_data_core.dart'
         ServiceKeyNormalizer;
 import 'package:korea_weather_api/src/index.dart'
     show KmaBaseRequest, MidTermDateTimeResolver, WeatherBaseTime;
-import 'package:string_extensions/string_extensions.dart';
-import 'package:superclass/superclass.dart';
-import 'package:zard/zard.dart';
 
 part 'request.superclass.dart';
 

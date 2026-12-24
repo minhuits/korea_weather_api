@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:korea_data_core/korea_data_core.dart';
 import 'package:string_extensions/string_extensions.dart';
 
+import 'package:korea_data_core/korea_data_core.dart';
 import 'package:korea_weather_api/src/index.dart'
     show PrecipitationType, SkyStatus, WeatherCategory;
 

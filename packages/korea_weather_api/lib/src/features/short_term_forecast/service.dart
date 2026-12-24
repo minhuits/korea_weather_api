@@ -6,7 +6,6 @@ import 'package:korea_data_core/korea_data_core.dart'
         KoreaDataResponse,
         KoreaDataTask,
         KoreaLocation;
-
 import 'package:korea_weather_api/src/index.dart'
     show
         ForecastFileType,

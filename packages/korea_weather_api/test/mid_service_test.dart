@@ -1,5 +1,6 @@
-import 'package:korea_weather_api/korea_weather_api.dart';
 import 'package:test/test.dart';
+
+import 'package:korea_weather_api/korea_weather_api.dart';
 
 final class _FakeHttpClient implements KoreaDataHttpClient {
   _FakeHttpClient(this._handler);

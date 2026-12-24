@@ -1,4 +1,5 @@
 import 'package:dart_mappable/dart_mappable.dart';
+
 import 'package:korea_weather_api/src/index.dart' show FlexibleNullableIntHook;
 
 part 'mid_temperature_item.mapper.dart';

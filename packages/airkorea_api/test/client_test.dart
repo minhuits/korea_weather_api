@@ -1,5 +1,6 @@
-import 'package:airkorea_api/airkorea_api.dart';
 import 'package:test/test.dart';
+
+import 'package:airkorea_api/airkorea_api.dart';
 
 void main() {
   group('AirKoreaClient scaffolding', () {
