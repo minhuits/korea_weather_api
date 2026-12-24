@@ -24,4 +24,29 @@ export 'package:korea_data_core/korea_data_core.dart'
         ResponseHeader,
         UriRedaction;
 
-export 'src/index.dart' show AirKoreaApiConfig, AirKoreaClient;
+export 'src/index.dart'
+    show
+        AirDataTerm,
+        AirForecastItem,
+        AirForecastRequest,
+        AirForecastRequestQuery,
+        AirKoreaApiConfig,
+        AirKoreaClient,
+        AirMeasurementItem,
+        AirPollutantCode,
+        AirPollutionService,
+        AirQualityGrade,
+        NearbyStationItem,
+        NearbyStationRequest,
+        NearbyStationRequestQuery,
+        SidoRealtimeRequest,
+        SidoRealtimeRequestQuery,
+        StationItem,
+        StationListRequest,
+        StationListRequestQuery,
+        StationRealtimeRequest,
+        StationRealtimeRequestQuery,
+        StationService,
+        TmCoordinateItem,
+        TmCoordinateRequest,
+        TmCoordinateRequestQuery;
