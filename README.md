@@ -29,3 +29,18 @@ To regenerate `dart_mappable` / `superclass` outputs:
 (cd packages/korea_weather_api && dart run build_runner build)
 (cd packages/airkorea_api && dart run build_runner build)
 ```
+
+## Publishing
+
+Use [`scripts/publish.sh`](scripts/publish.sh) to validate and publish workspace packages in dependency order (`korea_data_core` → `korea_weather_api` → `airkorea_api`):
+
+```bash
+# Dry-run all packages (runs format, analyze, test, and pub publish --dry-run)
+./scripts/publish.sh
+
+# Dry-run a single package
+./scripts/publish.sh --package korea_data_core
+
+# Publish all packages and create per-package git tags
+./scripts/publish.sh --publish --tag
+```
