@@ -25,6 +25,16 @@ dependencies:
   korea_weather_api: ^2.0.0
 ```
 
+## 공공데이터포털 API 인증키 발급 방법
+
+1. [공공데이터포털(data.go.kr)](https://www.data.go.kr)에 회원가입 및 로그인합니다.
+2. 사용할 API 페이지에서 **활용신청**을 진행합니다 (개발계정 자동 승인):
+   - [기상청_단기예보 ((구)_동네예보) 조회서비스](https://www.data.go.kr/data/15084084/openapi.do) (`client.shortTerm.*`)
+   - [기상청_중기예보 조회서비스](https://www.data.go.kr/data/15059468/openapi.do) (`client.midTerm.*`)
+3. **마이페이지 → 데이터 활용 → Open API → 개발계정**에서 발급된 **일반 인증키(Encoding 또는 Decoding)**를 복사합니다.
+4. `KoreaWeatherClient(serviceKey: ...)`에 그대로 전달하면 Encoding/Decoding 키 모두 자동으로 정규화되어 이중 인코딩 오류 없이 동작합니다.
+   - *(참고: 활용신청 직후에는 게이트웨이 키 동기화까지 최대 1~2시간 소요될 수 있으며, 그 사이 `SERVICE_KEY_IS_NOT_REGISTERED_ERROR(30)`가 반환될 수 있습니다.)*
+
 ---
 
 ## 상세 사용 예제

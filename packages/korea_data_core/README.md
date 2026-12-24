@@ -19,6 +19,14 @@ dependencies:
   korea_data_core: ^1.0.0
 ```
 
+## Getting a Public Data Portal API Key (`data.go.kr`)
+
+1. Sign up and log in at [data.go.kr](https://www.data.go.kr).
+2. Search for your target Open API and submit **활용신청 (Request Access)** (developer accounts are auto-approved).
+3. Copy your **General Service Key (Encoding or Decoding)** from **마이페이지 → 데이터 활용 → Open API → 개발계정**.
+4. Pass either key directly to `ServiceKey.normalize(...)` (or any dependent client) — double-encoding of `%2B`/`%2F`/`%3D` is prevented automatically.
+   - *(Note: Newly approved keys can take up to 1–2 hours to sync across the gateway.)*
+
 ---
 
 ## Usage Examples

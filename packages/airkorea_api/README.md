@@ -21,6 +21,16 @@ dependencies:
   airkorea_api: ^1.0.0
 ```
 
+## 공공데이터포털 API 인증키 발급 방법
+
+1. [공공데이터포털(data.go.kr)](https://www.data.go.kr)에 회원가입 및 로그인합니다.
+2. 포털 검색창에서 아래 Open API를 검색해 **활용신청**을 진행합니다 (개발계정 자동 승인):
+   - **한국환경공단_에어코리아_대기오염정보** (`ArpltnInforInqireSvc` → `client.airPollution.*`)
+   - **한국환경공단_에어코리아_측정소정보** (`MsrstnInfoInqireSvc` → `client.station.*`)
+3. **마이페이지 → 데이터 활용 → Open API → 개발계정**에서 발급된 **일반 인증키(Encoding 또는 Decoding)**를 복사합니다.
+4. `AirKoreaClient(serviceKey: ...)`에 그대로 전달하면 Encoding/Decoding 키 모두 자동으로 정규화됩니다.
+   - *(참고: 활용신청 직후에는 게이트웨이 키 동기화까지 최대 1~2시간 소요될 수 있습니다.)*
+
 ---
 
 ## 상세 사용 예제
