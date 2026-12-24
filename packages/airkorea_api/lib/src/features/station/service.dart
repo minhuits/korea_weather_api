@@ -30,8 +30,8 @@ final class StationService {
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
-  /// Fetches 근접측정소 목록 조회 (`getNearbyMsrstnList`).
-  DataPortalResponseTask<NearbyStationItem> fetchNearby({
+  /// Finds 근접측정소 목록 조회 (`getNearbyMsrstnList`).
+  DataPortalResponseTask<NearbyStationItem> findNearby({
     required double tmX,
     required double tmY,
     String version = AirKoreaApiConfig.nearbyStationVersion,
@@ -57,8 +57,8 @@ final class StationService {
     );
   }
 
-  /// Fetches 측정소 목록 조회 (`getMsrstnList`).
-  DataPortalResponseTask<StationItem> fetchList({
+  /// Finds 측정소 목록 조회 (`getMsrstnList`).
+  DataPortalResponseTask<StationItem> findList({
     String? address,
     String? stationName,
     int pageNo = 1,
@@ -82,10 +82,10 @@ final class StationService {
     );
   }
 
-  /// Fetches TM 기준좌표 조회 (`getTMStdrCrdnt`).
+  /// Finds TM 기준좌표 조회 (`getTMStdrCrdnt`).
   ///
   /// Example [umdName]: `'역삼동'`, `'종로1가'`.
-  DataPortalResponseTask<TmCoordinateItem> fetchTmCoordinate({
+  DataPortalResponseTask<TmCoordinateItem> findTmCoordinate({
     required String umdName,
     int pageNo = 1,
     int numOfRows = 100,

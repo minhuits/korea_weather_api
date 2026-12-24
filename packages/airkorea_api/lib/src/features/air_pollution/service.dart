@@ -87,8 +87,8 @@ final class AirPollutionService {
     );
   }
 
-  /// Fetches 대기질 예보통보 조회 (`getMinuDustFrcstDspth`).
-  DataPortalResponseTask<AirForecastItem> fetchForecast({
+  /// Finds 대기질 예보통보 조회 (`getMinuDustFrcstDspth`).
+  DataPortalResponseTask<AirForecastItem> findForecast({
     DateTime? searchDate,
     AirPollutantCode? informCode,
     int pageNo = 1,

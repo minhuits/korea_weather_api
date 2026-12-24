@@ -156,7 +156,7 @@ void main() {
     });
 
     test(
-      'fetchForecast formats yyyy-MM-dd searchDate and parses regionalGrades',
+      'findForecast formats yyyy-MM-dd searchDate and parses regionalGrades',
       () async {
         final fakeClient = _FakeClient(
           (_) async => DataPortalRawResponse.make(
@@ -193,7 +193,7 @@ void main() {
         );
 
         final result = await client.airPollution
-            .fetchForecast(
+            .findForecast(
               searchDate: DateTime(2026, 12, 24),
               informCode: AirPollutantCode.pm10,
             )

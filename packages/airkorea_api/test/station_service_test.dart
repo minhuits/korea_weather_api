@@ -24,7 +24,7 @@ final class _FakeClient implements DataPortalClient {
 
 void main() {
   group('StationService', () {
-    test('fetchNearby parses nearby station list in JSON', () async {
+    test('findNearby parses nearby station list in JSON', () async {
       final fakeClient = _FakeClient(
         (_) async => DataPortalRawResponse.make(
           statusCode: 200,
@@ -53,7 +53,7 @@ void main() {
       final client = AirKoreaClient(serviceKey: 'test-key', client: fakeClient);
 
       final result = await client.station
-          .fetchNearby(tmX: 203528.4, tmY: 446431.2)
+          .findNearby(tmX: 203528.4, tmY: 446431.2)
           .run();
 
       expect(fakeClient.lastUri?.path, AirKoreaApiConfig.nearbyStationPath);
@@ -73,7 +73,7 @@ void main() {
     });
 
     test(
-      'fetchList omits null optional filters and parses StationItem',
+      'findList omits null optional filters and parses StationItem',
       () async {
         final fakeClient = _FakeClient(
           (_) async => DataPortalRawResponse.make(
@@ -109,7 +109,7 @@ void main() {
           client: fakeClient,
         );
 
-        final result = await client.station.fetchList(address: '서울').run();
+        final result = await client.station.findList(address: '서울').run();
 
         expect(fakeClient.lastUri?.path, AirKoreaApiConfig.stationListPath);
         expect(fakeClient.lastUri?.queryParameters['addr'], '서울');
@@ -130,7 +130,7 @@ void main() {
       },
     );
 
-    test('fetchTmCoordinate parses XML response via xml2json Parker', () async {
+    test('findTmCoordinate parses XML response via xml2json Parker', () async {
       final fakeClient = _FakeClient(
         (_) async => DataPortalRawResponse.make(
           statusCode: 200,
@@ -167,7 +167,7 @@ void main() {
       );
 
       final result = await client.station
-          .fetchTmCoordinate(umdName: '역삼동')
+          .findTmCoordinate(umdName: '역삼동')
           .run();
 
       expect(fakeClient.lastUri?.path, AirKoreaApiConfig.tmCoordinatePath);
@@ -197,7 +197,7 @@ void main() {
         );
 
         final umdResult = await client.station
-            .fetchTmCoordinate(umdName: ' ')
+            .findTmCoordinate(umdName: ' ')
             .run();
         umdResult.match(
           (error) => expect(error.type, DataPortalErrorType.validation),
@@ -205,7 +205,7 @@ void main() {
         );
 
         final nearbyResult = await client.station
-            .fetchNearby(tmX: double.nan, tmY: 446431.2)
+            .findNearby(tmX: double.nan, tmY: 446431.2)
             .run();
         nearbyResult.match(
           (error) => expect(error.type, DataPortalErrorType.validation),
