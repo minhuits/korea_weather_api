@@ -111,8 +111,8 @@ Priority order: **1. Effective Dart** → **2. Apple Swift API Design Guidelines
   - Never name a function or method after a Dart keyword or reserved/contextual token (e.g., do **not** use `get`; use `fetch`, `find`, `request`, or `execute`).
 - **Verb Semantics & Pairs (JPA `findAll` / `findBy` / `find`)**:
   - `findAll` / `findAll*`: Collection/list queries with optional or spatial filters (`station.findAll`, `station.findAllNearby`, `airPollution.findAllForecasts`).
-  - `findBy*` / `find<Target>By*`: Key-based conditional lookup (`airPollution.findByStation`, `airPollution.findBySido`, `station.findTmCoordinateByUmd`).
-  - `find<Target>`: Target-specific domain or schedule lookup (`shortTerm.findNowcast`, `shortTerm.findForecast`, `midTerm.findOutlook`, `ShortTermSchedule.findForecast`).
+  - `findBy*` / `find<Target>By*`: Key-based conditional lookup across all services (`shortTerm.findForecastByLocation`, `midTerm.findOutlookByStation`, `midTerm.findLandByRegion`, `airPollution.findByStation`, `airPollution.findBySido`, `station.findTmCoordinateByUmd`).
+  - `find<Target>`: Pure local schedule/value lookup (`ShortTermSchedule.findForecast`, `MidTermSchedule.find`).
   - `fetch`: Core gateway transport dispatch (`DataPortalGateway.fetch`).
   - `request`: Low-level client transport call (`DataPortalClient.request`).
   - `from*` / `to*`: Symmetric conversions (`fromLatLng`/`fromGrid`, `toDate`/`toTime`/`toDateTime`, `toGrid`/`toGeo`, `toQuery`).

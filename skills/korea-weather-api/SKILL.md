@@ -41,7 +41,7 @@ Every service endpoint returns a lazy `DataPortalResponseTask<T>`
 `.run()` and exhaustively handle `Left` and `Right` via `.match(...)`:
 
 ```dart
-final result = await client.shortTerm.findForecast(location: seoul).run();
+final result = await client.shortTerm.findForecastByLocation(location: seoul).run();
 
 result.match(
   (exception) => switch (exception.type) {

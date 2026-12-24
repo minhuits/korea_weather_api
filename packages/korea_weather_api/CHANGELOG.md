@@ -4,7 +4,7 @@
 * **BREAKING**: Removed Flutter SDK dependency, `pretty_dio_logger`, `intl`, and global `WeatherHttpOverrides`. Upgraded transport layer to `dio` v5 + `error_guard_dio` via `DataPortalClient` / `DioDataPortalClient`.
 * **BREAKING**: Redesigned Public API around `KoreaWeatherClient` (`client.shortTerm.*`, `client.midTerm.*`) returning `DataPortalResponseTask<T>` (`fpdart` + `error_guard_fpdart`).
 * **FIX**: Fixed `ShortTermSchedule` to compute release times strictly from passed local `DateTime` (`DateTime.new`), resolving historical date lookup (Issue #1), midnight `2400` formatting bug, and `ForecastVersion` `month - 30` bug.
-* **FEAT**: Added Mid-term Forecast (`MidFcstInfoService`) service namespace (`client.midTerm.*`): `findOutlook`, `findLand`, `findTemperature`, `findSea` with `toDailyForecasts()` projections and `MidTermSchedule.find` (`0600` / `1800`).
+* **FEAT**: Added Mid-term Forecast (`MidFcstInfoService`) service namespace (`client.midTerm.*`): `findOutlookByStation`, `findLandByRegion`, `findTemperatureByRegion`, `findSeaByRegion` with `toDailyForecasts()` projections and `MidTermSchedule.find` (`0600` / `1800`).
 * **FEAT**: Adopted 4-way separation of concerns: `dart_mappable` (models & `MappingHook`), `equatable` (value objects), `superclass` (merged API request DTOs with `toQuery()`), and `zard` (runtime schema validation).
 * **FEAT**: Added `KoreaLocation.fromLatLng` & `KoreaLocation.fromGrid`, `WeatherBaseTime.auto` & `WeatherBaseTime.exact`, `DataPortalException` with `DataPortalErrorType` & `DataPortalApiErrorCode` enums, `xml2json` unified JSON/XML parsing, and `ForecastGroup` domain helpers (`groupedByForecastTime`, `indexedByCategory`).
 

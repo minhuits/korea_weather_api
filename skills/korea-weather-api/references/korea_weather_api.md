@@ -11,18 +11,18 @@ Create `KoreaWeatherClient` and access endpoints through `shortTerm` and `midTer
 ### Short-term (`client.shortTerm.*`)
 | Method | KMA Operation | Return Item |
 | :--- | :--- | :--- |
-| `findNowcast` | `getUltraSrtNcst` (초단기실황) | `UltraShortNowcastItem` |
-| `findUltraForecast` | `getUltraSrtFcst` (초단기예보) | `UltraShortForecastItem` |
-| `findForecast` | `getVilageFcst` (단기예보) | `ShortTermForecastItem` |
-| `findVersion` | `getFcstVersion` (예보버전) | `ForecastVersionItem` |
+| `findNowcastByLocation` | `getUltraSrtNcst` (초단기실황) | `UltraShortNowcastItem` |
+| `findUltraForecastByLocation` | `getUltraSrtFcst` (초단기예보) | `UltraShortForecastItem` |
+| `findForecastByLocation` | `getVilageFcst` (단기예보) | `ShortTermForecastItem` |
+| `findVersionByFileType` | `getFcstVersion` (예보버전) | `ForecastVersionItem` |
 
 ### Mid-term (`client.midTerm.*`)
 | Method | KMA Operation | Key Parameter | Return Item |
 | :--- | :--- | :--- | :--- |
-| `findOutlook` | `getMidFcst` (중기전망) | `stationId` (default `'108'`) | `MidOutlookItem` |
-| `findLand` | `getMidLandFcst` (중기육상) | `regionId` (e.g. `'11B00000'`) | `MidLandItem` |
-| `findTemperature` | `getMidTa` (중기기온) | `regionId` (e.g. `'11B10101'`) | `MidTemperatureItem` |
-| `findSea` | `getMidSeaFcst` (중기해상) | `regionId` (e.g. `'12A20000'`) | `MidSeaItem` |
+| `findOutlookByStation` | `getMidFcst` (중기전망) | `stationId` (default `'108'`) | `MidOutlookItem` |
+| `findLandByRegion` | `getMidLandFcst` (중기육상) | `regionId` (e.g. `'11B00000'`) | `MidLandItem` |
+| `findTemperatureByRegion` | `getMidTa` (중기기온) | `regionId` (e.g. `'11B10101'`) | `MidTemperatureItem` |
+| `findSeaByRegion` | `getMidSeaFcst` (중기해상) | `regionId` (e.g. `'12A20000'`) | `MidSeaItem` |
 
 ## 2. Base Time Control (`WeatherBaseTime`)
 
@@ -34,7 +34,7 @@ Create `KoreaWeatherClient` and access endpoints through `shortTerm` and `midTer
 ```dart
 final yesterday = DateTime.now().subtract(const Duration(days: 1));
 final result = await client.shortTerm
-    .findForecast(
+    .findForecastByLocation(
       location: KoreaLocation.seoul,
       baseTime: WeatherBaseTime.auto(yesterday),
     )

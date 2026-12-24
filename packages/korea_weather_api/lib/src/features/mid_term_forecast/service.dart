@@ -31,10 +31,10 @@ final class MidTermForecastService {
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
-  /// Finds 중기전망조회 (`getMidFcst`).
+  /// Finds 중기전망조회 (`getMidFcst`) by [stationId].
   ///
   /// [stationId] defaults to `'108'` (전국).
-  DataPortalResponseTask<MidOutlookItem> findOutlook({
+  DataPortalResponseTask<MidOutlookItem> findOutlookByStation({
     String stationId = '108',
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -58,10 +58,10 @@ final class MidTermForecastService {
     );
   }
 
-  /// Finds 중기육상예보조회 (`getMidLandFcst`).
+  /// Finds 중기육상예보조회 (`getMidLandFcst`) by [regionId].
   ///
   /// Example [regionId]: `'11B00000'` (서울·인천·경기도).
-  DataPortalResponseTask<MidLandItem> findLand({
+  DataPortalResponseTask<MidLandItem> findLandByRegion({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -77,10 +77,10 @@ final class MidTermForecastService {
     fromMap: MidLandItem.fromMap,
   );
 
-  /// Finds 중기기온조회 (`getMidTa`).
+  /// Finds 중기기온조회 (`getMidTa`) by [regionId].
   ///
   /// Example [regionId]: `'11B10101'` (서울).
-  DataPortalResponseTask<MidTemperatureItem> findTemperature({
+  DataPortalResponseTask<MidTemperatureItem> findTemperatureByRegion({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -96,10 +96,10 @@ final class MidTermForecastService {
     fromMap: MidTemperatureItem.fromMap,
   );
 
-  /// Finds 중기해상예보조회 (`getMidSeaFcst`).
+  /// Finds 중기해상예보조회 (`getMidSeaFcst`) by [regionId].
   ///
   /// Example [regionId]: `'12A20000'` (서해중부).
-  DataPortalResponseTask<MidSeaItem> findSea({
+  DataPortalResponseTask<MidSeaItem> findSeaByRegion({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,

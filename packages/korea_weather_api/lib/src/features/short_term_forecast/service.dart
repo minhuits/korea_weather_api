@@ -37,8 +37,8 @@ final class ShortTermForecastService {
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
-  /// Finds 초단기실황조회 (`getUltraSrtNcst`).
-  DataPortalResponseTask<UltraShortNowcastItem> findNowcast({
+  /// Finds 초단기실황조회 (`getUltraSrtNcst`) by [location].
+  DataPortalResponseTask<UltraShortNowcastItem> findNowcastByLocation({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -62,8 +62,8 @@ final class ShortTermForecastService {
     );
   }
 
-  /// Finds 초단기예보조회 (`getUltraSrtFcst`).
-  DataPortalResponseTask<UltraShortForecastItem> findUltraForecast({
+  /// Finds 초단기예보조회 (`getUltraSrtFcst`) by [location].
+  DataPortalResponseTask<UltraShortForecastItem> findUltraForecastByLocation({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -87,8 +87,8 @@ final class ShortTermForecastService {
     );
   }
 
-  /// Finds 단기예보조회 (`getVilageFcst`).
-  DataPortalResponseTask<ShortTermForecastItem> findForecast({
+  /// Finds 단기예보조회 (`getVilageFcst`) by [location].
+  DataPortalResponseTask<ShortTermForecastItem> findForecastByLocation({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -112,8 +112,8 @@ final class ShortTermForecastService {
     );
   }
 
-  /// Finds 예보버전조회 (`getFcstVersion`).
-  DataPortalResponseTask<ForecastVersionItem> findVersion({
+  /// Finds 예보버전조회 (`getFcstVersion`) by [fileType].
+  DataPortalResponseTask<ForecastVersionItem> findVersionByFileType({
     ForecastFileType fileType = ForecastFileType.odam,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
