@@ -22,8 +22,12 @@ class MidSeaItemMapper extends ClassMapperBase<MidSeaItem> {
   @override
   final String id = 'MidSeaItem';
 
-  static String _$regId(MidSeaItem v) => v.regId;
-  static const Field<MidSeaItem, String> _f$regId = Field('regId', _$regId);
+  static String _$regionId(MidSeaItem v) => v.regionId;
+  static const Field<MidSeaItem, String> _f$regionId = Field(
+    'regionId',
+    _$regionId,
+    key: r'regId',
+  );
   static String? _$wf3Am(MidSeaItem v) => v.wf3Am;
   static const Field<MidSeaItem, String> _f$wf3Am = Field(
     'wf3Am',
@@ -287,7 +291,7 @@ class MidSeaItemMapper extends ClassMapperBase<MidSeaItem> {
 
   @override
   final MappableFields<MidSeaItem> fields = const {
-    #regId: _f$regId,
+    #regionId: _f$regionId,
     #wf3Am: _f$wf3Am,
     #wf3Pm: _f$wf3Pm,
     #wf4Am: _f$wf4Am,
@@ -331,7 +335,7 @@ class MidSeaItemMapper extends ClassMapperBase<MidSeaItem> {
 
   static MidSeaItem _instantiate(DecodingData data) {
     return MidSeaItem(
-      regId: data.dec(_f$regId),
+      regionId: data.dec(_f$regionId),
       wf3Am: data.dec(_f$wf3Am),
       wf3Pm: data.dec(_f$wf3Pm),
       wf4Am: data.dec(_f$wf4Am),
@@ -435,7 +439,7 @@ extension MidSeaItemValueCopy<$R, $Out>
 abstract class MidSeaItemCopyWith<$R, $In extends MidSeaItem, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
   $R call({
-    String? regId,
+    String? regionId,
     String? wf3Am,
     String? wf3Pm,
     String? wf4Am,
@@ -489,7 +493,7 @@ class _MidSeaItemCopyWithImpl<$R, $Out>
       MidSeaItemMapper.ensureInitialized();
   @override
   $R call({
-    String? regId,
+    String? regionId,
     Object? wf3Am = $none,
     Object? wf3Pm = $none,
     Object? wf4Am = $none,
@@ -531,7 +535,7 @@ class _MidSeaItemCopyWithImpl<$R, $Out>
     Object? wh10B = $none,
   }) => $apply(
     FieldCopyWithData({
-      if (regId != null) #regId: regId,
+      if (regionId != null) #regionId: regionId,
       if (wf3Am != $none) #wf3Am: wf3Am,
       if (wf3Pm != $none) #wf3Pm: wf3Pm,
       if (wf4Am != $none) #wf4Am: wf4Am,
@@ -575,7 +579,7 @@ class _MidSeaItemCopyWithImpl<$R, $Out>
   );
   @override
   MidSeaItem $make(CopyWithData data) => MidSeaItem(
-    regId: data.get(#regId, or: $value.regId),
+    regionId: data.get(#regionId, or: $value.regionId),
     wf3Am: data.get(#wf3Am, or: $value.wf3Am),
     wf3Pm: data.get(#wf3Pm, or: $value.wf3Pm),
     wf4Am: data.get(#wf4Am, or: $value.wf4Am),

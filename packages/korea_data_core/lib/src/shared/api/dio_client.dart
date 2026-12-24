@@ -23,7 +23,7 @@ abstract final class _UriRedactor {
 }
 
 /// Pure [Uri] extension interface for redacting Public Data Portal service keys before logging.
-extension UriRedactionX on Uri {
+extension UriRedaction on Uri {
   /// Returns a copy of this URI with `serviceKey` / `ServiceKey` replaced by `REDACTED`.
   Uri redactingServiceKey() => _UriRedactor.redactServiceKey(this);
 }

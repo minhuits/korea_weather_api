@@ -48,7 +48,7 @@ final class MidLandDayForecast extends Equatable {
 @MappableClass()
 class MidLandItem with MidLandItemMappable {
   const MidLandItem({
-    required this.regId,
+    @MappableField(key: 'regId') required this.regionId,
     @MappableField(hook: FlexibleNullableIntHook()) this.rnSt3Am,
     @MappableField(hook: FlexibleNullableIntHook()) this.rnSt3Pm,
     @MappableField(hook: FlexibleNullableIntHook()) this.rnSt4Am,
@@ -77,7 +77,7 @@ class MidLandItem with MidLandItemMappable {
     this.wf10,
   });
 
-  final String regId;
+  final String regionId;
   final int? rnSt3Am;
   final int? rnSt3Pm;
   final int? rnSt4Am;

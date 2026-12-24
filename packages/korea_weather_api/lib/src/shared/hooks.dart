@@ -25,9 +25,9 @@ final class FlexibleNullableDoubleHook extends MappingHook {
 
   @override
   Object? beforeDecode(Object? value) => switch (value) {
-    final double v => v,
-    final num v => v.toDouble(),
-    final String s => double.tryParse(s.trim()),
+    final double number => number,
+    final num number => number.toDouble(),
+    final String text => double.tryParse(text.trim()),
     _ => null,
   };
 }

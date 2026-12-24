@@ -39,7 +39,7 @@ typedef MidOutlookRequest = $MidOutlookRequest;
 typedef MidRegionRequest = $MidRegionRequest;
 
 /// Converts [MidOutlookRequest] into KMA `MidFcstInfoService` query parameters.
-extension MidOutlookRequestX on MidOutlookRequest {
+extension MidOutlookRequestQuery on MidOutlookRequest {
   Map<String, String> toQuery() => {
     'serviceKey': serviceKey,
     'pageNo': '$pageNo',
@@ -51,7 +51,7 @@ extension MidOutlookRequestX on MidOutlookRequest {
 }
 
 /// Converts [MidRegionRequest] into KMA `MidFcstInfoService` query parameters.
-extension MidRegionRequestX on MidRegionRequest {
+extension MidRegionRequestQuery on MidRegionRequest {
   Map<String, String> toQuery() => {
     'serviceKey': serviceKey,
     'pageNo': '$pageNo',

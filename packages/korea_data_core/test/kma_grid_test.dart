@@ -50,7 +50,7 @@ void main() {
         ),
       );
       expect(
-        () => KoreaLocation.grid(nx: 0, ny: 127),
+        () => KoreaLocation.fromGrid(nx: 0, ny: 127),
         throwsA(
           isA<DataPortalException>().having(
             (e) => e.type,

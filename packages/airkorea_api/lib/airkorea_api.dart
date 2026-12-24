@@ -18,10 +18,10 @@ export 'package:korea_data_core/korea_data_core.dart'
         DataType,
         DioDataPortalClient,
         GeoCoordinate,
-        GeoCoordinateX,
+        GeoCoordinateConversion,
         KoreaLocation,
         PaginationInfo,
         ResponseHeader,
-        UriRedactionX;
+        UriRedaction;
 
 export 'src/index.dart' show AirKoreaApiConfig, AirKoreaClient;

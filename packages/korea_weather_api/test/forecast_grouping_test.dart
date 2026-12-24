@@ -16,7 +16,7 @@ void main() {
             baseDateTime: baseTime,
             forecastDateTime: fcst07,
             category: 'TMP',
-            fcstValue: '3',
+            value: '3',
             nx: 60,
             ny: 127,
           ),
@@ -24,7 +24,7 @@ void main() {
             baseDateTime: baseTime,
             forecastDateTime: fcst06,
             category: 'TMP',
-            fcstValue: '1.5',
+            value: '1.5',
             nx: 60,
             ny: 127,
           ),
@@ -32,7 +32,7 @@ void main() {
             baseDateTime: baseTime,
             forecastDateTime: fcst06,
             category: 'SKY',
-            fcstValue: '3',
+            value: '3',
             nx: 60,
             ny: 127,
           ),
@@ -40,7 +40,7 @@ void main() {
             baseDateTime: baseTime,
             forecastDateTime: fcst06,
             category: 'PTY',
-            fcstValue: '0',
+            value: '0',
             nx: 60,
             ny: 127,
           ),
@@ -48,7 +48,7 @@ void main() {
             baseDateTime: baseTime,
             forecastDateTime: fcst06,
             category: 'POP',
-            fcstValue: '20',
+            value: '20',
             nx: 60,
             ny: 127,
           ),
@@ -56,7 +56,7 @@ void main() {
             baseDateTime: baseTime,
             forecastDateTime: fcst06,
             category: 'PCP',
-            fcstValue: '강수없음',
+            value: '강수없음',
             nx: 60,
             ny: 127,
           ),
@@ -64,7 +64,7 @@ void main() {
             baseDateTime: baseTime,
             forecastDateTime: fcst06,
             category: 'SNO',
-            fcstValue: '적설없음',
+            value: '적설없음',
             nx: 60,
             ny: 127,
           ),
@@ -85,8 +85,8 @@ void main() {
         expect(first.snowText, '적설없음');
 
         // Verify dart_mappable copyWith & equality
-        final copied = items.first.copyWith(fcstValue: '5');
-        expect(copied.fcstValue, '5');
+        final copied = items.first.copyWith(value: '5');
+        expect(copied.value, '5');
         expect(copied, isNot(equals(items.first)));
       },
     );
@@ -98,14 +98,14 @@ void main() {
           category: 'T1H',
           nx: 60,
           ny: 127,
-          obsrValue: '12.1',
+          value: '12.1',
         ),
         UltraShortNowcastItem(
           baseDateTime: fcst06,
           category: 'PTY',
           nx: 60,
           ny: 127,
-          obsrValue: '1',
+          value: '1',
         ),
       ];
 

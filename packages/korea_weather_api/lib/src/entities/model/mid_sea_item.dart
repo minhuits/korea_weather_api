@@ -55,7 +55,7 @@ final class MidSeaDayForecast extends Equatable {
 @MappableClass()
 class MidSeaItem with MidSeaItemMappable {
   const MidSeaItem({
-    required this.regId,
+    @MappableField(key: 'regId') required this.regionId,
     this.wf3Am,
     this.wf3Pm,
     this.wf4Am,
@@ -97,7 +97,7 @@ class MidSeaItem with MidSeaItemMappable {
     @MappableField(hook: FlexibleNullableDoubleHook()) this.wh10B,
   });
 
-  final String regId;
+  final String regionId;
   final String? wf3Am;
   final String? wf3Pm;
   final String? wf4Am;

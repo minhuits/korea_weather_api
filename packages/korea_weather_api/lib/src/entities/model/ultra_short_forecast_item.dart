@@ -17,7 +17,7 @@ class UltraShortForecastItem with UltraShortForecastItemMappable {
     required this.baseDateTime,
     required this.forecastDateTime,
     required this.category,
-    required this.fcstValue,
+    @MappableField(key: 'fcstValue') required this.value,
     @MappableField(hook: FlexibleIntHook()) required this.nx,
     @MappableField(hook: FlexibleIntHook()) required this.ny,
   });
@@ -29,7 +29,7 @@ class UltraShortForecastItem with UltraShortForecastItemMappable {
   final DateTime forecastDateTime;
 
   final String category;
-  final String fcstValue;
+  final String value;
   final int nx;
   final int ny;
 
@@ -39,17 +39,16 @@ class UltraShortForecastItem with UltraShortForecastItemMappable {
   /// Parsed [WeatherCategory] enum, or `null` if unrecognized.
   WeatherCategory? get weatherCategory => WeatherCategory.fromCode(category);
 
-  /// Numeric representation of [fcstValue], or `null` for text values like `강수없음`.
-  double? get numericValue => double.tryParse(fcstValue.trim());
+  /// Numeric representation of [value], or `null` for text values like `강수없음`.
+  double? get numericValue => double.tryParse(value.trim());
 
   /// Parsed [SkyStatus] when [weatherCategory] is [WeatherCategory.sky].
-  SkyStatus? get skyStatus => weatherCategory == WeatherCategory.sky
-      ? SkyStatus.fromCode(fcstValue)
-      : null;
+  SkyStatus? get skyStatus =>
+      weatherCategory == WeatherCategory.sky ? SkyStatus.fromCode(value) : null;
 
   /// Parsed [PrecipitationType] when [weatherCategory] is [WeatherCategory.pty].
   PrecipitationType? get precipitationType =>
       weatherCategory == WeatherCategory.pty
-      ? PrecipitationType.fromCode(fcstValue)
+      ? PrecipitationType.fromCode(value)
       : null;
 }

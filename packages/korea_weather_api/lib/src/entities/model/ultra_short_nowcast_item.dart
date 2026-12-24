@@ -13,7 +13,7 @@ class UltraShortNowcastItem with UltraShortNowcastItemMappable {
     required this.category,
     @MappableField(hook: FlexibleIntHook()) required this.nx,
     @MappableField(hook: FlexibleIntHook()) required this.ny,
-    required this.obsrValue,
+    @MappableField(key: 'obsrValue') required this.value,
   });
 
   /// Base timestamp combined from KMA `baseDate` and `baseTime`.
@@ -21,7 +21,7 @@ class UltraShortNowcastItem with UltraShortNowcastItemMappable {
   final String category;
   final int nx;
   final int ny;
-  final String obsrValue;
+  final String value;
 
   static const fromMap = UltraShortNowcastItemMapper.fromMap;
   static const fromJson = UltraShortNowcastItemMapper.fromJson;
@@ -29,12 +29,12 @@ class UltraShortNowcastItem with UltraShortNowcastItemMappable {
   /// Parsed [WeatherCategory] enum, or `null` if unrecognized.
   WeatherCategory? get weatherCategory => WeatherCategory.fromCode(category);
 
-  /// Numeric representation of [obsrValue], or `null` if non-numeric.
-  double? get numericValue => double.tryParse(obsrValue.trim());
+  /// Numeric representation of [value], or `null` if non-numeric.
+  double? get numericValue => double.tryParse(value.trim());
 
   /// Parsed [PrecipitationType] when [weatherCategory] is [WeatherCategory.pty].
   PrecipitationType? get precipitationType =>
       weatherCategory == WeatherCategory.pty
-      ? PrecipitationType.fromCode(obsrValue)
+      ? PrecipitationType.fromCode(value)
       : null;
 }

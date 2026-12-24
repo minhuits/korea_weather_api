@@ -43,13 +43,13 @@ abstract final class _KmaGrid {
 }
 
 /// Extension interface for converting a WGS84 [GeoCoordinate] to a KMA grid coordinate.
-extension GeoCoordinateX on GeoCoordinate {
+extension GeoCoordinateConversion on GeoCoordinate {
   /// Converts this WGS84 coordinate to a KMA [GridCoordinate].
   GridCoordinate toGrid() => _KmaGrid.fromGeo(this);
 }
 
 /// Extension interface for converting a KMA [GridCoordinate] to a WGS84 coordinate.
-extension GridCoordinateX on GridCoordinate {
+extension GridCoordinateConversion on GridCoordinate {
   /// Converts this KMA grid coordinate back to an approximate [GeoCoordinate].
   GeoCoordinate toGeo() => _KmaGrid.toGeo(this);
 }

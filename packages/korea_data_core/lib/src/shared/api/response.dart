@@ -7,19 +7,19 @@ typedef DataPortalResponseTask<T> = DataPortalTask<DataPortalResponse<T>>;
 
 /// Header metadata returned by Korean Public Data Portal Open APIs.
 final class ResponseHeader extends Equatable {
-  const ResponseHeader({required this.resultCode, required this.resultMsg});
+  const ResponseHeader({required this.resultCode, required this.resultMessage});
 
   /// Status code (`"00"` indicates normal success).
   final String resultCode;
 
   /// Status message (e.g. `"NORMAL_SERVICE"`).
-  final String resultMsg;
+  final String resultMessage;
 
   @override
   bool get stringify => true;
 
   @override
-  List<Object?> get props => [resultCode, resultMsg];
+  List<Object?> get props => [resultCode, resultMessage];
 }
 
 /// Pagination metadata returned in the `body` of data.go.kr responses.

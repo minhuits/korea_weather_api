@@ -46,38 +46,48 @@ abstract final class ShortTermSchedule {
     ForecastFileType.shrt => findForecast(baseTime),
   };
 
-  static DateTime _findNowcast(DateTime dt) {
-    final base = DateTime(dt.year, dt.month, dt.day, dt.hour);
-    return dt.minute < _nowcastReleaseMinute
+  static DateTime _findNowcast(DateTime dateTime) {
+    final base = DateTime(
+      dateTime.year,
+      dateTime.month,
+      dateTime.day,
+      dateTime.hour,
+    );
+    return dateTime.minute < _nowcastReleaseMinute
         ? base.subtract(const Duration(hours: 1))
         : base;
   }
 
-  static DateTime _findUltraForecast(DateTime dt) {
+  static DateTime _findUltraForecast(DateTime dateTime) {
     final base = DateTime(
-      dt.year,
-      dt.month,
-      dt.day,
-      dt.hour,
+      dateTime.year,
+      dateTime.month,
+      dateTime.day,
+      dateTime.hour,
       _ultraForecastBaseMinute,
     );
-    return dt.minute < _ultraForecastReleaseMinute
+    return dateTime.minute < _ultraForecastReleaseMinute
         ? base.subtract(const Duration(hours: 1))
         : base;
   }
 
-  static DateTime _findForecast(DateTime dt) {
-    final totalMinutes = dt.hour * 60 + dt.minute;
+  static DateTime _findForecast(DateTime dateTime) {
+    final totalMinutes = dateTime.hour * 60 + dateTime.minute;
     return switch (_shortTermReleaseHours
         .where(
           (hour) => totalMinutes >= hour * 60 + _shortTermReleaseDelayMinute,
         )
         .lastOrNull) {
-      final hour? => DateTime(dt.year, dt.month, dt.day, hour),
+      final hour? => DateTime(
+        dateTime.year,
+        dateTime.month,
+        dateTime.day,
+        hour,
+      ),
       null => DateTime(
-        dt.year,
-        dt.month,
-        dt.day,
+        dateTime.year,
+        dateTime.month,
+        dateTime.day,
         _lastDailyReleaseHour,
       ).subtract(const Duration(days: 1)),
     };

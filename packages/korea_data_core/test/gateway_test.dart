@@ -41,7 +41,7 @@ void main() {
         );
 
         final gateway = DataPortalGateway(
-          httpClient: client,
+          client: client,
           timeout: const Duration(seconds: 15),
         );
 
@@ -74,7 +74,7 @@ void main() {
         (_, _) async =>
             DataPortalRawResponse.make(statusCode: 503, body: 'Unavailable'),
       );
-      final gateway = DataPortalGateway(httpClient: client);
+      final gateway = DataPortalGateway(client: client);
 
       final result = await gateway
           .fetch<Map<String, dynamic>>(
@@ -99,7 +99,7 @@ void main() {
           called = true;
           return DataPortalRawResponse.make(statusCode: 200, body: '');
         });
-        final gateway = DataPortalGateway(httpClient: client);
+        final gateway = DataPortalGateway(client: client);
 
         final result = await gateway
             .fetch<Map<String, dynamic>>(
@@ -124,7 +124,7 @@ void main() {
         final client = _StubHttpClient(
           (_, _) async => throw const FormatException('socket broken'),
         );
-        final gateway = DataPortalGateway(httpClient: client);
+        final gateway = DataPortalGateway(client: client);
 
         final result = await gateway
             .fetch<Map<String, dynamic>>(
@@ -145,7 +145,7 @@ void main() {
       final client = _StubHttpClient(
         (_, _) async => DataPortalRawResponse.make(statusCode: 200, body: ''),
       );
-      final gateway = DataPortalGateway(httpClient: client);
+      final gateway = DataPortalGateway(client: client);
 
       expect(
         () => gateway

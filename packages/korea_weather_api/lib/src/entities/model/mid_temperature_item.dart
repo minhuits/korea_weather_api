@@ -29,7 +29,7 @@ final class MidTemperatureDayForecast extends Equatable {
 @MappableClass()
 class MidTemperatureItem with MidTemperatureItemMappable {
   const MidTemperatureItem({
-    required this.regId,
+    @MappableField(key: 'regId') required this.regionId,
     @MappableField(hook: FlexibleNullableIntHook()) this.taMin3,
     @MappableField(hook: FlexibleNullableIntHook()) this.taMax3,
     @MappableField(hook: FlexibleNullableIntHook()) this.taMin4,
@@ -48,7 +48,7 @@ class MidTemperatureItem with MidTemperatureItemMappable {
     @MappableField(hook: FlexibleNullableIntHook()) this.taMax10,
   });
 
-  final String regId;
+  final String regionId;
   final int? taMin3;
   final int? taMax3;
   final int? taMin4;

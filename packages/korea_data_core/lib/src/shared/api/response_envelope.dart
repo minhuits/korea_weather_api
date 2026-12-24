@@ -21,7 +21,7 @@ abstract final class ResponseEnvelope {
   });
 
   /// Functional parsing entrypoint returning [DataPortalEither] of [DataPortalResponse].
-  static DataPortalEither<DataPortalResponse<T>> parseEither<T>({
+  static DataPortalEither<DataPortalResponse<T>> parse<T>({
     required String body,
     required DataType requestedType,
     required T Function(Map<String, dynamic> json) fromJson,
@@ -41,13 +41,13 @@ abstract final class ResponseEnvelope {
         );
   }
 
-  /// Throwing convenience wrapper around [parseEither].
-  static DataPortalResponse<T> parse<T>({
+  /// Throwing convenience wrapper around [parse].
+  static DataPortalResponse<T> parseOrThrow<T>({
     required String body,
     required DataType requestedType,
     required T Function(Map<String, dynamic> json) fromJson,
   }) {
-    return parseEither(
+    return parse(
       body: body,
       requestedType: requestedType,
       fromJson: fromJson,
@@ -119,14 +119,14 @@ abstract final class ResponseEnvelope {
 
     final header = ResponseHeader(
       resultCode: normalized['resultCode'] as String,
-      resultMsg: normalized['resultMsg'] as String,
+      resultMessage: normalized['resultMsg'] as String,
     );
 
     if (header.resultCode != DataPortalConfig.normalResultCode) {
       return Left(
         DataPortalException.api(
           resultCode: header.resultCode,
-          resultMessage: header.resultMsg,
+          resultMessage: header.resultMessage,
         ),
       );
     }

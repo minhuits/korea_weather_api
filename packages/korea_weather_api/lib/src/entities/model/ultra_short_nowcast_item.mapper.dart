@@ -45,10 +45,11 @@ class UltraShortNowcastItemMapper
     _$ny,
     hook: FlexibleIntHook(),
   );
-  static String _$obsrValue(UltraShortNowcastItem v) => v.obsrValue;
-  static const Field<UltraShortNowcastItem, String> _f$obsrValue = Field(
-    'obsrValue',
-    _$obsrValue,
+  static String _$value(UltraShortNowcastItem v) => v.value;
+  static const Field<UltraShortNowcastItem, String> _f$value = Field(
+    'value',
+    _$value,
+    key: r'obsrValue',
   );
 
   @override
@@ -57,7 +58,7 @@ class UltraShortNowcastItemMapper
     #category: _f$category,
     #nx: _f$nx,
     #ny: _f$ny,
-    #obsrValue: _f$obsrValue,
+    #value: _f$value,
   };
 
   @override
@@ -68,7 +69,7 @@ class UltraShortNowcastItemMapper
       category: data.dec(_f$category),
       nx: data.dec(_f$nx),
       ny: data.dec(_f$ny),
-      obsrValue: data.dec(_f$obsrValue),
+      value: data.dec(_f$value),
     );
   }
 
@@ -147,7 +148,7 @@ abstract class UltraShortNowcastItemCopyWith<
     String? category,
     int? nx,
     int? ny,
-    String? obsrValue,
+    String? value,
   });
   UltraShortNowcastItemCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
@@ -168,14 +169,14 @@ class _UltraShortNowcastItemCopyWithImpl<$R, $Out>
     String? category,
     int? nx,
     int? ny,
-    String? obsrValue,
+    String? value,
   }) => $apply(
     FieldCopyWithData({
       if (baseDateTime != null) #baseDateTime: baseDateTime,
       if (category != null) #category: category,
       if (nx != null) #nx: nx,
       if (ny != null) #ny: ny,
-      if (obsrValue != null) #obsrValue: obsrValue,
+      if (value != null) #value: value,
     }),
   );
   @override
@@ -184,7 +185,7 @@ class _UltraShortNowcastItemCopyWithImpl<$R, $Out>
     category: data.get(#category, or: $value.category),
     nx: data.get(#nx, or: $value.nx),
     ny: data.get(#ny, or: $value.ny),
-    obsrValue: data.get(#obsrValue, or: $value.obsrValue),
+    value: data.get(#value, or: $value.value),
   );
 
   @override

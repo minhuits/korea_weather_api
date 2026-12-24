@@ -7,7 +7,7 @@ This repository is a Pure Dart 3 (`sdk: ^3.8.0`) **Dart Pub Workspace** monorepo
 ## 1. Monorepo Scope & Constraints
 
 - **Workspace packages** (`resolution: workspace`):
-  - `packages/korea_data_core`: Shared `apis.data.go.kr` core (HTTP, `ServiceKey`, pagination, JSON/XML envelope parsing, `DataPortalDateTime`, `LambertConformalConic`, `GeoCoordinateX`/`GridCoordinateX`, `DataPortalException`).
+  - `packages/korea_data_core`: Shared `apis.data.go.kr` core (HTTP, `ServiceKey`, pagination, JSON/XML envelope parsing, `DataPortalDateTime`, `LambertConformalConic`, `GeoCoordinateConversion`/`GridCoordinateConversion`, `DataPortalException`).
   - `packages/korea_weather_api`: KMA Short-term (`VilageFcstInfoService_2.0`) & Mid-term (`MidFcstInfoService`) Forecast APIs.
   - `packages/airkorea_api`: Korea Environment Corporation AirKorea Open APIs (`ArpltnInforInqireSvc`, `MsrstnInfoInqireSvc`).
 - **Pure Dart 3 only**:

@@ -53,7 +53,7 @@ void main() {
 
         final client = KoreaWeatherClient(
           serviceKey: 'test-key',
-          httpClient: fakeHttp,
+          client: fakeHttp,
         );
 
         final result = await client.midTerm
@@ -69,7 +69,7 @@ void main() {
 
         result.match((err) => fail('Expected Right, got Left($err)'), (res) {
           expect(res.items, hasLength(1));
-          expect(res.items.first.wfSv, contains('대체로 맑겠습니다'));
+          expect(res.items.first.summary, contains('대체로 맑겠습니다'));
         });
       },
     );
@@ -119,7 +119,7 @@ void main() {
 
         final client = KoreaWeatherClient(
           serviceKey: 'test-key',
-          httpClient: fakeHttp,
+          client: fakeHttp,
         );
 
         final result = await client.midTerm
@@ -180,7 +180,7 @@ void main() {
         final client = KoreaWeatherClient(
           serviceKey: 'test-key',
           dataType: DataType.xml,
-          httpClient: fakeHttp,
+          client: fakeHttp,
         );
 
         final result = await client.midTerm
@@ -192,7 +192,7 @@ void main() {
 
         result.match((err) => fail('Expected Right, got Left($err)'), (res) {
           final item = res.items.first;
-          expect(item.regId, '11B10101');
+          expect(item.regionId, '11B10101');
           expect(item.taMin3, isNull);
           expect(item.taMin4, -5);
           expect(item.taMax4, 3);
@@ -241,7 +241,7 @@ void main() {
         final client = KoreaWeatherClient(
           serviceKey: 'test-key',
           dataType: DataType.xml,
-          httpClient: fakeHttp,
+          client: fakeHttp,
         );
 
         final result = await client.midTerm
@@ -265,7 +265,7 @@ void main() {
       () async {
         final client = KoreaWeatherClient(
           serviceKey: 'test-key',
-          httpClient: _FakeHttpClient(
+          client: _FakeHttpClient(
             (_) async => DataPortalRawResponse.make(statusCode: 200, body: ''),
           ),
         );

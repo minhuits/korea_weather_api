@@ -19,9 +19,9 @@ export 'src/index.dart'
         DataType,
         DioDataPortalClient,
         GeoCoordinate,
-        GeoCoordinateX,
+        GeoCoordinateConversion,
         GridCoordinate,
-        GridCoordinateX,
+        GridCoordinateConversion,
         KoreaLocation,
         LambertConformalConic,
         PaginationInfo,
@@ -30,4 +30,4 @@ export 'src/index.dart'
         ResponseEnvelope,
         ResponseHeader,
         ServiceKey,
-        UriRedactionX;
+        UriRedaction;

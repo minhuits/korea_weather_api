@@ -17,18 +17,28 @@ abstract final class MidTermSchedule {
     AutoWeatherBaseTime(:final dateTime) => _findAuto(dateTime),
   };
 
-  static DateTime _findAuto(DateTime dt) {
-    if (dt.hour < _morningReleaseHour) {
+  static DateTime _findAuto(DateTime dateTime) {
+    if (dateTime.hour < _morningReleaseHour) {
       return DateTime(
-        dt.year,
-        dt.month,
-        dt.day,
+        dateTime.year,
+        dateTime.month,
+        dateTime.day,
         _eveningReleaseHour,
       ).subtract(const Duration(days: 1));
     }
-    if (dt.hour < _eveningReleaseHour) {
-      return DateTime(dt.year, dt.month, dt.day, _morningReleaseHour);
+    if (dateTime.hour < _eveningReleaseHour) {
+      return DateTime(
+        dateTime.year,
+        dateTime.month,
+        dateTime.day,
+        _morningReleaseHour,
+      );
     }
-    return DateTime(dt.year, dt.month, dt.day, _eveningReleaseHour);
+    return DateTime(
+      dateTime.year,
+      dateTime.month,
+      dateTime.day,
+      _eveningReleaseHour,
+    );
   }
 }

@@ -13,17 +13,17 @@ import 'package:korea_data_core/src/index.dart'
 
 /// Reusable functional gateway for Korean Public Data Portal GET endpoints.
 ///
-/// Composes URI construction -> HTTP request -> status verification ->
-/// [ResponseEnvelope.parseEither] via `TaskEither.flatMap`, leaving Dart
+/// Composes URI construction -> request -> status verification ->
+/// [ResponseEnvelope.parse] via `TaskEither.flatMap`, leaving Dart
 /// `Error` / `UncheckedError` uncaught per `error_guard` conventions.
 final class DataPortalGateway {
   const DataPortalGateway({
-    required DataPortalClient httpClient,
+    required DataPortalClient client,
     this.host = DataPortalConfig.host,
     this.timeout,
-  }) : _httpClient = httpClient;
+  }) : _client = client;
 
-  final DataPortalClient _httpClient;
+  final DataPortalClient _client;
 
   /// Target API gateway host (defaults to `apis.data.go.kr`).
   final String host;
@@ -43,7 +43,7 @@ final class DataPortalGateway {
         .flatMap((response) => _ensureOk(response, path))
         .flatMap(
           (response) => TaskEither.fromEither(
-            ResponseEnvelope.parseEither<T>(
+            ResponseEnvelope.parse<T>(
               body: response.body,
               requestedType: dataType,
               fromJson: fromMap,
@@ -60,8 +60,8 @@ final class DataPortalGateway {
       Either.tryCatch(
         () => Uri.https(host, path, buildQuery()),
         (error, _) => switch (error) {
-          final DataPortalException e => e,
-          final Error err => throw err,
+          final DataPortalException exception => exception,
+          final Error dartError => throw dartError,
           _ => DataPortalException.validation(
             'Failed to build request URI for $path: $error',
             cause: error,
@@ -74,14 +74,14 @@ final class DataPortalGateway {
   DataPortalTask<DataPortalRawResponse> _sendRequest(Uri uri, String path) {
     return TaskEither(() async {
       try {
-        return Right(await _httpClient.request(uri, timeout: timeout));
-      } on DataPortalException catch (e) {
-        return Left(e);
-      } on Exception catch (e) {
+        return Right(await _client.request(uri, timeout: timeout));
+      } on DataPortalException catch (exception) {
+        return Left(exception);
+      } on Exception catch (exception) {
         return Left(
           DataPortalException.network(
-            'Unexpected error while requesting $path: $e',
-            cause: e,
+            'Unexpected error while requesting $path: $exception',
+            cause: exception,
           ),
         );
       }

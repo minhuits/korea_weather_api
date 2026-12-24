@@ -17,29 +17,28 @@ final class KoreaWeatherClient {
   KoreaWeatherClient({
     required String serviceKey,
     DataType dataType = DataType.json,
-    DataPortalClient? httpClient,
+    DataPortalClient? client,
     Duration timeout = DataPortalConfig.defaultTimeout,
     DataPortalLogger? onLog,
-  }) : _httpClient =
-           httpClient ??
-           DioDataPortalClient(defaultTimeout: timeout, onLog: onLog),
-       _ownsHttpClient = httpClient == null {
+  }) : _client =
+           client ?? DioDataPortalClient(defaultTimeout: timeout, onLog: onLog),
+       _ownsClient = client == null {
     shortTerm = ShortTermForecastService(
       serviceKey: serviceKey,
-      httpClient: _httpClient,
+      client: _client,
       defaultDataType: dataType,
       timeout: timeout,
     );
     midTerm = MidTermForecastService(
       serviceKey: serviceKey,
-      httpClient: _httpClient,
+      client: _client,
       defaultDataType: dataType,
       timeout: timeout,
     );
   }
 
-  final DataPortalClient _httpClient;
-  final bool _ownsHttpClient;
+  final DataPortalClient _client;
+  final bool _ownsClient;
 
   /// 단기예보 조회서비스 (`VilageFcstInfoService_2.0`) service namespace.
   late final ShortTermForecastService shortTerm;
@@ -47,10 +46,10 @@ final class KoreaWeatherClient {
   /// 중기예보 조회서비스 (`MidFcstInfoService`) service namespace.
   late final MidTermForecastService midTerm;
 
-  /// Releases the underlying HTTP client if owned by this instance.
+  /// Releases the underlying client if owned by this instance.
   void close() {
-    if (_ownsHttpClient) {
-      _httpClient.close();
+    if (_ownsClient) {
+      _client.close();
     }
   }
 }

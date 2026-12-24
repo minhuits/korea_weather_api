@@ -39,31 +39,31 @@ abstract final class _ForecastGrouping {
 }
 
 /// Domain grouping extension interface for [ShortTermForecastItem] iterables.
-extension ShortTermForecastIterableX on Iterable<ShortTermForecastItem> {
+extension ShortTermForecastGrouping on Iterable<ShortTermForecastItem> {
   /// Returns a chronologically sorted list of [ForecastGroup] grouped by forecast time.
   List<ForecastGroup> groupedByForecastTime() =>
       _ForecastGrouping.groupByForecastTime(
         this,
         dateOf: (item) => item.forecastDateTime,
         categoryOf: (item) => item.category,
-        valueOf: (item) => item.fcstValue,
+        valueOf: (item) => item.value,
       );
 }
 
 /// Domain grouping extension interface for [UltraShortForecastItem] iterables.
-extension UltraShortForecastIterableX on Iterable<UltraShortForecastItem> {
+extension UltraShortForecastGrouping on Iterable<UltraShortForecastItem> {
   /// Returns a chronologically sorted list of [ForecastGroup] grouped by forecast time.
   List<ForecastGroup> groupedByForecastTime() =>
       _ForecastGrouping.groupByForecastTime(
         this,
         dateOf: (item) => item.forecastDateTime,
         categoryOf: (item) => item.category,
-        valueOf: (item) => item.fcstValue,
+        valueOf: (item) => item.value,
       );
 }
 
 /// Convenience lookup extension interface for [UltraShortNowcastItem] iterables.
-extension UltraShortNowcastIterableX on Iterable<UltraShortNowcastItem> {
+extension UltraShortNowcastIndexing on Iterable<UltraShortNowcastItem> {
   /// Returns an unmodifiable map of nowcast items indexed by [WeatherCategory].
   Map<WeatherCategory, UltraShortNowcastItem> indexedByCategory() =>
       _ForecastGrouping.indexByCategory(this);

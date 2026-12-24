@@ -27,7 +27,7 @@ void main() {
     test('KoreaLocation compares grid and geo by value', () {
       final a = KoreaLocation.fromLatLng();
       final b = KoreaLocation.fromLatLng();
-      final c = KoreaLocation.grid(nx: 60, ny: 127);
+      final c = KoreaLocation.fromGrid(nx: 60, ny: 127);
 
       expect(a, equals(b));
       expect(a.hashCode, equals(b.hashCode));
@@ -35,8 +35,14 @@ void main() {
     });
 
     test('ResponseHeader and PaginationInfo support value equality', () {
-      const h1 = ResponseHeader(resultCode: '00', resultMsg: 'NORMAL_SERVICE');
-      const h2 = ResponseHeader(resultCode: '00', resultMsg: 'NORMAL_SERVICE');
+      const h1 = ResponseHeader(
+        resultCode: '00',
+        resultMessage: 'NORMAL_SERVICE',
+      );
+      const h2 = ResponseHeader(
+        resultCode: '00',
+        resultMessage: 'NORMAL_SERVICE',
+      );
       const p1 = PaginationInfo(pageNo: 1, numOfRows: 10, totalCount: 25);
       const p2 = PaginationInfo(pageNo: 1, numOfRows: 10, totalCount: 25);
 
@@ -46,7 +52,7 @@ void main() {
     });
 
     test('DataPortalResponse compares items list deeply', () {
-      const header = ResponseHeader(resultCode: '00', resultMsg: 'OK');
+      const header = ResponseHeader(resultCode: '00', resultMessage: 'OK');
       const pagination = PaginationInfo(
         pageNo: 1,
         numOfRows: 10,

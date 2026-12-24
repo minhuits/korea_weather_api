@@ -61,7 +61,7 @@ void main() {
 
       final client = KoreaWeatherClient(
         serviceKey: 'abc%2B123%2Fkey%3D%3D',
-        httpClient: fakeHttp,
+        client: fakeHttp,
       );
 
       final result = await client.shortTerm
@@ -122,12 +122,12 @@ void main() {
         final client = KoreaWeatherClient(
           serviceKey: 'decoded-key',
           dataType: DataType.xml,
-          httpClient: fakeHttp,
+          client: fakeHttp,
         );
 
         final result = await client.shortTerm
             .fetchForecast(
-              location: KoreaLocation.grid(nx: 55, ny: 127),
+              location: KoreaLocation.fromGrid(nx: 55, ny: 127),
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 5, 0)),
             )
             .run();
@@ -162,7 +162,7 @@ void main() {
         );
         final client500 = KoreaWeatherClient(
           serviceKey: 'key',
-          httpClient: http500,
+          client: http500,
         );
 
         final res500 = await client500.shortTerm.fetchVersion().run();
@@ -186,7 +186,7 @@ void main() {
         );
         final networkClient = KoreaWeatherClient(
           serviceKey: 'key',
-          httpClient: throwingHttp,
+          client: throwingHttp,
         );
         final networkRes = await networkClient.shortTerm.fetchNowcast().run();
         networkRes.match(
@@ -226,7 +226,7 @@ void main() {
         );
         final badDateClient = KoreaWeatherClient(
           serviceKey: 'key',
-          httpClient: badDateHttp,
+          client: badDateHttp,
         );
         final parseRes = await badDateClient.shortTerm.fetchNowcast().run();
         parseRes.match(

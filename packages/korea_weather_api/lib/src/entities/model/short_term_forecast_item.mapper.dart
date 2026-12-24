@@ -37,10 +37,11 @@ class ShortTermForecastItemMapper
     'category',
     _$category,
   );
-  static String _$fcstValue(ShortTermForecastItem v) => v.fcstValue;
-  static const Field<ShortTermForecastItem, String> _f$fcstValue = Field(
-    'fcstValue',
-    _$fcstValue,
+  static String _$value(ShortTermForecastItem v) => v.value;
+  static const Field<ShortTermForecastItem, String> _f$value = Field(
+    'value',
+    _$value,
+    key: r'fcstValue',
   );
   static int _$nx(ShortTermForecastItem v) => v.nx;
   static const Field<ShortTermForecastItem, int> _f$nx = Field(
@@ -60,7 +61,7 @@ class ShortTermForecastItemMapper
     #baseDateTime: _f$baseDateTime,
     #forecastDateTime: _f$forecastDateTime,
     #category: _f$category,
-    #fcstValue: _f$fcstValue,
+    #value: _f$value,
     #nx: _f$nx,
     #ny: _f$ny,
   };
@@ -72,7 +73,7 @@ class ShortTermForecastItemMapper
       baseDateTime: data.dec(_f$baseDateTime),
       forecastDateTime: data.dec(_f$forecastDateTime),
       category: data.dec(_f$category),
-      fcstValue: data.dec(_f$fcstValue),
+      value: data.dec(_f$value),
       nx: data.dec(_f$nx),
       ny: data.dec(_f$ny),
     );
@@ -152,7 +153,7 @@ abstract class ShortTermForecastItemCopyWith<
     DateTime? baseDateTime,
     DateTime? forecastDateTime,
     String? category,
-    String? fcstValue,
+    String? value,
     int? nx,
     int? ny,
   });
@@ -174,7 +175,7 @@ class _ShortTermForecastItemCopyWithImpl<$R, $Out>
     DateTime? baseDateTime,
     DateTime? forecastDateTime,
     String? category,
-    String? fcstValue,
+    String? value,
     int? nx,
     int? ny,
   }) => $apply(
@@ -182,7 +183,7 @@ class _ShortTermForecastItemCopyWithImpl<$R, $Out>
       if (baseDateTime != null) #baseDateTime: baseDateTime,
       if (forecastDateTime != null) #forecastDateTime: forecastDateTime,
       if (category != null) #category: category,
-      if (fcstValue != null) #fcstValue: fcstValue,
+      if (value != null) #value: value,
       if (nx != null) #nx: nx,
       if (ny != null) #ny: ny,
     }),
@@ -192,7 +193,7 @@ class _ShortTermForecastItemCopyWithImpl<$R, $Out>
     baseDateTime: data.get(#baseDateTime, or: $value.baseDateTime),
     forecastDateTime: data.get(#forecastDateTime, or: $value.forecastDateTime),
     category: data.get(#category, or: $value.category),
-    fcstValue: data.get(#fcstValue, or: $value.fcstValue),
+    value: data.get(#value, or: $value.value),
     nx: data.get(#nx, or: $value.nx),
     ny: data.get(#ny, or: $value.ny),
   );

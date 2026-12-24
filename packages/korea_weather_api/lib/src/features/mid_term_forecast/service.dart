@@ -5,8 +5,8 @@ import 'package:korea_weather_api/src/index.dart'
         KmaApiConfig,
         MidLandItem,
         MidOutlookItem,
-        MidOutlookRequestX,
-        MidRegionRequestX,
+        MidOutlookRequestQuery,
+        MidRegionRequestQuery,
         MidSeaItem,
         MidTemperatureItem,
         MidTermQuery,
@@ -19,11 +19,11 @@ import 'package:korea_weather_api/src/index.dart'
 final class MidTermForecastService {
   MidTermForecastService({
     required String serviceKey,
-    required DataPortalClient httpClient,
+    required DataPortalClient client,
     this.defaultDataType = DataType.json,
     Duration? timeout,
   }) : _query = MidTermQuery(serviceKey: serviceKey),
-       _gateway = DataPortalGateway(httpClient: httpClient, timeout: timeout);
+       _gateway = DataPortalGateway(client: client, timeout: timeout);
 
   final MidTermQuery _query;
   final DataPortalGateway _gateway;

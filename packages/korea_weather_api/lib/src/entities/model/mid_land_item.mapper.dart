@@ -22,8 +22,12 @@ class MidLandItemMapper extends ClassMapperBase<MidLandItem> {
   @override
   final String id = 'MidLandItem';
 
-  static String _$regId(MidLandItem v) => v.regId;
-  static const Field<MidLandItem, String> _f$regId = Field('regId', _$regId);
+  static String _$regionId(MidLandItem v) => v.regionId;
+  static const Field<MidLandItem, String> _f$regionId = Field(
+    'regionId',
+    _$regionId,
+    key: r'regId',
+  );
   static int? _$rnSt3Am(MidLandItem v) => v.rnSt3Am;
   static const Field<MidLandItem, int> _f$rnSt3Am = Field(
     'rnSt3Am',
@@ -196,7 +200,7 @@ class MidLandItemMapper extends ClassMapperBase<MidLandItem> {
 
   @override
   final MappableFields<MidLandItem> fields = const {
-    #regId: _f$regId,
+    #regionId: _f$regionId,
     #rnSt3Am: _f$rnSt3Am,
     #rnSt3Pm: _f$rnSt3Pm,
     #rnSt4Am: _f$rnSt4Am,
@@ -227,7 +231,7 @@ class MidLandItemMapper extends ClassMapperBase<MidLandItem> {
 
   static MidLandItem _instantiate(DecodingData data) {
     return MidLandItem(
-      regId: data.dec(_f$regId),
+      regionId: data.dec(_f$regionId),
       rnSt3Am: data.dec(_f$rnSt3Am),
       rnSt3Pm: data.dec(_f$rnSt3Pm),
       rnSt4Am: data.dec(_f$rnSt4Am),
@@ -318,7 +322,7 @@ extension MidLandItemValueCopy<$R, $Out>
 abstract class MidLandItemCopyWith<$R, $In extends MidLandItem, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
   $R call({
-    String? regId,
+    String? regionId,
     int? rnSt3Am,
     int? rnSt3Pm,
     int? rnSt4Am,
@@ -359,7 +363,7 @@ class _MidLandItemCopyWithImpl<$R, $Out>
       MidLandItemMapper.ensureInitialized();
   @override
   $R call({
-    String? regId,
+    String? regionId,
     Object? rnSt3Am = $none,
     Object? rnSt3Pm = $none,
     Object? rnSt4Am = $none,
@@ -388,7 +392,7 @@ class _MidLandItemCopyWithImpl<$R, $Out>
     Object? wf10 = $none,
   }) => $apply(
     FieldCopyWithData({
-      if (regId != null) #regId: regId,
+      if (regionId != null) #regionId: regionId,
       if (rnSt3Am != $none) #rnSt3Am: rnSt3Am,
       if (rnSt3Pm != $none) #rnSt3Pm: rnSt3Pm,
       if (rnSt4Am != $none) #rnSt4Am: rnSt4Am,
@@ -419,7 +423,7 @@ class _MidLandItemCopyWithImpl<$R, $Out>
   );
   @override
   MidLandItem $make(CopyWithData data) => MidLandItem(
-    regId: data.get(#regId, or: $value.regId),
+    regionId: data.get(#regionId, or: $value.regionId),
     rnSt3Am: data.get(#rnSt3Am, or: $value.rnSt3Am),
     rnSt3Pm: data.get(#rnSt3Pm, or: $value.rnSt3Pm),
     rnSt4Am: data.get(#rnSt4Am, or: $value.rnSt4Am),

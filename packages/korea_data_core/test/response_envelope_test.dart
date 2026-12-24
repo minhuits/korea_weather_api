@@ -25,7 +25,7 @@ void main() {
       }
       ''';
 
-      final result = ResponseEnvelope.parse<Map<String, dynamic>>(
+      final result = ResponseEnvelope.parseOrThrow<Map<String, dynamic>>(
         body: jsonBody,
         requestedType: DataType.json,
         fromJson: (m) => m,
@@ -70,7 +70,7 @@ void main() {
       </response>
       ''';
 
-      final result = ResponseEnvelope.parse<Map<String, dynamic>>(
+      final result = ResponseEnvelope.parseOrThrow<Map<String, dynamic>>(
         body: xmlBody,
         requestedType: DataType.xml,
         fromJson: (m) => m,
@@ -109,7 +109,7 @@ void main() {
       </response>
       ''';
 
-        final result = ResponseEnvelope.parse<Map<String, dynamic>>(
+        final result = ResponseEnvelope.parseOrThrow<Map<String, dynamic>>(
           body: singleXml,
           requestedType: DataType.xml,
           fromJson: (m) => m,
@@ -132,7 +132,7 @@ void main() {
       ''';
 
         expect(
-          () => ResponseEnvelope.parse<Map<String, dynamic>>(
+          () => ResponseEnvelope.parseOrThrow<Map<String, dynamic>>(
             body: noDataJson,
             requestedType: DataType.json,
             fromJson: (m) => m,
@@ -162,7 +162,7 @@ void main() {
       ''';
 
       expect(
-        () => ResponseEnvelope.parse<Map<String, dynamic>>(
+        () => ResponseEnvelope.parseOrThrow<Map<String, dynamic>>(
           body: gatewayXmlError,
           requestedType: DataType.json,
           fromJson: (m) => m,

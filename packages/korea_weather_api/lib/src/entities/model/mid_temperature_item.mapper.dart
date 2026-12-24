@@ -22,10 +22,11 @@ class MidTemperatureItemMapper extends ClassMapperBase<MidTemperatureItem> {
   @override
   final String id = 'MidTemperatureItem';
 
-  static String _$regId(MidTemperatureItem v) => v.regId;
-  static const Field<MidTemperatureItem, String> _f$regId = Field(
-    'regId',
-    _$regId,
+  static String _$regionId(MidTemperatureItem v) => v.regionId;
+  static const Field<MidTemperatureItem, String> _f$regionId = Field(
+    'regionId',
+    _$regionId,
+    key: r'regId',
   );
   static int? _$taMin3(MidTemperatureItem v) => v.taMin3;
   static const Field<MidTemperatureItem, int> _f$taMin3 = Field(
@@ -142,7 +143,7 @@ class MidTemperatureItemMapper extends ClassMapperBase<MidTemperatureItem> {
 
   @override
   final MappableFields<MidTemperatureItem> fields = const {
-    #regId: _f$regId,
+    #regionId: _f$regionId,
     #taMin3: _f$taMin3,
     #taMax3: _f$taMax3,
     #taMin4: _f$taMin4,
@@ -163,7 +164,7 @@ class MidTemperatureItemMapper extends ClassMapperBase<MidTemperatureItem> {
 
   static MidTemperatureItem _instantiate(DecodingData data) {
     return MidTemperatureItem(
-      regId: data.dec(_f$regId),
+      regionId: data.dec(_f$regionId),
       taMin3: data.dec(_f$taMin3),
       taMax3: data.dec(_f$taMax3),
       taMin4: data.dec(_f$taMin4),
@@ -255,7 +256,7 @@ abstract class MidTemperatureItemCopyWith<
 >
     implements ClassCopyWith<$R, $In, $Out> {
   $R call({
-    String? regId,
+    String? regionId,
     int? taMin3,
     int? taMax3,
     int? taMin4,
@@ -288,7 +289,7 @@ class _MidTemperatureItemCopyWithImpl<$R, $Out>
       MidTemperatureItemMapper.ensureInitialized();
   @override
   $R call({
-    String? regId,
+    String? regionId,
     Object? taMin3 = $none,
     Object? taMax3 = $none,
     Object? taMin4 = $none,
@@ -307,7 +308,7 @@ class _MidTemperatureItemCopyWithImpl<$R, $Out>
     Object? taMax10 = $none,
   }) => $apply(
     FieldCopyWithData({
-      if (regId != null) #regId: regId,
+      if (regionId != null) #regionId: regionId,
       if (taMin3 != $none) #taMin3: taMin3,
       if (taMax3 != $none) #taMax3: taMax3,
       if (taMin4 != $none) #taMin4: taMin4,
@@ -328,7 +329,7 @@ class _MidTemperatureItemCopyWithImpl<$R, $Out>
   );
   @override
   MidTemperatureItem $make(CopyWithData data) => MidTemperatureItem(
-    regId: data.get(#regId, or: $value.regId),
+    regionId: data.get(#regionId, or: $value.regionId),
     taMin3: data.get(#taMin3, or: $value.taMin3),
     taMax3: data.get(#taMax3, or: $value.taMax3),
     taMin4: data.get(#taMin4, or: $value.taMin4),

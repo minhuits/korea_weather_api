@@ -22,14 +22,18 @@ class MidOutlookItemMapper extends ClassMapperBase<MidOutlookItem> {
   @override
   final String id = 'MidOutlookItem';
 
-  static String _$wfSv(MidOutlookItem v) => v.wfSv;
-  static const Field<MidOutlookItem, String> _f$wfSv = Field('wfSv', _$wfSv);
+  static String _$summary(MidOutlookItem v) => v.summary;
+  static const Field<MidOutlookItem, String> _f$summary = Field(
+    'summary',
+    _$summary,
+    key: r'wfSv',
+  );
 
   @override
-  final MappableFields<MidOutlookItem> fields = const {#wfSv: _f$wfSv};
+  final MappableFields<MidOutlookItem> fields = const {#summary: _f$summary};
 
   static MidOutlookItem _instantiate(DecodingData data) {
-    return MidOutlookItem(wfSv: data.dec(_f$wfSv));
+    return MidOutlookItem(summary: data.dec(_f$summary));
   }
 
   @override
@@ -94,7 +98,7 @@ extension MidOutlookItemValueCopy<$R, $Out>
 
 abstract class MidOutlookItemCopyWith<$R, $In extends MidOutlookItem, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
-  $R call({String? wfSv});
+  $R call({String? summary});
   MidOutlookItemCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
   );
@@ -109,11 +113,11 @@ class _MidOutlookItemCopyWithImpl<$R, $Out>
   late final ClassMapperBase<MidOutlookItem> $mapper =
       MidOutlookItemMapper.ensureInitialized();
   @override
-  $R call({String? wfSv}) =>
-      $apply(FieldCopyWithData({if (wfSv != null) #wfSv: wfSv}));
+  $R call({String? summary}) =>
+      $apply(FieldCopyWithData({if (summary != null) #summary: summary}));
   @override
   MidOutlookItem $make(CopyWithData data) =>
-      MidOutlookItem(wfSv: data.get(#wfSv, or: $value.wfSv));
+      MidOutlookItem(summary: data.get(#summary, or: $value.summary));
 
   @override
   MidOutlookItemCopyWith<$R2, MidOutlookItem, $Out2> $chain<$R2, $Out2>(
