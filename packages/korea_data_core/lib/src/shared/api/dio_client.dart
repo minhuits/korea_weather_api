@@ -3,11 +3,11 @@ import 'package:error_guard_dio/error_guard_dio.dart';
 
 import 'package:korea_data_core/src/index.dart'
     show
-        KoreaDataConfig,
-        KoreaDataException,
-        KoreaDataHttpClient,
-        KoreaDataHttpResponse,
-        KoreaDataLogger;
+        DataPortalConfig,
+        DataPortalException,
+        DataPortalClient,
+        DataPortalRawResponse,
+        DataPortalLogger;
 
 /// Pure [Uri] extension for redacting Public Data Portal service keys before logging.
 extension UriRedactionX on Uri {
@@ -24,12 +24,12 @@ extension UriRedactionX on Uri {
   }
 }
 
-/// Default [KoreaDataHttpClient] implementation backed by `package:dio` and
+/// Default [DataPortalClient] implementation backed by `package:dio` and
 /// `package:error_guard_dio`.
-final class DioKoreaDataClient implements KoreaDataHttpClient {
-  DioKoreaDataClient({
+final class DioDataPortalClient implements DataPortalClient {
+  DioDataPortalClient({
     Dio? dio,
-    this.defaultTimeout = KoreaDataConfig.defaultTimeout,
+    this.defaultTimeout = DataPortalConfig.defaultTimeout,
     this.onLog,
   }) : _dio =
            dio ??
@@ -50,10 +50,10 @@ final class DioKoreaDataClient implements KoreaDataHttpClient {
 
   /// Optional log callback. Service keys in query strings are automatically
   /// redacted before logging.
-  final KoreaDataLogger? onLog;
+  final DataPortalLogger? onLog;
 
   @override
-  Future<KoreaDataHttpResponse> request(
+  Future<DataPortalRawResponse> request(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,
@@ -72,7 +72,7 @@ final class DioKoreaDataClient implements KoreaDataHttpClient {
               responseType: ResponseType.plain,
             ),
           )
-          .guardDio(prefix: 'KoreaDataHttp');
+          .guardDio(prefix: 'DataPortal');
 
       final statusCode = response.statusCode ?? 200;
       final body = response.data ?? '';
@@ -83,20 +83,20 @@ final class DioKoreaDataClient implements KoreaDataHttpClient {
           entry.key: entry.value.join(', '),
       };
 
-      return KoreaDataHttpResponse(
+      return DataPortalRawResponse(
         statusCode: statusCode,
         body: body,
         headers: flattenedHeaders,
       );
     } on DioGuardException catch (e) {
       if (e.statusCode case final statusCode?) {
-        throw KoreaDataException.http(
+        throw DataPortalException.http(
           statusCode: statusCode,
           detail: e.message.english,
           cause: e,
         );
       }
-      throw KoreaDataException.network(e.message.english, cause: e);
+      throw DataPortalException.network(e.message.english, cause: e);
     }
   }
 

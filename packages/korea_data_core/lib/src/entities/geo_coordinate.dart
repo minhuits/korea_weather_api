@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:zard/zard.dart';
 
-import 'package:korea_data_core/src/index.dart' show KoreaDataException;
+import 'package:korea_data_core/src/index.dart' show DataPortalException;
 
 /// WGS84 geographic coordinate (latitude / longitude in decimal degrees).
 final class GeoCoordinate extends Equatable {
@@ -23,21 +23,21 @@ final class GeoCoordinate extends Equatable {
 
   /// Creates a `zard`-validated [GeoCoordinate] (defaults to Seoul City Hall).
   ///
-  /// Throws [KoreaDataException] (`KoreaDataErrorType.validation`) when out of range.
+  /// Throws [DataPortalException] (`DataPortalErrorType.validation`) when out of range.
   factory GeoCoordinate.validated({
     double latitude = seoulLatitude,
     double longitude = seoulLongitude,
   }) {
     final latResult = _latSchema.safeParse(latitude);
     if (!latResult.success) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         latResult.error?.issues.firstOrNull?.message ?? 'Invalid latitude.',
         value: latitude,
       );
     }
     final lngResult = _lngSchema.safeParse(longitude);
     if (!lngResult.success) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         lngResult.error?.issues.firstOrNull?.message ?? 'Invalid longitude.',
         value: longitude,
       );

@@ -2,16 +2,16 @@ import 'package:test/test.dart';
 
 import 'package:korea_data_core/korea_data_core.dart';
 
-final class _StubHttpClient implements KoreaDataHttpClient {
+final class _StubHttpClient implements DataPortalClient {
   _StubHttpClient(this._handler);
 
-  final Future<KoreaDataHttpResponse> Function(Uri uri, Duration? timeout)
+  final Future<DataPortalRawResponse> Function(Uri uri, Duration? timeout)
   _handler;
   Uri? lastUri;
   Duration? lastTimeout;
 
   @override
-  Future<KoreaDataHttpResponse> request(
+  Future<DataPortalRawResponse> request(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,
@@ -26,12 +26,12 @@ final class _StubHttpClient implements KoreaDataHttpClient {
 }
 
 void main() {
-  group('KoreaDataGateway', () {
+  group('DataPortalGateway', () {
     test(
       'builds HTTPS URI, forwards timeout, and parses JSON response',
       () async {
         final client = _StubHttpClient(
-          (_, _) async => KoreaDataHttpResponse.make(
+          (_, _) async => DataPortalRawResponse.make(
             statusCode: 200,
             body:
                 '{"response":{"header":{"resultCode":"00","resultMsg":"NORMAL_SERVICE"},'
@@ -40,7 +40,7 @@ void main() {
           ),
         );
 
-        final gateway = KoreaDataGateway(
+        final gateway = DataPortalGateway(
           httpClient: client,
           timeout: const Duration(seconds: 15),
         );
@@ -55,7 +55,7 @@ void main() {
             .run();
 
         expect(client.lastUri?.scheme, equals('https'));
-        expect(client.lastUri?.host, equals(KoreaDataConfig.host));
+        expect(client.lastUri?.host, equals(DataPortalConfig.host));
         expect(client.lastUri?.path, equals('/test/endpoint'));
         expect(client.lastUri?.queryParameters['pageNo'], equals('1'));
         expect(client.lastTimeout, equals(const Duration(seconds: 15)));
@@ -69,12 +69,12 @@ void main() {
       },
     );
 
-    test('maps non-2xx HTTP response to KoreaDataErrorType.http', () async {
+    test('maps non-2xx HTTP response to DataPortalErrorType.http', () async {
       final client = _StubHttpClient(
         (_, _) async =>
-            KoreaDataHttpResponse.make(statusCode: 503, body: 'Unavailable'),
+            DataPortalRawResponse.make(statusCode: 503, body: 'Unavailable'),
       );
-      final gateway = KoreaDataGateway(httpClient: client);
+      final gateway = DataPortalGateway(httpClient: client);
 
       final result = await gateway
           .fetch<Map<String, dynamic>>(
@@ -86,45 +86,45 @@ void main() {
           .run();
 
       result.match((error) {
-        expect(error.type, equals(KoreaDataErrorType.http));
+        expect(error.type, equals(DataPortalErrorType.http));
         expect(error.statusCode, equals(503));
       }, (_) => fail('Expected Left'));
     });
 
     test(
-      'maps KoreaDataException thrown in buildQuery to Left without calling HTTP',
+      'maps DataPortalException thrown in buildQuery to Left without calling HTTP',
       () async {
         var called = false;
         final client = _StubHttpClient((_, _) async {
           called = true;
-          return KoreaDataHttpResponse.make(statusCode: 200, body: '');
+          return DataPortalRawResponse.make(statusCode: 200, body: '');
         });
-        final gateway = KoreaDataGateway(httpClient: client);
+        final gateway = DataPortalGateway(httpClient: client);
 
         final result = await gateway
             .fetch<Map<String, dynamic>>(
               path: '/test/endpoint',
               dataType: DataType.json,
               buildQuery: () =>
-                  throw KoreaDataException.validation('bad query'),
+                  throw DataPortalException.validation('bad query'),
               fromMap: (map) => map,
             )
             .run();
 
         expect(called, isFalse);
         result.match((error) {
-          expect(error.type, equals(KoreaDataErrorType.validation));
+          expect(error.type, equals(DataPortalErrorType.validation));
         }, (_) => fail('Expected Left'));
       },
     );
 
     test(
-      'maps unexpected Exception from httpClient to KoreaDataErrorType.network',
+      'maps unexpected Exception from httpClient to DataPortalErrorType.network',
       () async {
         final client = _StubHttpClient(
           (_, _) async => throw const FormatException('socket broken'),
         );
-        final gateway = KoreaDataGateway(httpClient: client);
+        final gateway = DataPortalGateway(httpClient: client);
 
         final result = await gateway
             .fetch<Map<String, dynamic>>(
@@ -136,16 +136,16 @@ void main() {
             .run();
 
         result.match((error) {
-          expect(error.type, equals(KoreaDataErrorType.network));
+          expect(error.type, equals(DataPortalErrorType.network));
         }, (_) => fail('Expected Left'));
       },
     );
 
     test('never swallows Dart Error thrown in buildQuery', () async {
       final client = _StubHttpClient(
-        (_, _) async => KoreaDataHttpResponse.make(statusCode: 200, body: ''),
+        (_, _) async => DataPortalRawResponse.make(statusCode: 200, body: ''),
       );
-      final gateway = KoreaDataGateway(httpClient: client);
+      final gateway = DataPortalGateway(httpClient: client);
 
       expect(
         () => gateway

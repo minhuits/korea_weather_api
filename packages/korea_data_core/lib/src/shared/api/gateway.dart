@@ -3,12 +3,12 @@ import 'package:fpdart/fpdart.dart';
 import 'package:korea_data_core/src/index.dart'
     show
         DataType,
-        KoreaDataConfig,
-        KoreaDataException,
-        KoreaDataHttpClient,
-        KoreaDataHttpResponse,
-        KoreaDataResponse,
-        KoreaDataTask,
+        DataPortalConfig,
+        DataPortalException,
+        DataPortalClient,
+        DataPortalRawResponse,
+        DataPortalResponse,
+        DataPortalTask,
         ResponseEnvelope;
 
 /// Reusable functional gateway for Korean Public Data Portal GET endpoints.
@@ -16,14 +16,14 @@ import 'package:korea_data_core/src/index.dart'
 /// Composes URI construction -> HTTP request -> status verification ->
 /// [ResponseEnvelope.parseEither] via `TaskEither.flatMap`, leaving Dart
 /// `Error` / `UncheckedError` uncaught per `error_guard` conventions.
-final class KoreaDataGateway {
-  const KoreaDataGateway({
-    required KoreaDataHttpClient httpClient,
-    this.host = KoreaDataConfig.host,
+final class DataPortalGateway {
+  const DataPortalGateway({
+    required DataPortalClient httpClient,
+    this.host = DataPortalConfig.host,
     this.timeout,
   }) : _httpClient = httpClient;
 
-  final KoreaDataHttpClient _httpClient;
+  final DataPortalClient _httpClient;
 
   /// Target API gateway host (defaults to `apis.data.go.kr`).
   final String host;
@@ -32,7 +32,7 @@ final class KoreaDataGateway {
   final Duration? timeout;
 
   /// Fetches and parses a GET endpoint at [path] using [buildQuery] and [fromMap].
-  KoreaDataTask<KoreaDataResponse<T>> fetch<T>({
+  DataPortalTask<DataPortalResponse<T>> fetch<T>({
     required String path,
     required DataType dataType,
     required Map<String, String> Function() buildQuery,
@@ -52,7 +52,7 @@ final class KoreaDataGateway {
         );
   }
 
-  KoreaDataTask<Uri> _buildUri(
+  DataPortalTask<Uri> _buildUri(
     String path,
     Map<String, String> Function() buildQuery,
   ) {
@@ -60,9 +60,9 @@ final class KoreaDataGateway {
       Either.tryCatch(
         () => Uri.https(host, path, buildQuery()),
         (error, _) => switch (error) {
-          final KoreaDataException e => e,
+          final DataPortalException e => e,
           final Error err => throw err,
-          _ => KoreaDataException.validation(
+          _ => DataPortalException.validation(
             'Failed to build request URI for $path: $error',
             cause: error,
           ),
@@ -71,15 +71,15 @@ final class KoreaDataGateway {
     );
   }
 
-  KoreaDataTask<KoreaDataHttpResponse> _sendRequest(Uri uri, String path) {
+  DataPortalTask<DataPortalRawResponse> _sendRequest(Uri uri, String path) {
     return TaskEither(() async {
       try {
         return Right(await _httpClient.request(uri, timeout: timeout));
-      } on KoreaDataException catch (e) {
+      } on DataPortalException catch (e) {
         return Left(e);
       } on Exception catch (e) {
         return Left(
-          KoreaDataException.network(
+          DataPortalException.network(
             'Unexpected error while requesting $path: $e',
             cause: e,
           ),
@@ -88,15 +88,15 @@ final class KoreaDataGateway {
     });
   }
 
-  KoreaDataTask<KoreaDataHttpResponse> _ensureOk(
-    KoreaDataHttpResponse response,
+  DataPortalTask<DataPortalRawResponse> _ensureOk(
+    DataPortalRawResponse response,
     String path,
   ) {
     if (response.statusCode >= 200 && response.statusCode < 300) {
       return TaskEither.right(response);
     }
     return TaskEither.left(
-      KoreaDataException.http(
+      DataPortalException.http(
         statusCode: response.statusCode,
         detail: 'HTTP ${response.statusCode} from $path',
       ),

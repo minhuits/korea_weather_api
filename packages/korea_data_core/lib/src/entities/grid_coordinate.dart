@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:zard/zard.dart';
 
-import 'package:korea_data_core/src/index.dart' show KoreaDataException;
+import 'package:korea_data_core/src/index.dart' show DataPortalException;
 
 /// KMA DFS (Digital Forecast System) grid coordinate (`nx`, `ny`).
 final class GridCoordinate extends Equatable {
@@ -22,18 +22,18 @@ final class GridCoordinate extends Equatable {
 
   /// Creates a `zard`-validated [GridCoordinate] (defaults to Seoul `60, 127`).
   ///
-  /// Throws [KoreaDataException] (`KoreaDataErrorType.validation`) when out of KMA grid bounds.
+  /// Throws [DataPortalException] (`DataPortalErrorType.validation`) when out of KMA grid bounds.
   factory GridCoordinate.validated({int nx = seoulNx, int ny = seoulNy}) {
     final nxResult = _nxSchema.safeParse(nx);
     if (!nxResult.success) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         nxResult.error?.issues.firstOrNull?.message ?? 'Invalid nx.',
         value: nx,
       );
     }
     final nyResult = _nySchema.safeParse(ny);
     if (!nyResult.success) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         nyResult.error?.issues.firstOrNull?.message ?? 'Invalid ny.',
         value: ny,
       );

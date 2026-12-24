@@ -1,10 +1,10 @@
 import 'package:korea_data_core/korea_data_core.dart'
     show
         DataType,
-        KoreaDataGateway,
-        KoreaDataHttpClient,
-        KoreaDataResponse,
-        KoreaDataTask;
+        DataPortalGateway,
+        DataPortalClient,
+        DataPortalResponse,
+        DataPortalTask;
 import 'package:korea_weather_api/src/index.dart'
     show
         KmaApiConfig,
@@ -20,18 +20,18 @@ import 'package:korea_weather_api/src/index.dart'
 /// Thin endpoint facade for KMA 중기예보 조회서비스 (`MidFcstInfoService`).
 ///
 /// Delegates request validation/assembly to [MidTermQuery] and
-/// HTTP dispatch/parsing/error boundaries to [KoreaDataGateway].
+/// HTTP dispatch/parsing/error boundaries to [DataPortalGateway].
 final class MidTermForecastService {
   MidTermForecastService({
     required String serviceKey,
-    required KoreaDataHttpClient httpClient,
+    required DataPortalClient httpClient,
     this.defaultDataType = DataType.json,
     Duration? timeout,
   }) : _query = MidTermQuery(serviceKey: serviceKey),
-       _gateway = KoreaDataGateway(httpClient: httpClient, timeout: timeout);
+       _gateway = DataPortalGateway(httpClient: httpClient, timeout: timeout);
 
   final MidTermQuery _query;
-  final KoreaDataGateway _gateway;
+  final DataPortalGateway _gateway;
 
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
@@ -39,7 +39,7 @@ final class MidTermForecastService {
   /// 중기전망조회 (`getMidFcst`).
   ///
   /// [stationId] defaults to `'108'` (전국).
-  KoreaDataTask<KoreaDataResponse<MidOutlookItem>> fetchOutlook({
+  DataPortalTask<DataPortalResponse<MidOutlookItem>> fetchOutlook({
     String stationId = '108',
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -66,7 +66,7 @@ final class MidTermForecastService {
   /// 중기육상예보조회 (`getMidLandFcst`).
   ///
   /// Example [regionId]: `'11B00000'` (서울·인천·경기도).
-  KoreaDataTask<KoreaDataResponse<MidLandItem>> fetchLand({
+  DataPortalTask<DataPortalResponse<MidLandItem>> fetchLand({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -85,7 +85,7 @@ final class MidTermForecastService {
   /// 중기기온조회 (`getMidTa`).
   ///
   /// Example [regionId]: `'11B10101'` (서울).
-  KoreaDataTask<KoreaDataResponse<MidTemperatureItem>> fetchTemperature({
+  DataPortalTask<DataPortalResponse<MidTemperatureItem>> fetchTemperature({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -104,7 +104,7 @@ final class MidTermForecastService {
   /// 중기해상예보조회 (`getMidSeaFcst`).
   ///
   /// Example [regionId]: `'12A20000'` (서해중부).
-  KoreaDataTask<KoreaDataResponse<MidSeaItem>> fetchSea({
+  DataPortalTask<DataPortalResponse<MidSeaItem>> fetchSea({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -120,7 +120,7 @@ final class MidTermForecastService {
     fromMap: MidSeaItem.fromMap,
   );
 
-  KoreaDataTask<KoreaDataResponse<T>> _fetchRegion<T>({
+  DataPortalTask<DataPortalResponse<T>> _fetchRegion<T>({
     required String path,
     required String regionId,
     required WeatherBaseTime? baseTime,

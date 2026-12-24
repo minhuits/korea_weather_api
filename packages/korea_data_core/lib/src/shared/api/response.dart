@@ -42,8 +42,8 @@ final class PaginationInfo extends Equatable {
 }
 
 /// Generic envelope for Korean Public Data Portal Open API responses.
-final class KoreaDataResponse<T> extends Equatable {
-  const KoreaDataResponse({
+final class DataPortalResponse<T> extends Equatable {
+  const DataPortalResponse({
     required this.header,
     required this.pagination,
     required this.dataType,
@@ -60,6 +60,6 @@ final class KoreaDataResponse<T> extends Equatable {
 
   @override
   String toString() =>
-      'KoreaDataResponse(header: $header, pagination: $pagination, '
+      'DataPortalResponse(header: $header, pagination: $pagination, '
       'dataType: $dataType, items: ${items.length})';
 }

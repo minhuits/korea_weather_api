@@ -1,10 +1,10 @@
 import 'package:korea_data_core/korea_data_core.dart'
     show
         DataType,
-        DioKoreaDataClient,
-        KoreaDataConfig,
-        KoreaDataHttpClient,
-        KoreaDataLogger;
+        DioDataPortalClient,
+        DataPortalConfig,
+        DataPortalClient,
+        DataPortalLogger;
 import 'package:korea_weather_api/src/index.dart'
     show MidTermForecastService, ShortTermForecastService;
 
@@ -17,12 +17,12 @@ final class KoreaWeatherClient {
   KoreaWeatherClient({
     required String serviceKey,
     DataType dataType = DataType.json,
-    KoreaDataHttpClient? httpClient,
-    Duration timeout = KoreaDataConfig.defaultTimeout,
-    KoreaDataLogger? onLog,
+    DataPortalClient? httpClient,
+    Duration timeout = DataPortalConfig.defaultTimeout,
+    DataPortalLogger? onLog,
   }) : _httpClient =
            httpClient ??
-           DioKoreaDataClient(defaultTimeout: timeout, onLog: onLog),
+           DioDataPortalClient(defaultTimeout: timeout, onLog: onLog),
        _ownsHttpClient = httpClient == null {
     shortTerm = ShortTermForecastService(
       serviceKey: serviceKey,
@@ -38,7 +38,7 @@ final class KoreaWeatherClient {
     );
   }
 
-  final KoreaDataHttpClient _httpClient;
+  final DataPortalClient _httpClient;
   final bool _ownsHttpClient;
 
   /// 단기예보 조회서비스 (`VilageFcstInfoService_2.0`) service namespace.

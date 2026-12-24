@@ -22,9 +22,9 @@ final class _FakeDioAdapter implements HttpClientAdapter {
 }
 
 void main() {
-  group('DioKoreaDataClient', () {
+  group('DioDataPortalClient', () {
     test(
-      'returns KoreaDataHttpResponse and redacts serviceKey in logs',
+      'returns DataPortalRawResponse and redacts serviceKey in logs',
       () async {
         final logs = <String>[];
         final dio = Dio()
@@ -38,7 +38,7 @@ void main() {
             ),
           );
 
-        final client = DioKoreaDataClient(dio: dio, onLog: logs.add);
+        final client = DioDataPortalClient(dio: dio, onLog: logs.add);
         final uri = Uri.https('apis.data.go.kr', '/test', {
           'serviceKey': 'super-secret',
           'pageNo': '1',
@@ -62,14 +62,14 @@ void main() {
             (_) async => ResponseBody.fromString('Internal Error', 500),
           );
 
-        final client = DioKoreaDataClient(dio: dio);
+        final client = DioDataPortalClient(dio: dio);
         final uri = Uri.https('apis.data.go.kr', '/fail');
 
         await expectLater(
           () => client.request(uri),
           throwsA(
-            isA<KoreaDataException>()
-                .having((e) => e.type, 'type', KoreaDataErrorType.http)
+            isA<DataPortalException>()
+                .having((e) => e.type, 'type', DataPortalErrorType.http)
                 .having((e) => e.statusCode, 'statusCode', 500),
           ),
         );
@@ -87,16 +87,16 @@ void main() {
           ),
         );
 
-      final client = DioKoreaDataClient(dio: dio);
+      final client = DioDataPortalClient(dio: dio);
       final uri = Uri.https('apis.data.go.kr', '/timeout');
 
       await expectLater(
         () => client.request(uri),
         throwsA(
-          isA<KoreaDataException>().having(
+          isA<DataPortalException>().having(
             (e) => e.type,
             'type',
-            KoreaDataErrorType.network,
+            DataPortalErrorType.network,
           ),
         ),
       );

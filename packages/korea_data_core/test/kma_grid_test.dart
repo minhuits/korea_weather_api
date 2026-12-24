@@ -35,24 +35,24 @@ void main() {
       expect(geo.toGrid(), GridCoordinate.seoul());
     });
 
-    test('validates out-of-range coordinates with KoreaDataException', () {
+    test('validates out-of-range coordinates with DataPortalException', () {
       expect(
         () => GeoCoordinate.validated(latitude: 100.0, longitude: 127.0),
         throwsA(
-          isA<KoreaDataException>().having(
+          isA<DataPortalException>().having(
             (e) => e.type,
             'type',
-            KoreaDataErrorType.validation,
+            DataPortalErrorType.validation,
           ),
         ),
       );
       expect(
         () => KoreaLocation.grid(nx: 0, ny: 127),
         throwsA(
-          isA<KoreaDataException>().having(
+          isA<DataPortalException>().having(
             (e) => e.type,
             'type',
-            KoreaDataErrorType.validation,
+            DataPortalErrorType.validation,
           ),
         ),
       );

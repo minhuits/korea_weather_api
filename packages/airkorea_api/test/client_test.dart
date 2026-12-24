@@ -15,10 +15,10 @@ void main() {
       expect(
         () => AirKoreaClient(serviceKey: '   '),
         throwsA(
-          isA<KoreaDataException>().having(
+          isA<DataPortalException>().having(
             (e) => e.type,
             'type',
-            KoreaDataErrorType.validation,
+            DataPortalErrorType.validation,
           ),
         ),
       );

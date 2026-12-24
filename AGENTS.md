@@ -7,7 +7,7 @@ This repository is a Pure Dart 3 (`sdk: ^3.8.0`) **Dart Pub Workspace** monorepo
 ## 1. Monorepo Scope & Constraints
 
 - **Workspace packages** (`resolution: workspace`):
-  - `packages/korea_data_core`: Shared `apis.data.go.kr` core (HTTP, `ServiceKey`, pagination, JSON/XML envelope parsing, `CompactDateTime`, `LambertConformalConic`, `KmaGrid`, `KoreaDataException`).
+  - `packages/korea_data_core`: Shared `apis.data.go.kr` core (HTTP, `ServiceKey`, pagination, JSON/XML envelope parsing, `CompactDateTime`, `LambertConformalConic`, `KmaGrid`, `DataPortalException`).
   - `packages/korea_weather_api`: KMA Short-term (`VilageFcstInfoService_2.0`) & Mid-term (`MidFcstInfoService`) Forecast APIs.
   - `packages/airkorea_api`: Korea Environment Corporation AirKorea Open APIs (`ArpltnInforInqireSvc`, `MsrstnInfoInqireSvc`).
 - **Pure Dart 3 only**:
@@ -66,8 +66,8 @@ Do not mix responsibilities across these libraries:
 | **Value Objects** | `equatable` | Extend `Equatable` for non-`@MappableClass()` value objects (`GeoCoordinate`, `GridCoordinate`, `KoreaLocation`, `ResponseHeader`, `PaginationInfo`, `WeatherBaseTime`, projection models, etc.) instead of writing manual `operator ==` / `hashCode`. |
 | **API Request DTOs** | `superclass` | Compose request DTOs via `@Superclass(...)` (`Merge`, `Pick`, `Omit`) over shared base request classes. |
 | **Boundary Validation** | `zard` | Validate inputs and external payloads at boundaries (`ServiceKey`, pagination, coordinates, area codes, response envelope). |
-| **HTTP Transport** | `dio` + `error_guard_dio` | Abstract behind `KoreaDataHttpClient`; default implementation is `DioKoreaDataClient`. |
-| **Error & Async FP** | `error_guard` + `error_guard_fpdart` + `fpdart` | Return `KoreaDataTask<R>` (`TaskEither<KoreaDataException, R>`) and `Option<T>`. Errors extend `CustomCheckedException<Object?>` with `KoreaDataErrorType` / `KoreaDataApiErrorCode` enums. |
+| **HTTP Transport** | `dio` + `error_guard_dio` | Abstract behind `DataPortalClient`; default implementation is `DioDataPortalClient`. |
+| **Error & Async FP** | `error_guard` + `error_guard_fpdart` + `fpdart` | Return `DataPortalTask<R>` (`TaskEither<DataPortalException, R>`) and `Option<T>`. Errors extend `CustomCheckedException<Object?>` with `DataPortalErrorType` / `DataPortalApiErrorCode` enums. |
 | **XML/JSON & Strings** | `xml2json` + `string_extensions` | Normalize XML via Parker format before envelope decoding. |
 
 ---
@@ -80,7 +80,7 @@ Do not mix responsibilities across these libraries:
   - Put default values, normalization, and validation in `factory` constructors (e.g., `DateTime? dateTime` defaults to `DateTime.new()` inside the factory).
 - **Null Safety & Exceptions**:
   - **Zero `!`** non-null assertion operators in `lib/` and `test/`.
-  - Never catch or swallow Dart `Error` / `UncheckedError` — only handle expected failures through `error_guard` / `KoreaDataTask`.
+  - Never catch or swallow Dart `Error` / `UncheckedError` — only handle expected failures through `error_guard` / `DataPortalTask`.
 - **Date & Time**:
   - Use local `DateTime` (`DateTime.new()`); do **not** apply manual UTC+9 timezone conversion.
   - Use `CompactDateTime` / `CompactDateTimeX` (`toDate()`, `toTime()`, `toDateTime()`).
@@ -105,9 +105,9 @@ Follow **Apple Swift API Design Guidelines**, standard English grammar, and Clea
   - Never name a function or method after a Dart keyword or reserved/contextual token (e.g., do **not** use `get`; use `fetch`, `request`, `execute`, or `resolve`).
 - **Verb Semantics & Pairs**:
   - `fetch*`: High-level remote API data retrieval (`fetchForecast`, `fetchOutlook`, `fetchLand`).
-  - `request`: Low-level HTTP transport call (`KoreaDataHttpClient.request`).
+  - `request`: Low-level HTTP transport call (`DataPortalClient.request`).
   - `from*` / `to*`: Conversions (`toDate`, `toTime`, `toDateTime`, `toGrid`, `toGeo`).
-  - `make`: Factory constructing an instance from non-trivial inputs (`KoreaDataHttpResponse.make`).
+  - `make`: Factory constructing an instance from non-trivial inputs (`DataPortalRawResponse.make`).
   - `tryParse`: Fallible parsing without throwing.
   - Keep symmetric antonym pairs consistent (`encode`/`decode`, `toGrid`/`toGeo`).
 - **Non-mutating Operations**:

@@ -1,23 +1,23 @@
 import 'package:equatable/equatable.dart';
 
 /// Callback signature for optional request/response logging.
-typedef KoreaDataLogger = void Function(String message);
+typedef DataPortalLogger = void Function(String message);
 
-/// HTTP response returned by [KoreaDataHttpClient].
-final class KoreaDataHttpResponse extends Equatable {
-  const KoreaDataHttpResponse({
+/// HTTP response returned by [DataPortalClient].
+final class DataPortalRawResponse extends Equatable {
+  const DataPortalRawResponse({
     required this.statusCode,
     required this.body,
     required this.headers,
   });
 
   /// Convenience factory with default empty [headers].
-  factory KoreaDataHttpResponse.make({
+  factory DataPortalRawResponse.make({
     required int statusCode,
     required String body,
     Map<String, String> headers = const {},
   }) {
-    return KoreaDataHttpResponse(
+    return DataPortalRawResponse(
       statusCode: statusCode,
       body: body,
       headers: headers,
@@ -40,11 +40,11 @@ final class KoreaDataHttpResponse extends Equatable {
 /// Pluggable HTTP client abstraction for Korean Public Data Portal requests.
 ///
 /// The default implementation uses `package:dio` + `package:error_guard_dio`
-/// ([DioKoreaDataClient]), while consumers can implement this interface to
+/// (`DioDataPortalClient`), while consumers can implement this interface to
 /// plug in custom adapters or mock clients in tests.
-abstract interface class KoreaDataHttpClient {
+abstract interface class DataPortalClient {
   /// Sends an HTTP GET request to [uri].
-  Future<KoreaDataHttpResponse> request(
+  Future<DataPortalRawResponse> request(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,

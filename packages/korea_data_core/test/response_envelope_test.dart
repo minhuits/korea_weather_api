@@ -121,7 +121,7 @@ void main() {
     );
 
     test(
-      'throws KoreaDataException.api with KoreaDataApiErrorCode.noData for 03',
+      'throws DataPortalException.api with DataPortalApiErrorCode.noData for 03',
       () {
         const noDataJson = '''
       {
@@ -138,12 +138,12 @@ void main() {
             fromJson: (m) => m,
           ),
           throwsA(
-            isA<KoreaDataException>()
-                .having((e) => e.type, 'type', KoreaDataErrorType.api)
+            isA<DataPortalException>()
+                .having((e) => e.type, 'type', DataPortalErrorType.api)
                 .having(
                   (e) => e.apiErrorCode,
                   'apiErrorCode',
-                  KoreaDataApiErrorCode.noData,
+                  DataPortalApiErrorCode.noData,
                 ),
           ),
         );
@@ -168,12 +168,12 @@ void main() {
           fromJson: (m) => m,
         ),
         throwsA(
-          isA<KoreaDataException>()
-              .having((e) => e.type, 'type', KoreaDataErrorType.api)
+          isA<DataPortalException>()
+              .having((e) => e.type, 'type', DataPortalErrorType.api)
               .having(
                 (e) => e.apiErrorCode,
                 'apiErrorCode',
-                KoreaDataApiErrorCode.serviceKeyIsNotRegistered,
+                DataPortalApiErrorCode.serviceKeyIsNotRegistered,
               ),
         ),
       );

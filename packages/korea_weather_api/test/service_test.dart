@@ -2,15 +2,15 @@ import 'package:test/test.dart';
 
 import 'package:korea_weather_api/korea_weather_api.dart';
 
-final class _FakeHttpClient implements KoreaDataHttpClient {
+final class _FakeHttpClient implements DataPortalClient {
   _FakeHttpClient(this._handler);
 
-  final Future<KoreaDataHttpResponse> Function(Uri uri) _handler;
+  final Future<DataPortalRawResponse> Function(Uri uri) _handler;
   Uri? lastUri;
   bool closed = false;
 
   @override
-  Future<KoreaDataHttpResponse> request(
+  Future<DataPortalRawResponse> request(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,
@@ -29,7 +29,7 @@ void main() {
   group('ShortTermForecastService', () {
     test('fetches and parses UltraShortNowcast JSON response', () async {
       final fakeHttp = _FakeHttpClient(
-        (_) async => KoreaDataHttpResponse.make(
+        (_) async => DataPortalRawResponse.make(
           statusCode: 200,
           body: '''
           {
@@ -87,7 +87,7 @@ void main() {
       'fetches and parses ShortTermForecast XML response (Parker int coercion)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.make(
+          (_) async => DataPortalRawResponse.make(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -155,10 +155,10 @@ void main() {
     );
 
     test(
-      'returns Left(KoreaDataException) on HTTP error and API error',
+      'returns Left(DataPortalException) on HTTP error and API error',
       () async {
         final http500 = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.make(statusCode: 500, body: ''),
+          (_) async => DataPortalRawResponse.make(statusCode: 500, body: ''),
         );
         final client500 = KoreaWeatherClient(
           serviceKey: 'key',
@@ -167,7 +167,7 @@ void main() {
 
         final res500 = await client500.shortTerm.fetchVersion().run();
         res500.match((err) {
-          expect(err.type, KoreaDataErrorType.http);
+          expect(err.type, DataPortalErrorType.http);
           expect(err.statusCode, 500);
         }, (_) => fail('Expected Left on HTTP 500'));
 
@@ -175,12 +175,12 @@ void main() {
             .fetchUltraForecast(pageNo: 0)
             .run();
         validationRes.match(
-          (err) => expect(err.type, KoreaDataErrorType.validation),
+          (err) => expect(err.type, DataPortalErrorType.validation),
           (_) => fail('Expected Left on invalid pageNo'),
         );
 
         final throwingHttp = _FakeHttpClient(
-          (_) => Future<KoreaDataHttpResponse>.error(
+          (_) => Future<DataPortalRawResponse>.error(
             Exception('Connection reset'),
           ),
         );
@@ -190,12 +190,12 @@ void main() {
         );
         final networkRes = await networkClient.shortTerm.fetchNowcast().run();
         networkRes.match(
-          (err) => expect(err.type, KoreaDataErrorType.network),
+          (err) => expect(err.type, DataPortalErrorType.network),
           (_) => fail('Expected Left on network error'),
         );
 
         final badDateHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.make(
+          (_) async => DataPortalRawResponse.make(
             statusCode: 200,
             body: '''
             {
@@ -230,7 +230,7 @@ void main() {
         );
         final parseRes = await badDateClient.shortTerm.fetchNowcast().run();
         parseRes.match(
-          (err) => expect(err.type, KoreaDataErrorType.parse),
+          (err) => expect(err.type, DataPortalErrorType.parse),
           (_) => fail('Expected Left on invalid baseDate/baseTime'),
         );
       },

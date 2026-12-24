@@ -1,14 +1,14 @@
 import 'package:error_guard/error_guard.dart';
 import 'package:error_guard_fpdart/error_guard_fpdart.dart';
 
-/// Convenient [TaskEither] alias for public data portal operations.
-typedef KoreaDataTask<R> = CustomGuardTaskEither<KoreaDataException, R>;
+/// Convenient `TaskEither` ([CustomGuardTaskEither]) alias for public data portal operations.
+typedef DataPortalTask<R> = CustomGuardTaskEither<DataPortalException, R>;
 
-/// Convenient [Either] alias for synchronous public data portal operations.
-typedef KoreaDataEither<R> = CustomGuardEither<KoreaDataException, R>;
+/// Convenient `Either` ([CustomGuardEither]) alias for synchronous public data portal operations.
+typedef DataPortalEither<R> = CustomGuardEither<DataPortalException, R>;
 
-/// High-level category for [KoreaDataException].
-enum KoreaDataErrorType {
+/// High-level category for [DataPortalException].
+enum DataPortalErrorType {
   /// Network connectivity, DNS, socket, or timeout failure.
   network('네트워크 연결 또는 시간 초과 오류'),
 
@@ -24,14 +24,14 @@ enum KoreaDataErrorType {
   /// Invalid caller-supplied request parameters.
   validation('요청 파라미터 검증 오류');
 
-  const KoreaDataErrorType(this.description);
+  const DataPortalErrorType(this.description);
 
   /// Human-readable Korean description of the error category.
   final String description;
 }
 
 /// Standardized Korean Public Data Portal (`data.go.kr`) Open API error codes.
-enum KoreaDataApiErrorCode {
+enum DataPortalApiErrorCode {
   applicationError('01', '어플리케이션 에러'),
   dbError('02', '데이터베이스 에러'),
   noData('03', '데이터 없음'),
@@ -49,7 +49,7 @@ enum KoreaDataApiErrorCode {
   unsignedCall('33', '서명되지 않은 호출'),
   unknown('99', '기타 에러');
 
-  const KoreaDataApiErrorCode(this.code, this.description);
+  const DataPortalApiErrorCode(this.code, this.description);
 
   /// Two-digit standard code returned in `resultCode` or `returnReasonCode`.
   final String code;
@@ -57,20 +57,20 @@ enum KoreaDataApiErrorCode {
   /// Human-readable Korean description.
   final String description;
 
-  /// Maps a raw `resultCode` / `returnReasonCode` string to [KoreaDataApiErrorCode].
+  /// Maps a raw `resultCode` / `returnReasonCode` string to [DataPortalApiErrorCode].
   ///
-  /// Returns [KoreaDataApiErrorCode.unknown] when the code is unrecognized.
-  static KoreaDataApiErrorCode fromCode(String? rawCode) {
+  /// Returns [DataPortalApiErrorCode.unknown] when the code is unrecognized.
+  static DataPortalApiErrorCode fromCode(String? rawCode) {
     final normalized = rawCode?.trim().padLeft(2, '0');
     if (normalized == null || normalized.isEmpty) {
-      return KoreaDataApiErrorCode.unknown;
+      return DataPortalApiErrorCode.unknown;
     }
     for (final value in values) {
       if (value.code == normalized) {
         return value;
       }
     }
-    return KoreaDataApiErrorCode.unknown;
+    return DataPortalApiErrorCode.unknown;
   }
 }
 
@@ -80,8 +80,8 @@ enum KoreaDataApiErrorCode {
 /// Extends [CustomCheckedException] from `error_guard` so `CheckedException`
 /// boundaries and `toMap()` structured logging work seamlessly while redacting
 /// sensitive values such as service keys.
-final class KoreaDataException extends CustomCheckedException<Object?> {
-  const KoreaDataException({
+final class DataPortalException extends CustomCheckedException<Object?> {
+  const DataPortalException({
     required this.type,
     required super.value,
     this.apiErrorCode,
@@ -90,15 +90,15 @@ final class KoreaDataException extends CustomCheckedException<Object?> {
     this.rawResultMessage,
     super.message,
     super.cause,
-  }) : super(prefix: 'KoreaData');
+  }) : super(prefix: 'DataPortal');
 
   /// High-level error category.
-  final KoreaDataErrorType type;
+  final DataPortalErrorType type;
 
-  /// Parsed public data portal error code when [type] is [KoreaDataErrorType.api].
-  final KoreaDataApiErrorCode? apiErrorCode;
+  /// Parsed public data portal error code when [type] is [DataPortalErrorType.api].
+  final DataPortalApiErrorCode? apiErrorCode;
 
-  /// HTTP status code when [type] is [KoreaDataErrorType.http].
+  /// HTTP status code when [type] is [DataPortalErrorType.http].
   final int? statusCode;
 
   /// Raw `resultCode` / `returnReasonCode` returned by the server.
@@ -107,40 +107,40 @@ final class KoreaDataException extends CustomCheckedException<Object?> {
   /// Raw `resultMsg` / `returnAuthMsg` returned by the server.
   final String? rawResultMessage;
 
-  factory KoreaDataException.network(String detail, {Object? cause}) {
-    return KoreaDataException(
-      type: KoreaDataErrorType.network,
+  factory DataPortalException.network(String detail, {Object? cause}) {
+    return DataPortalException(
+      type: DataPortalErrorType.network,
       value: '[REDACTED]',
-      message: ErrorMessage(detail, locale: KoreaDataErrorType.network),
+      message: ErrorMessage(detail, locale: DataPortalErrorType.network),
       cause: cause,
     );
   }
 
-  factory KoreaDataException.http({
+  factory DataPortalException.http({
     required int statusCode,
     String? detail,
     Object? cause,
   }) {
-    return KoreaDataException(
-      type: KoreaDataErrorType.http,
+    return DataPortalException(
+      type: DataPortalErrorType.http,
       value: statusCode,
       statusCode: statusCode,
       message: ErrorMessage(
         detail ?? 'HTTP request failed with status $statusCode.',
-        locale: KoreaDataErrorType.http,
+        locale: DataPortalErrorType.http,
       ),
       cause: cause,
     );
   }
 
-  factory KoreaDataException.api({
+  factory DataPortalException.api({
     required String resultCode,
     required String resultMessage,
     Object? cause,
   }) {
-    final code = KoreaDataApiErrorCode.fromCode(resultCode);
-    return KoreaDataException(
-      type: KoreaDataErrorType.api,
+    final code = DataPortalApiErrorCode.fromCode(resultCode);
+    return DataPortalException(
+      type: DataPortalErrorType.api,
       value: resultCode,
       apiErrorCode: code,
       rawResultCode: resultCode,
@@ -153,24 +153,24 @@ final class KoreaDataException extends CustomCheckedException<Object?> {
     );
   }
 
-  factory KoreaDataException.parse(String detail, {Object? cause}) {
-    return KoreaDataException(
-      type: KoreaDataErrorType.parse,
+  factory DataPortalException.parse(String detail, {Object? cause}) {
+    return DataPortalException(
+      type: DataPortalErrorType.parse,
       value: '[PAYLOAD]',
-      message: ErrorMessage(detail, locale: KoreaDataErrorType.parse),
+      message: ErrorMessage(detail, locale: DataPortalErrorType.parse),
       cause: cause,
     );
   }
 
-  factory KoreaDataException.validation(
+  factory DataPortalException.validation(
     String detail, {
     Object? value,
     Object? cause,
   }) {
-    return KoreaDataException(
-      type: KoreaDataErrorType.validation,
+    return DataPortalException(
+      type: DataPortalErrorType.validation,
       value: value ?? '[REDACTED]',
-      message: ErrorMessage(detail, locale: KoreaDataErrorType.validation),
+      message: ErrorMessage(detail, locale: DataPortalErrorType.validation),
       cause: cause,
     );
   }

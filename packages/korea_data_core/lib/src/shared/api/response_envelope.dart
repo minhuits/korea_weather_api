@@ -4,24 +4,24 @@ import 'package:zard/zard.dart';
 import 'package:korea_data_core/src/index.dart'
     show
         DataType,
-        KoreaDataConfig,
-        KoreaDataEither,
-        KoreaDataException,
-        KoreaDataResponse,
+        DataPortalConfig,
+        DataPortalEither,
+        DataPortalException,
+        DataPortalResponse,
         PaginationInfo,
         Payload,
         ResponseHeader;
 
 /// Parses decoded Korean Public Data Portal response envelopes into
-/// [KoreaDataResponse<T>] using a pure `Either.flatMap` pipeline.
+/// [DataPortalResponse] using a pure `Either.flatMap` pipeline.
 abstract final class ResponseEnvelope {
   static final _headerSchema = z.map({
     'resultCode': z.string().min(1),
     'resultMsg': z.string(),
   });
 
-  /// Functional parsing entrypoint returning [KoreaDataEither<KoreaDataResponse<T>>].
-  static KoreaDataEither<KoreaDataResponse<T>> parseEither<T>({
+  /// Functional parsing entrypoint returning [DataPortalEither] of [DataPortalResponse].
+  static DataPortalEither<DataPortalResponse<T>> parseEither<T>({
     required String body,
     required DataType requestedType,
     required T Function(Map<String, dynamic> json) fromJson,
@@ -42,7 +42,7 @@ abstract final class ResponseEnvelope {
   }
 
   /// Throwing convenience wrapper around [parseEither].
-  static KoreaDataResponse<T> parse<T>({
+  static DataPortalResponse<T> parse<T>({
     required String body,
     required DataType requestedType,
     required T Function(Map<String, dynamic> json) fromJson,
@@ -57,12 +57,12 @@ abstract final class ResponseEnvelope {
   /// Coerces an `int`, `num`, or numeric `String` into an `int?`.
   static int? coerceInt(Object? value) => Payload.coerceInt(value);
 
-  static KoreaDataEither<Map<String, dynamic>> _rejectGatewayError(
+  static DataPortalEither<Map<String, dynamic>> _rejectGatewayError(
     Map<String, dynamic> rootMap,
   ) {
     return switch (rootMap) {
       {'OpenAPI_ServiceResponse': {'cmmMsgHeader': final Map header}} => Left(
-        KoreaDataException.api(
+        DataPortalException.api(
           resultCode: header['returnReasonCode']?.toString() ?? '99',
           resultMessage:
               header['returnAuthMsg']?.toString() ??
@@ -71,7 +71,7 @@ abstract final class ResponseEnvelope {
         ),
       ),
       {'OpenAPI_ServiceResponse': final Map _} => Left(
-        KoreaDataException.api(
+        DataPortalException.api(
           resultCode: '99',
           resultMessage: 'Unknown OpenAPI gateway error.',
         ),
@@ -80,27 +80,27 @@ abstract final class ResponseEnvelope {
     };
   }
 
-  static KoreaDataEither<Map<String, dynamic>> _extractResponseObject(
+  static DataPortalEither<Map<String, dynamic>> _extractResponseObject(
     Map<String, dynamic> rootMap,
   ) {
     return switch (rootMap['response']) {
       final Map<String, dynamic> map => Right(map),
       final Map map => Right(Map<String, dynamic>.from(map)),
       _ => Left(
-        KoreaDataException.parse(
+        DataPortalException.parse(
           'Missing or invalid "response" object in payload.',
         ),
       ),
     };
   }
 
-  static KoreaDataEither<ResponseHeader> _parseHeader(
+  static DataPortalEither<ResponseHeader> _parseHeader(
     Map<String, dynamic> responseObj,
   ) {
     final headerRaw = responseObj['header'];
     if (headerRaw is! Map) {
       return Left(
-        KoreaDataException.parse('Missing or invalid "response.header".'),
+        DataPortalException.parse('Missing or invalid "response.header".'),
       );
     }
 
@@ -111,7 +111,7 @@ abstract final class ResponseEnvelope {
     final validation = _headerSchema.safeParse(normalized);
     if (!validation.success) {
       return Left(
-        KoreaDataException.parse(
+        DataPortalException.parse(
           'Invalid response header: ${validation.error?.issues.firstOrNull?.message}',
         ),
       );
@@ -122,9 +122,9 @@ abstract final class ResponseEnvelope {
       resultMsg: normalized['resultMsg'] as String,
     );
 
-    if (header.resultCode != KoreaDataConfig.normalResultCode) {
+    if (header.resultCode != DataPortalConfig.normalResultCode) {
       return Left(
-        KoreaDataException.api(
+        DataPortalException.api(
           resultCode: header.resultCode,
           resultMessage: header.resultMsg,
         ),
@@ -134,7 +134,7 @@ abstract final class ResponseEnvelope {
     return Right(header);
   }
 
-  static KoreaDataEither<KoreaDataResponse<T>> _parseBody<T>(
+  static DataPortalEither<DataPortalResponse<T>> _parseBody<T>(
     Object? bodyRaw, {
     required ResponseHeader header,
     required DataType requestedType,
@@ -142,7 +142,7 @@ abstract final class ResponseEnvelope {
   }) {
     if (bodyRaw is! Map) {
       return Right(
-        KoreaDataResponse<T>(
+        DataPortalResponse<T>(
           header: header,
           pagination: const PaginationInfo(
             pageNo: 1,
@@ -167,7 +167,7 @@ abstract final class ResponseEnvelope {
     );
 
     return _deserializeItems(_extractItemList(bodyRaw['items']), fromJson).map(
-      (items) => KoreaDataResponse<T>(
+      (items) => DataPortalResponse<T>(
         header: header,
         pagination: pagination,
         dataType: actualDataType,
@@ -176,7 +176,7 @@ abstract final class ResponseEnvelope {
     );
   }
 
-  static KoreaDataEither<List<T>> _deserializeItems<T>(
+  static DataPortalEither<List<T>> _deserializeItems<T>(
     List<Map<String, dynamic>> rawItems,
     T Function(Map<String, dynamic> json) fromJson,
   ) {
@@ -187,7 +187,7 @@ abstract final class ResponseEnvelope {
       } on Object catch (e) {
         if (e is Error) rethrow;
         return Left(
-          KoreaDataException.parse('Failed to deserialize item: $e', cause: e),
+          DataPortalException.parse('Failed to deserialize item: $e', cause: e),
         );
       }
     }

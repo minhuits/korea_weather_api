@@ -2,14 +2,14 @@ import 'package:test/test.dart';
 
 import 'package:korea_weather_api/korea_weather_api.dart';
 
-final class _FakeHttpClient implements KoreaDataHttpClient {
+final class _FakeHttpClient implements DataPortalClient {
   _FakeHttpClient(this._handler);
 
-  final Future<KoreaDataHttpResponse> Function(Uri uri) _handler;
+  final Future<DataPortalRawResponse> Function(Uri uri) _handler;
   Uri? lastUri;
 
   @override
-  Future<KoreaDataHttpResponse> request(
+  Future<DataPortalRawResponse> request(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,
@@ -28,7 +28,7 @@ void main() {
       'fetches and parses MidOutlookItem JSON response (getMidFcst)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.make(
+          (_) async => DataPortalRawResponse.make(
             statusCode: 200,
             body: '''
           {
@@ -78,7 +78,7 @@ void main() {
       'fetches and parses MidLandItem JSON and converts to daily forecasts',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.make(
+          (_) async => DataPortalRawResponse.make(
             statusCode: 200,
             body: '''
           {
@@ -148,7 +148,7 @@ void main() {
       'fetches and parses MidTemperatureItem XML (Parker int coercion)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.make(
+          (_) async => DataPortalRawResponse.make(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -208,7 +208,7 @@ void main() {
       'fetches and parses MidSeaItem XML (Parker double coercion)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.make(
+          (_) async => DataPortalRawResponse.make(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -261,12 +261,12 @@ void main() {
     );
 
     test(
-      'returns Left(KoreaDataException.validation) on blank regId or stnId',
+      'returns Left(DataPortalException.validation) on blank regId or stnId',
       () async {
         final client = KoreaWeatherClient(
           serviceKey: 'test-key',
           httpClient: _FakeHttpClient(
-            (_) async => KoreaDataHttpResponse.make(statusCode: 200, body: ''),
+            (_) async => DataPortalRawResponse.make(statusCode: 200, body: ''),
           ),
         );
 
@@ -274,7 +274,7 @@ void main() {
             .fetchOutlook(stationId: '  ')
             .run();
         blankStn.match(
-          (err) => expect(err.type, KoreaDataErrorType.validation),
+          (err) => expect(err.type, DataPortalErrorType.validation),
           (_) => fail('Expected Left on blank stnId'),
         );
 
@@ -282,7 +282,7 @@ void main() {
             .fetchTemperature(regionId: '')
             .run();
         blankReg.match(
-          (err) => expect(err.type, KoreaDataErrorType.validation),
+          (err) => expect(err.type, DataPortalErrorType.validation),
           (_) => fail('Expected Left on blank regId'),
         );
       },

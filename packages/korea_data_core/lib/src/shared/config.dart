@@ -1,5 +1,5 @@
 /// Default configuration constants for Korean Public Data Portal (data.go.kr) APIs.
-abstract final class KoreaDataConfig {
+abstract final class DataPortalConfig {
   /// Default API gateway host.
   static const String host = 'apis.data.go.kr';
 

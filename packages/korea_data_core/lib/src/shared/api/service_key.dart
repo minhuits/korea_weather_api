@@ -1,7 +1,7 @@
 import 'package:string_extensions/string_extensions.dart';
 import 'package:zard/zard.dart';
 
-import 'package:korea_data_core/src/index.dart' show KoreaDataException;
+import 'package:korea_data_core/src/index.dart' show DataPortalException;
 
 /// Normalizes Korean Public Data Portal (`data.go.kr`) service keys so that
 /// passing either the **Encoding** key or the **Decoding** key works safely
@@ -13,12 +13,12 @@ abstract final class ServiceKey {
 
   /// Validates and returns a decoded service key suitable for `Uri.https`.
   ///
-  /// Throws [KoreaDataException] (`type: KoreaDataErrorType.validation`) when
+  /// Throws [DataPortalException] (`type: DataPortalErrorType.validation`) when
   /// [rawKey] is blank.
   static String normalize(String rawKey) {
     final trimmed = rawKey.trim();
     if (trimmed.isBlank) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         'serviceKey must not be empty or blank.',
         value: '[REDACTED]',
       );
@@ -26,7 +26,7 @@ abstract final class ServiceKey {
 
     final parsed = _keySchema.safeParse(trimmed);
     if (!parsed.success) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         parsed.error?.issues.firstOrNull?.message ?? 'Invalid serviceKey.',
         value: '[REDACTED]',
       );

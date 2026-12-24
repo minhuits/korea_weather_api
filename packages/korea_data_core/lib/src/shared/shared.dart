@@ -1,7 +1,7 @@
+export 'api/client.dart';
 export 'api/data_type.dart';
-export 'api/dio_http_client.dart';
+export 'api/dio_client.dart';
 export 'api/gateway.dart';
-export 'api/http_client.dart';
 export 'api/pagination_query.dart';
 export 'api/payload.dart';
 export 'api/response.dart';

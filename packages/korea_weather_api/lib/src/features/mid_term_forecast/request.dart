@@ -6,7 +6,7 @@ import 'package:korea_data_core/korea_data_core.dart'
     show
         CompactDateTimeX,
         DataType,
-        KoreaDataException,
+        DataPortalException,
         PaginationQuery,
         ServiceKey;
 import 'package:korea_weather_api/src/index.dart'
@@ -118,7 +118,7 @@ final class MidTermQuery {
   String _validateCode(String raw, {required String fieldName}) {
     final trimmed = raw.trim();
     if (trimmed.isBlank || !_codeSchema.safeParse(trimmed).success) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         '$fieldName must not be empty or blank.',
         value: raw,
       );

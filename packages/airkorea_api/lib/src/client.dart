@@ -9,17 +9,17 @@ final class AirKoreaClient {
   AirKoreaClient({
     required String serviceKey,
     this.dataType = DataType.json,
-    KoreaDataHttpClient? httpClient,
-    Duration timeout = KoreaDataConfig.defaultTimeout,
-    KoreaDataLogger? onLog,
+    DataPortalClient? httpClient,
+    Duration timeout = DataPortalConfig.defaultTimeout,
+    DataPortalLogger? onLog,
   }) : _serviceKey = ServiceKey.normalize(serviceKey),
        _httpClient =
            httpClient ??
-           DioKoreaDataClient(defaultTimeout: timeout, onLog: onLog),
+           DioDataPortalClient(defaultTimeout: timeout, onLog: onLog),
        _ownsHttpClient = httpClient == null;
 
   final String _serviceKey;
-  final KoreaDataHttpClient _httpClient;
+  final DataPortalClient _httpClient;
   final bool _ownsHttpClient;
 
   /// Default response format (`JSON` or `XML`).
@@ -29,7 +29,7 @@ final class AirKoreaClient {
   String get serviceKey => _serviceKey;
 
   /// Underlying HTTP client abstraction.
-  KoreaDataHttpClient get httpClient => _httpClient;
+  DataPortalClient get httpClient => _httpClient;
 
   /// Releases the underlying HTTP client if owned by this instance.
   void close() {

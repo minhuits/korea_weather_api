@@ -45,26 +45,26 @@ void main() {
       expect(p1.hasMore, isTrue);
     });
 
-    test('KoreaDataResponse compares items list deeply', () {
+    test('DataPortalResponse compares items list deeply', () {
       const header = ResponseHeader(resultCode: '00', resultMsg: 'OK');
       const pagination = PaginationInfo(
         pageNo: 1,
         numOfRows: 10,
         totalCount: 2,
       );
-      final r1 = KoreaDataResponse<String>(
+      final r1 = DataPortalResponse<String>(
         header: header,
         pagination: pagination,
         dataType: DataType.json,
         items: List<String>.of(['a', 'b']),
       );
-      final r2 = KoreaDataResponse<String>(
+      final r2 = DataPortalResponse<String>(
         header: header,
         pagination: pagination,
         dataType: DataType.json,
         items: List<String>.of(['a', 'b']),
       );
-      final r3 = KoreaDataResponse<String>(
+      final r3 = DataPortalResponse<String>(
         header: header,
         pagination: pagination,
         dataType: DataType.json,
@@ -76,18 +76,18 @@ void main() {
       expect(r1, isNot(equals(r3)));
     });
 
-    test('KoreaDataHttpResponse compares headers map deeply', () {
-      final a = KoreaDataHttpResponse.make(
+    test('DataPortalRawResponse compares headers map deeply', () {
+      final a = DataPortalRawResponse.make(
         statusCode: 200,
         body: '{}',
         headers: {'content-type': 'application/json'},
       );
-      final b = KoreaDataHttpResponse.make(
+      final b = DataPortalRawResponse.make(
         statusCode: 200,
         body: '{}',
         headers: {'content-type': 'application/json'},
       );
-      final c = KoreaDataHttpResponse.make(
+      final c = DataPortalRawResponse.make(
         statusCode: 200,
         body: '{}',
         headers: {'content-type': 'application/xml'},

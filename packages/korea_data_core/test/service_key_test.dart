@@ -18,14 +18,14 @@ void main() {
       expect(ServiceKey.normalize('  my-key  '), 'my-key');
     });
 
-    test('throws KoreaDataException.validation on empty or blank key', () {
+    test('throws DataPortalException.validation on empty or blank key', () {
       expect(
         () => ServiceKey.normalize('   '),
         throwsA(
-          isA<KoreaDataException>().having(
+          isA<DataPortalException>().having(
             (e) => e.type,
             'type',
-            KoreaDataErrorType.validation,
+            DataPortalErrorType.validation,
           ),
         ),
       );

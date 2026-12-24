@@ -1,6 +1,6 @@
 import 'package:zard/zard.dart';
 
-import 'package:korea_data_core/src/index.dart' show KoreaDataException;
+import 'package:korea_data_core/src/index.dart' show DataPortalException;
 
 /// Shared `zard` schema rules for common Public Data Portal pagination parameters.
 abstract final class PaginationQuery {
@@ -11,18 +11,18 @@ abstract final class PaginationQuery {
 
   /// Validates [pageNo] and [numOfRows] (`>= 1`).
   ///
-  /// Throws [KoreaDataException] (`KoreaDataErrorType.validation`) on failure.
+  /// Throws [DataPortalException] (`DataPortalErrorType.validation`) on failure.
   static void validate({required int pageNo, required int numOfRows}) {
     final pageCheck = _positiveIntSchema.safeParse(pageNo);
     if (!pageCheck.success) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         'pageNo must be >= 1.',
         value: pageNo,
       );
     }
     final rowsCheck = _positiveIntSchema.safeParse(numOfRows);
     if (!rowsCheck.success) {
-      throw KoreaDataException.validation(
+      throw DataPortalException.validation(
         'numOfRows must be >= 1.',
         value: numOfRows,
       );
