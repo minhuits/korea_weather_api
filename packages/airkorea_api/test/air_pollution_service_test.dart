@@ -25,7 +25,7 @@ final class _FakeClient implements DataPortalClient {
 void main() {
   group('AirPollutionService', () {
     test(
-      'fetchByStation parses direct JSON List items and handles "-" missing values',
+      'findByStation parses direct JSON List items and handles "-" missing values',
       () async {
         final fakeClient = _FakeClient(
           (_) async => DataPortalRawResponse.make(
@@ -67,7 +67,7 @@ void main() {
         );
 
         final result = await client.airPollution
-            .fetchByStation(stationName: '종로구')
+            .findByStation(stationName: '종로구')
             .run();
 
         expect(fakeClient.lastUri?.path, AirKoreaApiConfig.stationRealtimePath);
@@ -97,7 +97,7 @@ void main() {
       },
     );
 
-    test('fetchBySido parses XML response via xml2json Parker', () async {
+    test('findBySido parses XML response via xml2json Parker', () async {
       final fakeClient = _FakeClient(
         (_) async => DataPortalRawResponse.make(
           statusCode: 200,
@@ -135,9 +135,7 @@ void main() {
         client: fakeClient,
       );
 
-      final result = await client.airPollution
-          .fetchBySido(sidoName: '서울')
-          .run();
+      final result = await client.airPollution.findBySido(sidoName: '서울').run();
 
       expect(fakeClient.lastUri?.path, AirKoreaApiConfig.sidoRealtimePath);
       expect(fakeClient.lastUri?.queryParameters['returnType'], 'xml');
@@ -227,7 +225,7 @@ void main() {
         );
 
         final stationResult = await client.airPollution
-            .fetchByStation(stationName: '   ')
+            .findByStation(stationName: '   ')
             .run();
         stationResult.match(
           (error) => expect(error.type, DataPortalErrorType.validation),
@@ -235,7 +233,7 @@ void main() {
         );
 
         final sidoResult = await client.airPollution
-            .fetchBySido(sidoName: '')
+            .findBySido(sidoName: '')
             .run();
         sidoResult.match(
           (error) => expect(error.type, DataPortalErrorType.validation),

@@ -8,7 +8,7 @@ Future<void> main() async {
 
   try {
     final result = await client.airPollution
-        .fetchByStation(stationName: '종로구')
+        .findByStation(stationName: '종로구')
         .run();
 
     result.match(

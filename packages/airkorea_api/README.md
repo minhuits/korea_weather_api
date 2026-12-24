@@ -6,7 +6,7 @@
 
 - **Pure Dart 3 패키지**: Flutter(iOS, Android, Web, Desktop) 및 Dart 서버/CLI 모두 지원
 - **서비스 네임스페이스 API**:
-  - `client.airPollution.*`: `fetchByStation`, `fetchBySido`, `fetchForecast`
+  - `client.airPollution.*`: `findByStation`, `findBySido`, `fetchForecast`
   - `client.station.*`: `fetchNearby`, `fetchList`, `fetchTmCoordinate`
 - **`fpdart` + `error_guard` 기반 에러 처리**: `DataPortalResponseTask<T>` 반환, `DataPortalErrorType` / `DataPortalApiErrorCode` 패턴 매칭
 - **결측치(`"-"`) 안전 파싱**: 장비 점검/통신장애로 내려오는 `"-"` 값을 `null`로 자동 변환
@@ -25,7 +25,7 @@ Future<void> main() async {
 
   try {
     final result = await client.airPollution
-        .fetchByStation(stationName: '종로구')
+        .findByStation(stationName: '종로구')
         .run();
 
     result.match(

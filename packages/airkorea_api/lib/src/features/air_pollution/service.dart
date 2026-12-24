@@ -31,10 +31,10 @@ final class AirPollutionService {
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
-  /// Fetches 측정소별 실시간 측정정보 조회 (`getMsrstnAcctoRltmMesureDnsty`).
+  /// Finds 측정소별 실시간 측정정보 조회 (`getMsrstnAcctoRltmMesureDnsty`).
   ///
   /// Example [stationName]: `'종로구'`, `'강남구'`.
-  DataPortalResponseTask<AirMeasurementItem> fetchByStation({
+  DataPortalResponseTask<AirMeasurementItem> findByStation({
     required String stationName,
     AirDataTerm dataTerm = AirDataTerm.daily,
     String version = AirKoreaApiConfig.stationRealtimeVersion,
@@ -60,10 +60,10 @@ final class AirPollutionService {
     );
   }
 
-  /// Fetches 시도별 실시간 측정정보 조회 (`getCtprvnRltmMesureDnsty`).
+  /// Finds 시도별 실시간 측정정보 조회 (`getCtprvnRltmMesureDnsty`).
   ///
   /// Example [sidoName]: `'서울'`, `'부산'`, `'전국'`.
-  DataPortalResponseTask<AirMeasurementItem> fetchBySido({
+  DataPortalResponseTask<AirMeasurementItem> findBySido({
     required String sidoName,
     String version = AirKoreaApiConfig.sidoRealtimeVersion,
     int pageNo = 1,
