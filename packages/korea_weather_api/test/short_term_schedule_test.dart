@@ -6,14 +6,14 @@ void main() {
   group('ShortTermSchedule', () {
     group('UltraShortNowcast (HH:10 release)', () {
       test('rolls back to previous day 2300 between 00:00 and 00:09', () {
-        final resolved = ShortTermSchedule.matchNowcast(
+        final resolved = ShortTermSchedule.findNowcast(
           WeatherBaseTime.auto(DateTime(2026, 12, 24, 0, 9)),
         );
         expect(resolved, DateTime(2026, 12, 23, 23, 0));
       });
 
       test('uses 0000 at 00:10 (never 2400)', () {
-        final resolved = ShortTermSchedule.matchNowcast(
+        final resolved = ShortTermSchedule.findNowcast(
           WeatherBaseTime.auto(DateTime(2026, 12, 24, 0, 10)),
         );
         expect(resolved.toDate(), '20261224');
@@ -22,7 +22,7 @@ void main() {
 
       test('supports historical dates (Issue #1 regression)', () {
         final yesterday = DateTime(2025, 3, 1, 0, 5); // rolls back to Feb 28
-        final resolved = ShortTermSchedule.matchNowcast(
+        final resolved = ShortTermSchedule.findNowcast(
           WeatherBaseTime.auto(yesterday),
         );
         expect(resolved, DateTime(2025, 2, 28, 23, 0));
@@ -31,14 +31,14 @@ void main() {
 
     group('UltraShortForecast (HH:45 release)', () {
       test('rolls back to previous day 2330 at 00:44', () {
-        final resolved = ShortTermSchedule.matchUltraForecast(
+        final resolved = ShortTermSchedule.findUltraForecast(
           WeatherBaseTime.auto(DateTime(2026, 12, 24, 0, 44)),
         );
         expect(resolved, DateTime(2026, 12, 23, 23, 30));
       });
 
       test('uses current hour HH30 at 00:45', () {
-        final resolved = ShortTermSchedule.matchUltraForecast(
+        final resolved = ShortTermSchedule.findUltraForecast(
           WeatherBaseTime.auto(DateTime(2026, 12, 24, 0, 45)),
         );
         expect(resolved, DateTime(2026, 12, 24, 0, 30));
@@ -47,26 +47,26 @@ void main() {
 
     group('ShortTermForecast (02,05,08,11,14,17,20,23 + 10m)', () {
       test('rolls back to previous day 2300 at 02:09', () {
-        final resolved = ShortTermSchedule.matchForecast(
+        final resolved = ShortTermSchedule.findForecast(
           WeatherBaseTime.auto(DateTime(2026, 1, 1, 2, 9)),
         );
         expect(resolved, DateTime(2025, 12, 31, 23, 0));
       });
 
       test('snaps to 0200 at 02:10', () {
-        final resolved = ShortTermSchedule.matchForecast(
+        final resolved = ShortTermSchedule.findForecast(
           WeatherBaseTime.auto(DateTime(2026, 12, 24, 2, 10)),
         );
         expect(resolved, DateTime(2026, 12, 24, 2, 0));
       });
 
       test('snaps to 0500 at 07:59 and 2300 at 23:10', () {
-        final morning = ShortTermSchedule.matchForecast(
+        final morning = ShortTermSchedule.findForecast(
           WeatherBaseTime.auto(DateTime(2026, 12, 24, 7, 59)),
         );
         expect(morning, DateTime(2026, 12, 24, 5, 0));
 
-        final lateNight = ShortTermSchedule.matchForecast(
+        final lateNight = ShortTermSchedule.findForecast(
           WeatherBaseTime.auto(DateTime(2026, 12, 24, 23, 10)),
         );
         expect(lateNight, DateTime(2026, 12, 24, 23, 0));
@@ -78,21 +78,21 @@ void main() {
         final at0700 = WeatherBaseTime.auto(DateTime(2026, 12, 24, 7, 0));
 
         expect(
-          ShortTermSchedule.matchVersion(
+          ShortTermSchedule.findVersion(
             ForecastFileType.odam,
             at0700,
           ).toDateTime(),
           '202612240600',
         );
         expect(
-          ShortTermSchedule.matchVersion(
+          ShortTermSchedule.findVersion(
             ForecastFileType.vsrt,
             at0700,
           ).toDateTime(),
           '202612240630',
         );
         expect(
-          ShortTermSchedule.matchVersion(
+          ShortTermSchedule.findVersion(
             ForecastFileType.shrt,
             at0700,
           ).toDateTime(),
@@ -102,7 +102,7 @@ void main() {
 
       test('exact WeatherBaseTime passes through unmodified', () {
         final exact = WeatherBaseTime.exact(DateTime(2026, 12, 20, 14, 0));
-        final resolved = ShortTermSchedule.matchForecast(exact);
+        final resolved = ShortTermSchedule.findForecast(exact);
         expect(resolved, DateTime(2026, 12, 20, 14, 0));
       });
     });

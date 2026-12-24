@@ -100,7 +100,7 @@ final class ShortTermQuery {
     pageNo: pageNo,
     numOfRows: numOfRows,
     dataType: dataType,
-    matchTime: ShortTermSchedule.matchNowcast,
+    findTime: ShortTermSchedule.findNowcast,
   );
 
   GridForecastRequest buildUltraForecast({
@@ -115,7 +115,7 @@ final class ShortTermQuery {
     pageNo: pageNo,
     numOfRows: numOfRows,
     dataType: dataType,
-    matchTime: ShortTermSchedule.matchUltraForecast,
+    findTime: ShortTermSchedule.findUltraForecast,
   );
 
   GridForecastRequest buildForecast({
@@ -130,7 +130,7 @@ final class ShortTermQuery {
     pageNo: pageNo,
     numOfRows: numOfRows,
     dataType: dataType,
-    matchTime: ShortTermSchedule.matchForecast,
+    findTime: ShortTermSchedule.findForecast,
   );
 
   ForecastVersionRequest buildVersion({
@@ -146,7 +146,7 @@ final class ShortTermQuery {
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: ShortTermSchedule.matchVersion(
+      baseDateTime: ShortTermSchedule.findVersion(
         fileType,
         baseTime ?? WeatherBaseTime.auto(),
       ),
@@ -160,7 +160,7 @@ final class ShortTermQuery {
     required int pageNo,
     required int numOfRows,
     required DataType dataType,
-    required DateTime Function(WeatherBaseTime) matchTime,
+    required DateTime Function(WeatherBaseTime) findTime,
   }) {
     PaginationQuery.validate(pageNo: pageNo, numOfRows: numOfRows);
     return GridForecastRequest(
@@ -168,7 +168,7 @@ final class ShortTermQuery {
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: matchTime(baseTime ?? WeatherBaseTime.auto()),
+      baseDateTime: findTime(baseTime ?? WeatherBaseTime.auto()),
       nx: location.nx,
       ny: location.ny,
     );
