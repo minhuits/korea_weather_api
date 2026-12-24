@@ -7,7 +7,7 @@ This repository is a Pure Dart 3 (`sdk: ^3.8.0`) **Dart Pub Workspace** monorepo
 ## 1. Monorepo Scope & Constraints
 
 - **Workspace packages** (`resolution: workspace`):
-  - `packages/korea_data_core`: Shared `apis.data.go.kr` core (HTTP, `ServiceKey`, pagination, JSON/XML envelope parsing, `CompactDateTime`, `LambertConformalConic`, `KmaGrid`, `DataPortalException`).
+  - `packages/korea_data_core`: Shared `apis.data.go.kr` core (HTTP, `ServiceKey`, pagination, JSON/XML envelope parsing, `DataPortalDateTime`, `LambertConformalConic`, `GeoCoordinateX`/`GridCoordinateX`, `DataPortalException`).
   - `packages/korea_weather_api`: KMA Short-term (`VilageFcstInfoService_2.0`) & Mid-term (`MidFcstInfoService`) Forecast APIs.
   - `packages/airkorea_api`: Korea Environment Corporation AirKorea Open APIs (`ArpltnInforInqireSvc`, `MsrstnInfoInqireSvc`).
 - **Pure Dart 3 only**:
@@ -83,7 +83,9 @@ Do not mix responsibilities across these libraries:
   - Never catch or swallow Dart `Error` / `UncheckedError` — only handle expected failures through `error_guard` / `DataPortalTask`.
 - **Date & Time**:
   - Use local `DateTime` (`DateTime.new()`); do **not** apply manual UTC+9 timezone conversion.
-  - Use `CompactDateTime` / `CompactDateTimeX` (`toDate()`, `toTime()`, `toDateTime()`).
+  - Use `DataPortalDateTime` extension (`toDate()`, `toTime()`, `toDateTime()`, `DataPortalDateTime.tryParse(...)`).
+- **Extension Interface Pattern**:
+  - Implement non-trivial extension logic inside a private `abstract final class` (`_DataPortalDateTime`, `_KmaGrid`, `_UriRedactor`, `_ForecastGrouping`), keeping the public `extension` as a thin interface delegating to it.
 - **Modern Dart 3.8 Syntax**:
   - Use Dart 3.8 null-aware map elements (`'key': ?value`, `?key: value`), pattern matching (`switch` expressions, map/record destructuring), and extension methods.
   - Follow `analysis_options.yaml`: `always_declare_return_types`, `prefer_const_constructors`, `prefer_final_locals`, `prefer_single_quotes`, `cancel_subscriptions`, `close_sinks`, `unawaited_futures`.

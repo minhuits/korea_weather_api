@@ -9,19 +9,23 @@ import 'package:korea_data_core/src/index.dart'
         DataPortalRawResponse,
         DataPortalLogger;
 
-/// Pure [Uri] extension for redacting Public Data Portal service keys before logging.
-extension UriRedactionX on Uri {
-  /// Returns a copy of this URI with `serviceKey` / `ServiceKey` replaced by `***`.
-  Uri redactingServiceKey() {
-    if (!queryParameters.containsKey('serviceKey') &&
-        !queryParameters.containsKey('ServiceKey')) {
-      return this;
+abstract final class _UriRedactor {
+  static Uri redactServiceKey(Uri uri) {
+    if (!uri.queryParameters.containsKey('serviceKey') &&
+        !uri.queryParameters.containsKey('ServiceKey')) {
+      return uri;
     }
-    final redacted = Map<String, String>.from(queryParameters);
+    final redacted = Map<String, String>.from(uri.queryParameters);
     if (redacted.containsKey('serviceKey')) redacted['serviceKey'] = 'REDACTED';
     if (redacted.containsKey('ServiceKey')) redacted['ServiceKey'] = 'REDACTED';
-    return replace(queryParameters: redacted);
+    return uri.replace(queryParameters: redacted);
   }
+}
+
+/// Pure [Uri] extension interface for redacting Public Data Portal service keys before logging.
+extension UriRedactionX on Uri {
+  /// Returns a copy of this URI with `serviceKey` / `ServiceKey` replaced by `REDACTED`.
+  Uri redactingServiceKey() => _UriRedactor.redactServiceKey(this);
 }
 
 /// Default [DataPortalClient] implementation backed by `package:dio` and

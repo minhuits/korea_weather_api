@@ -1,12 +1,12 @@
 import 'package:korea_data_core/src/index.dart'
     show GeoCoordinate, GridCoordinate, LambertConformalConic;
 
-/// KMA DFS (5km) domain coordinate converter between WGS84 [GeoCoordinate]
-/// and KMA [GridCoordinate] (`nx`, `ny`).
+/// Private KMA DFS (5km) domain coordinate converter between WGS84
+/// [GeoCoordinate] and KMA [GridCoordinate] (`nx`, `ny`).
 ///
 /// Delegates mathematical projection to [LambertConformalConic] and handles
 /// KMA grid offset/rounding and domain validation.
-abstract final class KmaGrid {
+abstract final class _KmaGrid {
   /// KMA grid cell rounding offset (`+1.5` before floor -> 1-indexed cell).
   static const double _gridRoundingOffset = 1.5;
 
@@ -53,14 +53,14 @@ abstract final class KmaGrid {
   }
 }
 
-/// Functional conversion extensions on [GeoCoordinate].
+/// Functional conversion extension interface on [GeoCoordinate].
 extension GeoCoordinateX on GeoCoordinate {
   /// Converts this WGS84 coordinate to a KMA [GridCoordinate].
-  GridCoordinate toGrid() => KmaGrid.fromGeo(this);
+  GridCoordinate toGrid() => _KmaGrid.fromGeo(this);
 }
 
-/// Functional conversion extensions on [GridCoordinate].
+/// Functional conversion extension interface on [GridCoordinate].
 extension GridCoordinateX on GridCoordinate {
   /// Converts this KMA grid coordinate back to an approximate [GeoCoordinate].
-  GeoCoordinate toGeo() => KmaGrid.toGeo(this);
+  GeoCoordinate toGeo() => _KmaGrid.toGeo(this);
 }

@@ -4,7 +4,7 @@ import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/korea_data_core.dart'
     show
-        CompactDateTimeX,
+        DataPortalDateTime,
         DataType,
         DataPortalException,
         PaginationQuery,

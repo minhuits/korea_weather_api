@@ -1,7 +1,12 @@
 import 'package:superclass/superclass.dart';
 
 import 'package:korea_data_core/korea_data_core.dart'
-    show CompactDateTimeX, DataType, KoreaLocation, PaginationQuery, ServiceKey;
+    show
+        DataPortalDateTime,
+        DataType,
+        KoreaLocation,
+        PaginationQuery,
+        ServiceKey;
 import 'package:korea_weather_api/src/index.dart'
     show ForecastFileType, ShortTermSchedule, WeatherBaseTime;
 

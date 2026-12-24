@@ -47,7 +47,7 @@ final class KmaDateTimeHook extends MappingHook {
       'baseDate': final baseDate?,
       'baseTime': final baseTime?,
     } when !map.containsKey('baseDateTime')) {
-      if (CompactDateTime.tryParse('$baseDate', '$baseTime')
+      if (DataPortalDateTime.tryParse('$baseDate', '$baseTime')
           case final parsed?) {
         map['baseDateTime'] = parsed;
       }
@@ -57,7 +57,7 @@ final class KmaDateTimeHook extends MappingHook {
       'fcstDate': final fcstDate?,
       'fcstTime': final fcstTime?,
     } when !map.containsKey('forecastDateTime')) {
-      if (CompactDateTime.tryParse('$fcstDate', '$fcstTime')
+      if (DataPortalDateTime.tryParse('$fcstDate', '$fcstTime')
           case final parsed?) {
         map['forecastDateTime'] = parsed;
       }

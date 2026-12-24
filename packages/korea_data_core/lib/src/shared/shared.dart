@@ -7,7 +7,7 @@ export 'api/payload.dart';
 export 'api/response.dart';
 export 'api/response_envelope.dart';
 export 'api/service_key.dart';
-export 'compact_datetime.dart';
 export 'config.dart';
+export 'datetime.dart';
 export 'exception.dart';
 export 'lambert_conformal_conic.dart';
