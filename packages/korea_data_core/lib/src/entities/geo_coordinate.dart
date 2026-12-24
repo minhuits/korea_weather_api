@@ -1,9 +1,10 @@
+import 'package:equatable/equatable.dart';
 import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/src/index.dart' show KoreaDataException;
 
 /// WGS84 geographic coordinate (latitude / longitude in decimal degrees).
-final class GeoCoordinate {
+final class GeoCoordinate extends Equatable {
   const GeoCoordinate({required this.latitude, required this.longitude});
 
   static final _latSchema = z.double()
@@ -55,16 +56,8 @@ final class GeoCoordinate {
   final double longitude;
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GeoCoordinate &&
-          latitude == other.latitude &&
-          longitude == other.longitude;
+  bool get stringify => true;
 
   @override
-  int get hashCode => Object.hash(latitude, longitude);
-
-  @override
-  String toString() =>
-      'GeoCoordinate(latitude: $latitude, longitude: $longitude)';
+  List<Object?> get props => [latitude, longitude];
 }

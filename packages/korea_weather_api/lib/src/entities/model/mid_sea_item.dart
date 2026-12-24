@@ -1,4 +1,5 @@
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:equatable/equatable.dart';
 
 import 'package:korea_weather_api/src/index.dart'
     show FlexibleNullableDoubleHook;
@@ -6,7 +7,7 @@ import 'package:korea_weather_api/src/index.dart'
 part 'mid_sea_item.mapper.dart';
 
 /// Daily sea forecast projection (`dayOffset` 3..10) from [MidSeaItem].
-final class MidSeaDayForecast {
+final class MidSeaDayForecast extends Equatable {
   const MidSeaDayForecast({
     required this.dayOffset,
     this.weatherAm,
@@ -31,6 +32,23 @@ final class MidSeaDayForecast {
   final double? waveMaxPm;
   final double? waveMin;
   final double? waveMax;
+
+  @override
+  bool get stringify => true;
+
+  @override
+  List<Object?> get props => [
+    dayOffset,
+    weatherAm,
+    weatherPm,
+    weather,
+    waveMinAm,
+    waveMaxAm,
+    waveMinPm,
+    waveMaxPm,
+    waveMin,
+    waveMax,
+  ];
 }
 
 /// Single item from KMA 중기해상예보조회 (`getMidSeaFcst`).

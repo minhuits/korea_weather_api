@@ -1,8 +1,10 @@
+import 'package:equatable/equatable.dart';
+
 /// Callback signature for optional request/response logging.
 typedef KoreaDataLogger = void Function(String message);
 
 /// HTTP response returned by [KoreaDataHttpClient].
-final class KoreaDataHttpResponse {
+final class KoreaDataHttpResponse extends Equatable {
   const KoreaDataHttpResponse({
     required this.statusCode,
     required this.body,
@@ -30,6 +32,9 @@ final class KoreaDataHttpResponse {
 
   /// Response headers.
   final Map<String, String> headers;
+
+  @override
+  List<Object?> get props => [statusCode, body, headers];
 }
 
 /// Pluggable HTTP client abstraction for Korean Public Data Portal requests.

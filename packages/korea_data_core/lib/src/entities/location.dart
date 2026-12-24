@@ -1,9 +1,11 @@
+import 'package:equatable/equatable.dart';
+
 import 'package:korea_data_core/src/index.dart'
     show GeoCoordinate, GridCoordinate, KmaGrid;
 
 /// Domain-neutral Korean location model supporting both WGS84 latitude/longitude
 /// and KMA DFS grid (`nx`, `ny`) coordinates.
-final class KoreaLocation {
+final class KoreaLocation extends Equatable {
   const KoreaLocation({required this.grid, this.geo});
 
   /// Creates a [KoreaLocation] from WGS84 [latitude] & [longitude] (defaults to Seoul),
@@ -56,13 +58,8 @@ final class KoreaLocation {
   int get ny => grid.ny;
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is KoreaLocation && grid == other.grid && geo == other.geo;
+  bool get stringify => true;
 
   @override
-  int get hashCode => Object.hash(grid, geo);
-
-  @override
-  String toString() => 'KoreaLocation(grid: $grid, geo: $geo)';
+  List<Object?> get props => [grid, geo];
 }

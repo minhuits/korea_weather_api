@@ -1,11 +1,12 @@
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:equatable/equatable.dart';
 
 import 'package:korea_weather_api/src/index.dart' show FlexibleNullableIntHook;
 
 part 'mid_land_item.mapper.dart';
 
 /// Daily projection for a single day (`dayOffset` 3..10) from [MidLandItem].
-final class MidLandDayForecast {
+final class MidLandDayForecast extends Equatable {
   const MidLandDayForecast({
     required this.dayOffset,
     this.rainProbabilityAm,
@@ -24,6 +25,20 @@ final class MidLandDayForecast {
   final String? weatherAm;
   final String? weatherPm;
   final String? weather;
+
+  @override
+  bool get stringify => true;
+
+  @override
+  List<Object?> get props => [
+    dayOffset,
+    rainProbabilityAm,
+    rainProbabilityPm,
+    rainProbability,
+    weatherAm,
+    weatherPm,
+    weather,
+  ];
 }
 
 /// Single item from KMA 중기육상예보조회 (`getMidLandFcst`).

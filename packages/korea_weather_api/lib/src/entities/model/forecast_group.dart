@@ -1,3 +1,4 @@
+import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:string_extensions/string_extensions.dart';
 
@@ -9,7 +10,7 @@ import 'package:korea_weather_api/src/index.dart'
 ///
 /// Preserves raw string values (including non-numeric Korean texts like `강수없음`,
 /// `1mm 미만`, `적설없음`) while exposing convenient typed getters.
-final class ForecastGroup {
+final class ForecastGroup extends Equatable {
   const ForecastGroup({required this.forecastDateTime, required this.values});
 
   /// Target forecast timestamp.
@@ -82,6 +83,9 @@ final class ForecastGroup {
 
   /// Raw snowfall text (`SNO`, short-term only), e.g. `"적설없음"`, `"1.5cm"`.
   String? get snowText => rawValue(WeatherCategory.sno).toNullable();
+
+  @override
+  List<Object?> get props => [forecastDateTime, values];
 
   @override
   String toString() =>

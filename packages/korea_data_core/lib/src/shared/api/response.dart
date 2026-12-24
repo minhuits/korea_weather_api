@@ -1,7 +1,9 @@
+import 'package:equatable/equatable.dart';
+
 import 'package:korea_data_core/src/index.dart' show DataType;
 
 /// Header metadata returned by Korean Public Data Portal Open APIs.
-final class ResponseHeader {
+final class ResponseHeader extends Equatable {
   const ResponseHeader({required this.resultCode, required this.resultMsg});
 
   /// Status code (`"00"` indicates normal success).
@@ -11,22 +13,14 @@ final class ResponseHeader {
   final String resultMsg;
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ResponseHeader &&
-          resultCode == other.resultCode &&
-          resultMsg == other.resultMsg;
+  bool get stringify => true;
 
   @override
-  int get hashCode => Object.hash(resultCode, resultMsg);
-
-  @override
-  String toString() =>
-      'ResponseHeader(resultCode: $resultCode, resultMsg: $resultMsg)';
+  List<Object?> get props => [resultCode, resultMsg];
 }
 
 /// Pagination metadata returned in the `body` of data.go.kr responses.
-final class PaginationInfo {
+final class PaginationInfo extends Equatable {
   const PaginationInfo({
     required this.pageNo,
     required this.numOfRows,
@@ -41,23 +35,14 @@ final class PaginationInfo {
   bool get hasMore => pageNo * numOfRows < totalCount;
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PaginationInfo &&
-          pageNo == other.pageNo &&
-          numOfRows == other.numOfRows &&
-          totalCount == other.totalCount;
+  bool get stringify => true;
 
   @override
-  int get hashCode => Object.hash(pageNo, numOfRows, totalCount);
-
-  @override
-  String toString() =>
-      'PaginationInfo(pageNo: $pageNo, numOfRows: $numOfRows, totalCount: $totalCount)';
+  List<Object?> get props => [pageNo, numOfRows, totalCount];
 }
 
 /// Generic envelope for Korean Public Data Portal Open API responses.
-final class KoreaDataResponse<T> {
+final class KoreaDataResponse<T> extends Equatable {
   const KoreaDataResponse({
     required this.header,
     required this.pagination,
@@ -69,6 +54,9 @@ final class KoreaDataResponse<T> {
   final PaginationInfo pagination;
   final DataType dataType;
   final List<T> items;
+
+  @override
+  List<Object?> get props => [header, pagination, dataType, items];
 
   @override
   String toString() =>

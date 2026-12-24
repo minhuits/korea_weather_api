@@ -1,9 +1,10 @@
+import 'package:equatable/equatable.dart';
 import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/src/index.dart' show KoreaDataException;
 
 /// KMA DFS (Digital Forecast System) grid coordinate (`nx`, `ny`).
-final class GridCoordinate {
+final class GridCoordinate extends Equatable {
   const GridCoordinate({required this.nx, required this.ny});
 
   static final _nxSchema = z.int()
@@ -51,13 +52,8 @@ final class GridCoordinate {
   final int ny;
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GridCoordinate && nx == other.nx && ny == other.ny;
+  bool get stringify => true;
 
   @override
-  int get hashCode => Object.hash(nx, ny);
-
-  @override
-  String toString() => 'GridCoordinate(nx: $nx, ny: $ny)';
+  List<Object?> get props => [nx, ny];
 }

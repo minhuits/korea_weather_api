@@ -1,11 +1,12 @@
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:equatable/equatable.dart';
 
 import 'package:korea_weather_api/src/index.dart' show FlexibleNullableIntHook;
 
 part 'mid_temperature_item.mapper.dart';
 
 /// Daily temperature projection (`dayOffset` 3..10) from [MidTemperatureItem].
-final class MidTemperatureDayForecast {
+final class MidTemperatureDayForecast extends Equatable {
   const MidTemperatureDayForecast({
     required this.dayOffset,
     this.minTemperature,
@@ -16,6 +17,12 @@ final class MidTemperatureDayForecast {
   final int dayOffset;
   final int? minTemperature;
   final int? maxTemperature;
+
+  @override
+  bool get stringify => true;
+
+  @override
+  List<Object?> get props => [dayOffset, minTemperature, maxTemperature];
 }
 
 /// Single item from KMA 중기기온조회 (`getMidTa`).

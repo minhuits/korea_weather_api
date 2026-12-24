@@ -1,20 +1,24 @@
+import 'package:equatable/equatable.dart';
+
 /// Represents how `base_date` and `base_time` should be determined for a KMA request.
-sealed class WeatherBaseTime {
+sealed class WeatherBaseTime extends Equatable {
   const WeatherBaseTime();
 
-  /// Automatically resolves the latest valid KMA release time for [dateTime]
-  /// (converted to KST UTC+9). Defaults to `DateTime.now()` when `null`.
+  /// Automatically resolves the latest valid KMA release time for [dateTime].
+  /// Defaults to `DateTime.now()` when `null`.
   ///
   /// Works for both current and historical dates (e.g. yesterday's weather).
   factory WeatherBaseTime.auto([DateTime? dateTime]) =>
       AutoWeatherBaseTime.now(dateTime);
 
-  /// Uses the exact [dateTime] (converted to KST UTC+9) without automatic
-  /// release-time snapping.
+  /// Uses the exact [dateTime] without automatic release-time snapping.
   const factory WeatherBaseTime.exact(DateTime dateTime) = ExactWeatherBaseTime;
+
+  @override
+  bool get stringify => true;
 }
 
-/// Automatic KST release-time resolution mode.
+/// Automatic release-time resolution mode.
 final class AutoWeatherBaseTime extends WeatherBaseTime {
   const AutoWeatherBaseTime(this.dateTime);
 
@@ -24,12 +28,18 @@ final class AutoWeatherBaseTime extends WeatherBaseTime {
 
   /// Target reference timestamp.
   final DateTime dateTime;
+
+  @override
+  List<Object?> get props => [dateTime];
 }
 
-/// Exact KST timestamp mode without automatic snapping.
+/// Exact timestamp mode without automatic snapping.
 final class ExactWeatherBaseTime extends WeatherBaseTime {
   const ExactWeatherBaseTime(this.dateTime);
 
   /// Exact timestamp to format as `base_date` (`yyyyMMdd`) and `base_time` (`HHmm`).
   final DateTime dateTime;
+
+  @override
+  List<Object?> get props => [dateTime];
 }

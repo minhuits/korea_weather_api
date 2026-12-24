@@ -63,6 +63,7 @@ Do not mix responsibilities across these libraries:
 | Concern | Package | Rule |
 | :--- | :--- | :--- |
 | **Response Models** | `dart_mappable` | Use `@MappableClass()` / `@MappableEnum()` and `MappingHook` (`FlexibleIntHook`, `KmaDateTimeHook`, etc.). Do **not** use `freezed` or `json_serializable`. |
+| **Value Objects** | `equatable` | Extend `Equatable` for non-`@MappableClass()` value objects (`GeoCoordinate`, `GridCoordinate`, `KoreaLocation`, `ResponseHeader`, `PaginationInfo`, `WeatherBaseTime`, projection models, etc.) instead of writing manual `operator ==` / `hashCode`. |
 | **API Request DTOs** | `superclass` | Compose request DTOs via `@Superclass(...)` (`Merge`, `Pick`, `Omit`) over shared base request classes. |
 | **Boundary Validation** | `zard` | Validate inputs and external payloads at boundaries (`ServiceKey`, pagination, coordinates, area codes, response envelope). |
 | **HTTP Transport** | `dio` + `error_guard_dio` | Abstract behind `KoreaDataHttpClient`; default implementation is `DioKoreaDataClient`. |
