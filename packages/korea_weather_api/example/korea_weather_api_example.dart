@@ -25,7 +25,7 @@ Future<void> main() async {
     );
 
     final result = await client.shortTerm
-        .fetchForecast(location: seoul, numOfRows: 60)
+        .findForecast(location: seoul, numOfRows: 60)
         .run();
 
     result.match((err) => stderr.writeln('Failed: $err'), (response) {
@@ -41,7 +41,7 @@ Future<void> main() async {
         );
       }
     });
-    final outlook = await client.midTerm.fetchOutlook(stationId: '108').run();
+    final outlook = await client.midTerm.findOutlook(stationId: '108').run();
     outlook.match((err) => stderr.writeln('Mid-term failed: $err'), (response) {
       if (response.items.isNotEmpty) {
         stdout.writeln('\n[중기전망]\n${response.items.first.summary}');

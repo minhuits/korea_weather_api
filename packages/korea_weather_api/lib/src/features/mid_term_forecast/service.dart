@@ -31,10 +31,10 @@ final class MidTermForecastService {
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
-  /// Fetches 중기전망조회 (`getMidFcst`).
+  /// Finds 중기전망조회 (`getMidFcst`).
   ///
   /// [stationId] defaults to `'108'` (전국).
-  DataPortalResponseTask<MidOutlookItem> fetchOutlook({
+  DataPortalResponseTask<MidOutlookItem> findOutlook({
     String stationId = '108',
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -58,16 +58,16 @@ final class MidTermForecastService {
     );
   }
 
-  /// Fetches 중기육상예보조회 (`getMidLandFcst`).
+  /// Finds 중기육상예보조회 (`getMidLandFcst`).
   ///
   /// Example [regionId]: `'11B00000'` (서울·인천·경기도).
-  DataPortalResponseTask<MidLandItem> fetchLand({
+  DataPortalResponseTask<MidLandItem> findLand({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _fetchRegion(
+  }) => _findRegion(
     path: KmaApiConfig.midTermLandPath,
     regionId: regionId,
     baseTime: baseTime,
@@ -77,16 +77,16 @@ final class MidTermForecastService {
     fromMap: MidLandItem.fromMap,
   );
 
-  /// Fetches 중기기온조회 (`getMidTa`).
+  /// Finds 중기기온조회 (`getMidTa`).
   ///
   /// Example [regionId]: `'11B10101'` (서울).
-  DataPortalResponseTask<MidTemperatureItem> fetchTemperature({
+  DataPortalResponseTask<MidTemperatureItem> findTemperature({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _fetchRegion(
+  }) => _findRegion(
     path: KmaApiConfig.midTermTemperaturePath,
     regionId: regionId,
     baseTime: baseTime,
@@ -96,16 +96,16 @@ final class MidTermForecastService {
     fromMap: MidTemperatureItem.fromMap,
   );
 
-  /// Fetches 중기해상예보조회 (`getMidSeaFcst`).
+  /// Finds 중기해상예보조회 (`getMidSeaFcst`).
   ///
   /// Example [regionId]: `'12A20000'` (서해중부).
-  DataPortalResponseTask<MidSeaItem> fetchSea({
+  DataPortalResponseTask<MidSeaItem> findSea({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _fetchRegion(
+  }) => _findRegion(
     path: KmaApiConfig.midTermSeaPath,
     regionId: regionId,
     baseTime: baseTime,
@@ -115,7 +115,7 @@ final class MidTermForecastService {
     fromMap: MidSeaItem.fromMap,
   );
 
-  DataPortalResponseTask<T> _fetchRegion<T>({
+  DataPortalResponseTask<T> _findRegion<T>({
     required String path,
     required String regionId,
     required WeatherBaseTime? baseTime,

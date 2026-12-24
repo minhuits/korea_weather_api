@@ -57,7 +57,7 @@ void main() {
         );
 
         final result = await client.midTerm
-            .fetchOutlook(
+            .findOutlook(
               stationId: '108',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
@@ -123,7 +123,7 @@ void main() {
         );
 
         final result = await client.midTerm
-            .fetchLand(
+            .findLand(
               regionId: '11B00000',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 18, 0)),
             )
@@ -184,7 +184,7 @@ void main() {
         );
 
         final result = await client.midTerm
-            .fetchTemperature(
+            .findTemperature(
               regionId: '11B10101',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
@@ -245,7 +245,7 @@ void main() {
         );
 
         final result = await client.midTerm
-            .fetchSea(
+            .findSea(
               regionId: '12A20000',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
@@ -271,7 +271,7 @@ void main() {
         );
 
         final blankStn = await client.midTerm
-            .fetchOutlook(stationId: '  ')
+            .findOutlook(stationId: '  ')
             .run();
         blankStn.match(
           (err) => expect(err.type, DataPortalErrorType.validation),
@@ -279,7 +279,7 @@ void main() {
         );
 
         final blankReg = await client.midTerm
-            .fetchTemperature(regionId: '')
+            .findTemperature(regionId: '')
             .run();
         blankReg.match(
           (err) => expect(err.type, DataPortalErrorType.validation),

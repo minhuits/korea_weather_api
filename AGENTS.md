@@ -110,9 +110,9 @@ Priority order: **1. Effective Dart** → **2. Apple Swift API Design Guidelines
 - **No Dart Keywords as Function/Method Names**:
   - Never name a function or method after a Dart keyword or reserved/contextual token (e.g., do **not** use `get`; use `fetch`, `find`, `request`, or `execute`).
 - **Verb Semantics & Pairs**:
-  - `fetch*`: Remote forecast/data retrieval (`fetchNowcast`, `fetchForecast`, `fetchOutlook`).
-  - `find*` / `findBy*`: Conditional lookup queries (`findByStation`, `findBySido`, `findNearby`, `ShortTermSchedule.findForecast`).
-  - `request`: Low-level transport call (`DataPortalClient.request`).
+  - `find*` / `findBy*`: All service-level API queries and schedule lookups (`findNowcast`, `findForecast`, `findOutlook`, `findByStation`, `findBySido`, `findNearby`, `ShortTermSchedule.findForecast`).
+  - `fetch`: Core gateway transport dispatch (`DataPortalGateway.fetch`).
+  - `request`: Low-level client transport call (`DataPortalClient.request`).
   - `from*` / `to*`: Symmetric conversions (`fromLatLng`/`fromGrid`, `toDate`/`toTime`/`toDateTime`, `toGrid`/`toGeo`, `toQuery`).
   - `parse` / `parseOrThrow` / `tryParse`: Never embed return types like `Either` in method names (`ResponseEnvelope.parse`, `ResponseEnvelope.parseOrThrow`, `DataPortalDateTime.tryParse`).
   - `make`: Factory constructing an instance from non-trivial inputs (`DataPortalRawResponse.make`).

@@ -65,7 +65,7 @@ void main() {
       );
 
       final result = await client.shortTerm
-          .fetchNowcast(
+          .findNowcast(
             location: KoreaLocation.seoul,
             baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
           )
@@ -126,7 +126,7 @@ void main() {
         );
 
         final result = await client.shortTerm
-            .fetchForecast(
+            .findForecast(
               location: KoreaLocation.fromGrid(nx: 55, ny: 127),
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 5, 0)),
             )
@@ -165,14 +165,14 @@ void main() {
           client: http500,
         );
 
-        final res500 = await client500.shortTerm.fetchVersion().run();
+        final res500 = await client500.shortTerm.findVersion().run();
         res500.match((err) {
           expect(err.type, DataPortalErrorType.http);
           expect(err.statusCode, 500);
         }, (_) => fail('Expected Left on HTTP 500'));
 
         final validationRes = await client500.shortTerm
-            .fetchUltraForecast(pageNo: 0)
+            .findUltraForecast(pageNo: 0)
             .run();
         validationRes.match(
           (err) => expect(err.type, DataPortalErrorType.validation),
@@ -188,7 +188,7 @@ void main() {
           serviceKey: 'key',
           client: throwingHttp,
         );
-        final networkRes = await networkClient.shortTerm.fetchNowcast().run();
+        final networkRes = await networkClient.shortTerm.findNowcast().run();
         networkRes.match(
           (err) => expect(err.type, DataPortalErrorType.network),
           (_) => fail('Expected Left on network error'),
@@ -228,7 +228,7 @@ void main() {
           serviceKey: 'key',
           client: badDateHttp,
         );
-        final parseRes = await badDateClient.shortTerm.fetchNowcast().run();
+        final parseRes = await badDateClient.shortTerm.findNowcast().run();
         parseRes.match(
           (err) => expect(err.type, DataPortalErrorType.parse),
           (_) => fail('Expected Left on invalid baseDate/baseTime'),
