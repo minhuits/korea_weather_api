@@ -1,0 +1,47 @@
+import 'dart:io';
+
+import 'package:korea_weather_api/korea_weather_api.dart';
+
+Future<void> main() async {
+  final serviceKey = Platform.environment['DATA_GO_KR_SERVICE_KEY'];
+  if (serviceKey == null || serviceKey.trim().isEmpty) {
+    stderr.writeln(
+      'Set DATA_GO_KR_SERVICE_KEY environment variable before running.',
+    );
+    exitCode = 1;
+    return;
+  }
+
+  final client = KoreaWeatherClient(
+    serviceKey: serviceKey,
+    dataType: DataType.json,
+    onLog: stdout.writeln,
+  );
+
+  try {
+    final seoul = KoreaLocation.fromLatLng(
+      latitude: 37.5635694,
+      longitude: 126.9800083,
+    );
+
+    final result = await client.shortTerm
+        .getShortTermForecast(location: seoul, numOfRows: 60)
+        .run();
+
+    result.match((err) => stderr.writeln('Failed: $err'), (response) {
+      stdout.writeln(
+        'Fetched ${response.items.length} items '
+        '(totalCount: ${response.pagination.totalCount})',
+      );
+      for (final group in response.items.groupByForecastTime().take(5)) {
+        stdout.writeln(
+          '${group.fcstDate} ${group.fcstTime} -> '
+          '${group.temperature}°C, ${group.skyStatus?.label}, '
+          '${group.precipitationText}',
+        );
+      }
+    });
+  } finally {
+    client.close();
+  }
+}

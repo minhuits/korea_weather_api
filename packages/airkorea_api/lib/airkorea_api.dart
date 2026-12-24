@@ -1,0 +1,28 @@
+/// Pure Dart client for Korea Environment Corporation AirKorea Open APIs.
+library;
+
+export 'package:korea_data_core/korea_data_core.dart'
+    show
+        DataType,
+        DioKoreaDataClient,
+        GeoCoordinate,
+        GeoCoordinateX,
+        KoreaDataApiErrorCode,
+        KoreaDataConfig,
+        KoreaDataEither,
+        KoreaDataErrorType,
+        KoreaDataException,
+        KoreaDataHttpClient,
+        KoreaDataHttpResponse,
+        KoreaDataLogger,
+        KoreaDataResponse,
+        KoreaDataTask,
+        KoreaLocation,
+        KstDateTime,
+        KstDateTimeX,
+        PaginationInfo,
+        ResponseHeader,
+        UriRedactionX;
+
+export 'src/client.dart';
+export 'src/shared/shared.dart';
