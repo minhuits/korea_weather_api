@@ -10,6 +10,7 @@ environment:
 dependencies:
   dart_mappable: ^4.6.0
   korea_data_core: ^1.0.2
+  luthor: ^1.1.0
   superclass: ^0.8.0
 
 dev_dependencies:

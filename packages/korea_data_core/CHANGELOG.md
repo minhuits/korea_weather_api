@@ -1,6 +1,6 @@
 ## 1.0.2
 
-* **FIX**: Removed `zard` dependency (which transitively imported `dart:io`) to achieve full Flutter Web and Dart WASM compatibility.
+* **FIX**: Replaced `zard` (which transitively imported `dart:io`) with WASM-compatible `luthor` to achieve full Flutter Web and Dart WASM compatibility.
 * **CHORE**: Expanded `equatable` constraint to `>=2.0.7 <4.0.0` (supports `equatable` 3.0.0) and shortened `pubspec.yaml` description to pure ASCII within 60–180 characters.
 
 ## 1.0.1

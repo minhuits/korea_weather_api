@@ -1,3 +1,4 @@
+import 'package:luthor/luthor.dart';
 import 'package:string_extensions/string_extensions.dart';
 import 'package:superclass/superclass.dart';
 
@@ -61,10 +62,15 @@ extension MidRegionRequestQuery on MidRegionRequest {
   };
 }
 
-/// Builds validated `superclass` request DTOs for KMA `MidFcstInfoService`.
+/// Builds `luthor`-validated `superclass` request DTOs for KMA `MidFcstInfoService`.
 final class MidTermQuery {
   MidTermQuery({required String serviceKey})
     : _serviceKey = ServiceKey.normalize(serviceKey);
+
+  static final _codeValidator = l
+      .string()
+      .min(1, message: 'Code must not be empty.')
+      .required();
 
   final String _serviceKey;
 
@@ -111,7 +117,8 @@ final class MidTermQuery {
 
   String _validateCode(String raw, {required String fieldName}) {
     final trimmed = raw.trim();
-    if (trimmed.isBlank) {
+    if (trimmed.isBlank ||
+        _codeValidator.validate(trimmed) is ValidationFailure) {
       throw DataPortalException.validation(
         '$fieldName must not be empty or blank.',
         value: raw,

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:luthor/luthor.dart';
 
 import 'package:korea_data_core/src/index.dart' show DataPortalException;
 
@@ -12,24 +13,29 @@ final class GridCoordinate extends Equatable {
   /// Default Seoul City Hall grid Y (`127`).
   static const int seoulNy = 127;
 
-  static const int _minNx = 1;
-  static const int _maxNx = 149;
-  static const int _minNy = 1;
-  static const int _maxNy = 253;
+  static final _nxValidator = l.int()
+      .min(1, message: 'nx must be >= 1')
+      .max(149, message: 'nx must be <= 149')
+      .required();
 
-  /// Creates a validated [GridCoordinate] (defaults to Seoul `60, 127`).
+  static final _nyValidator = l.int()
+      .min(1, message: 'ny must be >= 1')
+      .max(253, message: 'ny must be <= 253')
+      .required();
+
+  /// Creates a `luthor`-validated [GridCoordinate] (defaults to Seoul `60, 127`).
   ///
   /// Throws [DataPortalException] (`DataPortalErrorType.validation`) when out of KMA grid bounds.
   factory GridCoordinate.validated({int nx = seoulNx, int ny = seoulNy}) {
-    if (nx < _minNx || nx > _maxNx) {
+    if (_nxValidator.validate(nx) case ValidationFailure(:final messages)) {
       throw DataPortalException.validation(
-        'nx must be between $_minNx and $_maxNx.',
+        messages.firstOrNull ?? 'Invalid nx.',
         value: nx,
       );
     }
-    if (ny < _minNy || ny > _maxNy) {
+    if (_nyValidator.validate(ny) case ValidationFailure(:final messages)) {
       throw DataPortalException.validation(
-        'ny must be between $_minNy and $_maxNy.',
+        messages.firstOrNull ?? 'Invalid ny.',
         value: ny,
       );
     }

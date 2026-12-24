@@ -1,6 +1,6 @@
 ## 1.0.2
 
-* **FIX**: Removed `zard` dependency to achieve full Flutter Web and Dart WASM compatibility.
+* **FIX**: Replaced `zard` with WASM-compatible `luthor` to achieve full Flutter Web and Dart WASM compatibility.
 * **CHORE**: Updated `pubspec.yaml` description to pure English ASCII for `pub.dev` validation.
 
 ## 1.0.1
