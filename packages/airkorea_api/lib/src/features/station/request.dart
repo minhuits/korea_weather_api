@@ -1,8 +1,7 @@
 import 'package:superclass/superclass.dart';
-import 'package:zard/zard.dart';
 
 import 'package:airkorea_api/src/index.dart'
-    show AirKoreaApiConfig, AirKoreaBaseRequest;
+    show AirKoreaApiConfig, AirKoreaBaseRequest, AirKoreaQueryValidation;
 import 'package:korea_data_core/korea_data_core.dart'
     show DataPortalException, DataType, PaginationQuery, ServiceKey;
 
@@ -98,11 +97,6 @@ final class StationQuery {
   StationQuery({required String serviceKey})
     : _serviceKey = ServiceKey.normalize(serviceKey);
 
-  static final _nonBlankTextSchema = z.string().min(
-    1,
-    message: 'Value must not be empty',
-  );
-
   final String _serviceKey;
 
   NearbyStationRequest buildNearby({
@@ -127,7 +121,10 @@ final class StationQuery {
       numOfRows: numOfRows,
       tmX: tmX,
       tmY: tmY,
-      ver: _validateText(version, fieldName: 'version'),
+      ver: AirKoreaQueryValidation.requireNonBlank(
+        version,
+        fieldName: 'version',
+      ),
     );
   }
 
@@ -144,8 +141,8 @@ final class StationQuery {
       returnType: returnType,
       pageNo: pageNo,
       numOfRows: numOfRows,
-      addr: _normalizeOptional(address),
-      stationName: _normalizeOptional(stationName),
+      addr: AirKoreaQueryValidation.normalizeOptional(address),
+      stationName: AirKoreaQueryValidation.normalizeOptional(stationName),
     );
   }
 
@@ -161,25 +158,10 @@ final class StationQuery {
       returnType: returnType,
       pageNo: pageNo,
       numOfRows: numOfRows,
-      umdName: _validateText(umdName, fieldName: 'umdName'),
+      umdName: AirKoreaQueryValidation.requireNonBlank(
+        umdName,
+        fieldName: 'umdName',
+      ),
     );
-  }
-
-  String _validateText(String rawValue, {required String fieldName}) {
-    final trimmed = rawValue.trim();
-    final result = _nonBlankTextSchema.safeParse(trimmed);
-    if (!result.success) {
-      throw DataPortalException.validation(
-        '$fieldName must not be empty.',
-        value: rawValue,
-      );
-    }
-    return trimmed;
-  }
-
-  String? _normalizeOptional(String? rawValue) {
-    final trimmed = rawValue?.trim();
-    if (trimmed == null || trimmed.isEmpty) return null;
-    return trimmed;
   }
 }

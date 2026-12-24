@@ -1,27 +1,16 @@
 import 'package:superclass/superclass.dart';
-import 'package:zard/zard.dart';
 
 import 'package:airkorea_api/src/index.dart'
-    show AirDataTerm, AirKoreaApiConfig, AirPollutantCode;
+    show
+        AirDataTerm,
+        AirKoreaApiConfig,
+        AirKoreaBaseRequest,
+        AirKoreaQueryValidation,
+        AirPollutantCode;
 import 'package:korea_data_core/korea_data_core.dart'
-    show DataPortalException, DataType, PaginationQuery, ServiceKey;
+    show DataType, PaginationQuery, ServiceKey;
 
 part 'request.superclass.dart';
-
-/// Base query parameters shared across AirKorea Open APIs.
-class AirKoreaBaseRequest {
-  const AirKoreaBaseRequest({
-    required this.serviceKey,
-    required this.returnType,
-    required this.pageNo,
-    required this.numOfRows,
-  });
-
-  final String serviceKey;
-  final DataType returnType;
-  final int pageNo;
-  final int numOfRows;
-}
 
 /// Parameters specific to 측정소별 실시간 측정정보 조회 (`getMsrstnAcctoRltmMesureDnsty`).
 class StationRealtimeFields {
@@ -120,11 +109,6 @@ final class AirPollutionQuery {
   AirPollutionQuery({required String serviceKey})
     : _serviceKey = ServiceKey.normalize(serviceKey);
 
-  static final _nonBlankTextSchema = z.string().min(
-    1,
-    message: 'Value must not be empty',
-  );
-
   final String _serviceKey;
 
   StationRealtimeRequest buildStationRealtime({
@@ -141,9 +125,15 @@ final class AirPollutionQuery {
       returnType: returnType,
       pageNo: pageNo,
       numOfRows: numOfRows,
-      stationName: _validateText(stationName, fieldName: 'stationName'),
+      stationName: AirKoreaQueryValidation.requireNonBlank(
+        stationName,
+        fieldName: 'stationName',
+      ),
       dataTerm: dataTerm,
-      ver: _validateText(version, fieldName: 'version'),
+      ver: AirKoreaQueryValidation.requireNonBlank(
+        version,
+        fieldName: 'version',
+      ),
     );
   }
 
@@ -160,8 +150,14 @@ final class AirPollutionQuery {
       returnType: returnType,
       pageNo: pageNo,
       numOfRows: numOfRows,
-      sidoName: _validateText(sidoName, fieldName: 'sidoName'),
-      ver: _validateText(version, fieldName: 'version'),
+      sidoName: AirKoreaQueryValidation.requireNonBlank(
+        sidoName,
+        fieldName: 'sidoName',
+      ),
+      ver: AirKoreaQueryValidation.requireNonBlank(
+        version,
+        fieldName: 'version',
+      ),
     );
   }
 
@@ -181,17 +177,5 @@ final class AirPollutionQuery {
       searchDate: searchDate,
       informCode: informCode,
     );
-  }
-
-  String _validateText(String rawValue, {required String fieldName}) {
-    final trimmed = rawValue.trim();
-    final result = _nonBlankTextSchema.safeParse(trimmed);
-    if (!result.success) {
-      throw DataPortalException.validation(
-        '$fieldName must not be empty.',
-        value: rawValue,
-      );
-    }
-    return trimmed;
   }
 }
