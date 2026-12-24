@@ -7,25 +7,14 @@ import 'package:korea_weather_api/src/index.dart'
 
 /// Resolves valid KMA `VilageFcstInfoService_2.0` release timestamps.
 ///
-/// Every method returns a standard [DateTime] (`DateTime.new`) computed strictly
-/// from the provided reference timestamp — supporting both current and historical dates.
+/// Every method returns a local [DateTime] via [DateTime.new] computed strictly
+/// from the provided reference timestamp, supporting both current and historical dates.
 abstract final class ShortTermSchedule {
-  /// 초단기실황 API 데이터 제공 시작 분 (매시 10분).
   static const int _nowcastReleaseMinute = 10;
-
-  /// 초단기예보 기준 발표 분 (매시 30분).
   static const int _ultraForecastBaseMinute = 30;
-
-  /// 초단기예보 API 데이터 제공 시작 분 (매시 45분).
   static const int _ultraForecastReleaseMinute = 45;
-
-  /// 단기예보 발표 시각 이후 API 제공 지연 분 (각 발표 시각 + 10분).
   static const int _shortTermReleaseDelayMinute = 10;
-
-  /// 전날 마지막 단기예보 발표 시각 (23시).
   static const int _lastDailyReleaseHour = 23;
-
-  /// Short-term forecast (`getVilageFcst`) release hours.
   static const List<int> _shortTermReleaseHours = [2, 5, 8, 11, 14, 17, 20, 23];
 
   /// Resolves release [DateTime] for 초단기실황조회 (`getUltraSrtNcst`).

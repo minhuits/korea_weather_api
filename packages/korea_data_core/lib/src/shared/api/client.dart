@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 /// Callback signature for optional request/response logging.
 typedef DataPortalLogger = void Function(String message);
 
-/// HTTP response returned by [DataPortalClient].
+/// Raw response returned by [DataPortalClient].
 final class DataPortalRawResponse extends Equatable {
   const DataPortalRawResponse({
     required this.statusCode,

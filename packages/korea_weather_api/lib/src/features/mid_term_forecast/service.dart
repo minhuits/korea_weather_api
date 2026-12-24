@@ -36,7 +36,7 @@ final class MidTermForecastService {
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
-  /// 중기전망조회 (`getMidFcst`).
+  /// Fetches 중기전망조회 (`getMidFcst`).
   ///
   /// [stationId] defaults to `'108'` (전국).
   DataPortalTask<DataPortalResponse<MidOutlookItem>> fetchOutlook({
@@ -63,7 +63,7 @@ final class MidTermForecastService {
     );
   }
 
-  /// 중기육상예보조회 (`getMidLandFcst`).
+  /// Fetches 중기육상예보조회 (`getMidLandFcst`).
   ///
   /// Example [regionId]: `'11B00000'` (서울·인천·경기도).
   DataPortalTask<DataPortalResponse<MidLandItem>> fetchLand({
@@ -82,7 +82,7 @@ final class MidTermForecastService {
     fromMap: MidLandItem.fromMap,
   );
 
-  /// 중기기온조회 (`getMidTa`).
+  /// Fetches 중기기온조회 (`getMidTa`).
   ///
   /// Example [regionId]: `'11B10101'` (서울).
   DataPortalTask<DataPortalResponse<MidTemperatureItem>> fetchTemperature({
@@ -101,7 +101,7 @@ final class MidTermForecastService {
     fromMap: MidTemperatureItem.fromMap,
   );
 
-  /// 중기해상예보조회 (`getMidSeaFcst`).
+  /// Fetches 중기해상예보조회 (`getMidSeaFcst`).
   ///
   /// Example [regionId]: `'12A20000'` (서해중부).
   DataPortalTask<DataPortalResponse<MidSeaItem>> fetchSea({

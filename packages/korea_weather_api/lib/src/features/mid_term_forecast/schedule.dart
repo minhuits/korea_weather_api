@@ -11,7 +11,7 @@ abstract final class MidTermSchedule {
   static const int _morningReleaseHour = 6;
   static const int _eveningReleaseHour = 18;
 
-  /// Resolves the announcement [DateTime] (`DateTime.new`) for [baseTime].
+  /// Resolves the announcement [DateTime] via [DateTime.new] for [baseTime].
   static DateTime resolve(WeatherBaseTime baseTime) => switch (baseTime) {
     ExactWeatherBaseTime(:final dateTime) => dateTime,
     AutoWeatherBaseTime(:final dateTime) => _resolveAuto(dateTime),

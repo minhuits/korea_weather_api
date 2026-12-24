@@ -38,7 +38,7 @@ final class ShortTermForecastService {
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
-  /// 초단기실황조회 (`getUltraSrtNcst`).
+  /// Fetches 초단기실황조회 (`getUltraSrtNcst`).
   DataPortalTask<DataPortalResponse<UltraShortNowcastItem>> fetchNowcast({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
@@ -63,7 +63,7 @@ final class ShortTermForecastService {
     );
   }
 
-  /// 초단기예보조회 (`getUltraSrtFcst`).
+  /// Fetches 초단기예보조회 (`getUltraSrtFcst`).
   DataPortalTask<DataPortalResponse<UltraShortForecastItem>>
   fetchUltraForecast({
     KoreaLocation location = KoreaLocation.seoul,
@@ -89,7 +89,7 @@ final class ShortTermForecastService {
     );
   }
 
-  /// 단기예보조회 (`getVilageFcst`).
+  /// Fetches 단기예보조회 (`getVilageFcst`).
   DataPortalTask<DataPortalResponse<ShortTermForecastItem>> fetchForecast({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
@@ -114,7 +114,7 @@ final class ShortTermForecastService {
     );
   }
 
-  /// 예보버전조회 (`getFcstVersion`).
+  /// Fetches 예보버전조회 (`getFcstVersion`).
   DataPortalTask<DataPortalResponse<ForecastVersionItem>> fetchVersion({
     ForecastFileType fileType = ForecastFileType.odam,
     WeatherBaseTime? baseTime,

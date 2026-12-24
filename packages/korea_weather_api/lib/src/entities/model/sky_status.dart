@@ -1,12 +1,12 @@
-/// KMA Sky status (`SKY` category) codes.
+/// KMA sky status (`SKY` category) codes.
 enum SkyStatus {
-  /// 맑음 (1)
+  /// 맑음 (`1`).
   clear('1', '맑음'),
 
-  /// 구름많음 (3)
+  /// 구름많음 (`3`).
   mostlyCloudy('3', '구름많음'),
 
-  /// 흐림 (4)
+  /// 흐림 (`4`).
   cloudy('4', '흐림');
 
   const SkyStatus(this.code, this.label);

@@ -1,5 +1,3 @@
-/// Private implementation for Korean Public Data Portal compact
-/// `yyyyMMdd` / `HHmm` / `yyyyMMddHHmm` datetime formatting and parsing.
 abstract final class _DataPortalDateTime {
   static String formatDate(DateTime dateTime) =>
       '${dateTime.year.toString().padLeft(4, '0')}'
@@ -59,8 +57,8 @@ abstract final class _DataPortalDateTime {
   }
 }
 
-/// Public extension interface for Korean Public Data Portal compact
-/// `yyyyMMdd` / `HHmm` / `yyyyMMddHHmm` date/time formatting and parsing.
+/// Extension interface for Korean Public Data Portal `yyyyMMdd` / `HHmm` /
+/// `yyyyMMddHHmm` date and time formatting and parsing.
 extension DataPortalDateTime on DateTime {
   /// Formats this [DateTime] as `yyyyMMdd` (e.g. `20261224`).
   String toDate() => _DataPortalDateTime.formatDate(this);
@@ -71,7 +69,7 @@ extension DataPortalDateTime on DateTime {
   /// Formats this [DateTime] as `yyyyMMddHHmm` (e.g. `202612240500`).
   String toDateTime() => _DataPortalDateTime.formatDateTime(this);
 
-  /// Parses `yyyyMMdd` + `HHmm` strings into a standard [DateTime] (`DateTime.new`).
+  /// Parses `yyyyMMdd` and `HHmm` strings into a local [DateTime] via [DateTime.new].
   ///
   /// Returns `null` when the format is invalid or out of calendar range
   /// (preventing silent `DateTime` rollover such as month 13 or hour 25).

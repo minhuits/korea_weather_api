@@ -1,10 +1,6 @@
 import 'package:korea_data_core/korea_data_core.dart';
 
 /// Top-level facade client for Korea Environment Corporation AirKorea Open APIs.
-///
-/// Phase 1 scaffolding connected to `korea_data_core`.
-/// Phase 3 will attach `airPollution` (`ArpltnInforInqireSvc`) and
-/// `station` (`MsrstnInfoInqireSvc`) service namespaces here.
 final class AirKoreaClient {
   AirKoreaClient({
     required String serviceKey,

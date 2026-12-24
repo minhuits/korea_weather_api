@@ -1,13 +1,13 @@
 import 'package:equatable/equatable.dart';
 
-/// Represents how `base_date` and `base_time` should be determined for a KMA request.
+/// Strategy for determining `base_date` and `base_time` in a KMA request.
 sealed class WeatherBaseTime extends Equatable {
   const WeatherBaseTime();
 
   /// Automatically resolves the latest valid KMA release time for [dateTime].
-  /// Defaults to `DateTime.now()` when `null`.
   ///
-  /// Works for both current and historical dates (e.g. yesterday's weather).
+  /// Defaults to [DateTime.now] when [dateTime] is `null`. Supports both
+  /// current and historical dates.
   factory WeatherBaseTime.auto([DateTime? dateTime]) =>
       AutoWeatherBaseTime.now(dateTime);
 
@@ -22,7 +22,7 @@ sealed class WeatherBaseTime extends Equatable {
 final class AutoWeatherBaseTime extends WeatherBaseTime {
   const AutoWeatherBaseTime(this.dateTime);
 
-  /// Creates an [AutoWeatherBaseTime], defaulting to `DateTime.now()` when [dateTime] is `null`.
+  /// Creates an [AutoWeatherBaseTime], defaulting to [DateTime.now] when [dateTime] is `null`.
   factory AutoWeatherBaseTime.now([DateTime? dateTime]) =>
       AutoWeatherBaseTime(dateTime ?? DateTime.now());
 
