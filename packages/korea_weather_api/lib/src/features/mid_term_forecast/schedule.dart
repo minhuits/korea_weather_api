@@ -1,7 +1,7 @@
 import 'package:korea_weather_api/src/index.dart'
     show AutoWeatherBaseTime, ExactWeatherBaseTime, WeatherBaseTime;
 
-/// Resolves valid KMA `MidFcstInfoService` announcement timestamps (`tmFc`).
+/// Matches valid KMA `MidFcstInfoService` announcement timestamps (`tmFc`).
 ///
 /// KMA publishes mid-term forecasts twice daily at `06:00` and `18:00`:
 /// - `00:00 ~ 05:59` -> previous day `18:00` (`YYYYMMDD1800`)
@@ -11,13 +11,13 @@ abstract final class MidTermSchedule {
   static const int _morningReleaseHour = 6;
   static const int _eveningReleaseHour = 18;
 
-  /// Resolves the announcement [DateTime] via [DateTime.new] for [baseTime].
-  static DateTime resolve(WeatherBaseTime baseTime) => switch (baseTime) {
+  /// Matches the announcement [DateTime] via [DateTime.new] for [baseTime].
+  static DateTime match(WeatherBaseTime baseTime) => switch (baseTime) {
     ExactWeatherBaseTime(:final dateTime) => dateTime,
-    AutoWeatherBaseTime(:final dateTime) => _resolveAuto(dateTime),
+    AutoWeatherBaseTime(:final dateTime) => _matchAuto(dateTime),
   };
 
-  static DateTime _resolveAuto(DateTime dt) {
+  static DateTime _matchAuto(DateTime dt) {
     if (dt.hour < _morningReleaseHour) {
       return DateTime(
         dt.year,

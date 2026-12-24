@@ -91,7 +91,7 @@ final class MidTermQuery {
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: MidTermSchedule.resolve(baseTime ?? WeatherBaseTime.auto()),
+      baseDateTime: MidTermSchedule.match(baseTime ?? WeatherBaseTime.auto()),
       stnId: normalizedStationId,
     );
   }
@@ -110,7 +110,7 @@ final class MidTermQuery {
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: MidTermSchedule.resolve(baseTime ?? WeatherBaseTime.auto()),
+      baseDateTime: MidTermSchedule.match(baseTime ?? WeatherBaseTime.auto()),
       regId: normalizedRegionId,
     );
   }

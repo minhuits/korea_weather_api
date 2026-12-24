@@ -5,7 +5,7 @@ import 'package:korea_weather_api/src/index.dart'
         ForecastFileType,
         WeatherBaseTime;
 
-/// Resolves valid KMA `VilageFcstInfoService_2.0` release timestamps.
+/// Matches valid KMA `VilageFcstInfoService_2.0` release timestamps.
 ///
 /// Every method returns a local [DateTime] via [DateTime.new] computed strictly
 /// from the provided reference timestamp, supporting both current and historical dates.
@@ -17,45 +17,43 @@ abstract final class ShortTermSchedule {
   static const int _lastDailyReleaseHour = 23;
   static const List<int> _shortTermReleaseHours = [2, 5, 8, 11, 14, 17, 20, 23];
 
-  /// Resolves release [DateTime] for 초단기실황조회 (`getUltraSrtNcst`).
-  static DateTime resolveNowcast(WeatherBaseTime baseTime) =>
+  /// Matches the release [DateTime] for 초단기실황조회 (`getUltraSrtNcst`).
+  static DateTime matchNowcast(WeatherBaseTime baseTime) => switch (baseTime) {
+    ExactWeatherBaseTime(:final dateTime) => dateTime,
+    AutoWeatherBaseTime(:final dateTime) => _matchNowcast(dateTime),
+  };
+
+  /// Matches the release [DateTime] for 초단기예보조회 (`getUltraSrtFcst`).
+  static DateTime matchUltraForecast(WeatherBaseTime baseTime) =>
       switch (baseTime) {
         ExactWeatherBaseTime(:final dateTime) => dateTime,
-        AutoWeatherBaseTime(:final dateTime) => _resolveNowcast(dateTime),
+        AutoWeatherBaseTime(:final dateTime) => _matchUltraForecast(dateTime),
       };
 
-  /// Resolves release [DateTime] for 초단기예보조회 (`getUltraSrtFcst`).
-  static DateTime resolveUltraForecast(WeatherBaseTime baseTime) =>
-      switch (baseTime) {
-        ExactWeatherBaseTime(:final dateTime) => dateTime,
-        AutoWeatherBaseTime(:final dateTime) => _resolveUltraForecast(dateTime),
-      };
+  /// Matches the release [DateTime] for 단기예보조회 (`getVilageFcst`).
+  static DateTime matchForecast(WeatherBaseTime baseTime) => switch (baseTime) {
+    ExactWeatherBaseTime(:final dateTime) => dateTime,
+    AutoWeatherBaseTime(:final dateTime) => _matchForecast(dateTime),
+  };
 
-  /// Resolves release [DateTime] for 단기예보조회 (`getVilageFcst`).
-  static DateTime resolveForecast(WeatherBaseTime baseTime) =>
-      switch (baseTime) {
-        ExactWeatherBaseTime(:final dateTime) => dateTime,
-        AutoWeatherBaseTime(:final dateTime) => _resolveShortTerm(dateTime),
-      };
-
-  /// Resolves [DateTime] for 예보버전조회 (`getFcstVersion`) according to [fileType].
-  static DateTime resolveVersion(
+  /// Matches the release [DateTime] for 예보버전조회 (`getFcstVersion`) according to [fileType].
+  static DateTime matchVersion(
     ForecastFileType fileType,
     WeatherBaseTime baseTime,
   ) => switch (fileType) {
-    ForecastFileType.odam => resolveNowcast(baseTime),
-    ForecastFileType.vsrt => resolveUltraForecast(baseTime),
-    ForecastFileType.shrt => resolveForecast(baseTime),
+    ForecastFileType.odam => matchNowcast(baseTime),
+    ForecastFileType.vsrt => matchUltraForecast(baseTime),
+    ForecastFileType.shrt => matchForecast(baseTime),
   };
 
-  static DateTime _resolveNowcast(DateTime dt) {
+  static DateTime _matchNowcast(DateTime dt) {
     final base = DateTime(dt.year, dt.month, dt.day, dt.hour);
     return dt.minute < _nowcastReleaseMinute
         ? base.subtract(const Duration(hours: 1))
         : base;
   }
 
-  static DateTime _resolveUltraForecast(DateTime dt) {
+  static DateTime _matchUltraForecast(DateTime dt) {
     final base = DateTime(
       dt.year,
       dt.month,
@@ -68,7 +66,7 @@ abstract final class ShortTermSchedule {
         : base;
   }
 
-  static DateTime _resolveShortTerm(DateTime dt) {
+  static DateTime _matchForecast(DateTime dt) {
     final totalMinutes = dt.hour * 60 + dt.minute;
     return switch (_shortTermReleaseHours
         .where(
