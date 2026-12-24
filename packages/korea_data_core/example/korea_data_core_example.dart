@@ -7,6 +7,5 @@ void main() {
   );
   print('Seoul grid: nx=${seoul.nx}, ny=${seoul.ny}');
 
-  final nowKst = KstDateTime.now();
-  print('Current KST: ${KstDateTime.formatDateTime(nowKst)}');
+  print('Current compact datetime: ${DateTime.now().toCompactDateTime()}');
 }

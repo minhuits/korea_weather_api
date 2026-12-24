@@ -3,22 +3,22 @@ import 'package:test/test.dart';
 
 void main() {
   group('KstDateTime', () {
-    test('converts UTC DateTime to KST (UTC+9)', () {
-      final utc = DateTime.utc(2026, 12, 24, 15, 30); // 00:30 KST next day
-      final kst = KstDateTime.from(utc);
+    test('formats DateTime into compact yyyyMMdd, HHmm, yyyyMMddHHmm', () {
+      final dt = DateTime(2026, 12, 25, 0, 30);
 
-      expect(KstDateTime.formatDate(kst), '20261225');
-      expect(KstDateTime.formatTime(kst), '0030');
-      expect(KstDateTime.formatDateTime(kst), '202612250030');
+      expect(KstDateTime.formatDate(dt), '20261225');
+      expect(KstDateTime.formatTime(dt), '0030');
+      expect(KstDateTime.formatDateTime(dt), '202612250030');
+      expect(dt.toCompactDateTime(), '202612250030');
     });
 
-    test('formats midnight as 0000 instead of 2400', () {
-      final kstMidnight = DateTime(2026, 1, 1, 0, 5);
-      expect(KstDateTime.formatDate(kstMidnight), '20260101');
-      expect(KstDateTime.formatTime(kstMidnight), '0005');
+    test('formats midnight as 0005 instead of 2405', () {
+      final midnight = DateTime(2026, 1, 1, 0, 5);
+      expect(midnight.toCompactDate(), '20260101');
+      expect(midnight.toCompactTime(), '0005');
     });
 
-    test('tryParse parses valid yyyyMMdd and HHmm', () {
+    test('tryParse parses valid yyyyMMdd and HHmm into DateTime.new', () {
       final parsed = KstDateTime.tryParse('20261224', '0500');
       expect(parsed, DateTime(2026, 12, 24, 5, 0));
       expect(parsed?.isUtc, isFalse);

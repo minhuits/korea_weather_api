@@ -66,9 +66,7 @@ void main() {
       final result = await client.shortTerm
           .getUltraShortNowcast(
             location: KoreaLocation.seoul,
-            baseTime: WeatherBaseTime.exact(
-              DateTime.utc(2026, 12, 24, 6, 0).subtract(KstDateTime.offset),
-            ),
+            baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
           )
           .run();
 
@@ -129,9 +127,7 @@ void main() {
         final result = await client.shortTerm
             .getShortTermForecast(
               location: KoreaLocation.grid(nx: 55, ny: 127),
-              baseTime: WeatherBaseTime.exact(
-                DateTime.utc(2026, 12, 24, 5, 0).subtract(KstDateTime.offset),
-              ),
+              baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 5, 0)),
             )
             .run();
 

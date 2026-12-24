@@ -1,19 +1,6 @@
-/// Pure Dart KST (Korea Standard Time, UTC+9) datetime conversion & formatting
-/// utilities without requiring `package:intl`.
+/// Pure Dart compact `yyyyMMdd` / `HHmm` / `yyyyMMddHHmm` datetime formatting
+/// and parsing utilities without requiring `package:intl`.
 abstract final class KstDateTime {
-  /// Offset between UTC and Korea Standard Time (UTC+9).
-  static const Duration offset = Duration(hours: 9);
-
-  /// Converts any [DateTime] (local or UTC) into a standard `DateTime.new`
-  /// instance whose wall-clock fields represent KST (UTC+9).
-  ///
-  /// Defaults to `DateTime.now()` when [dateTime] is `null`.
-  static DateTime from([DateTime? dateTime]) =>
-      (dateTime ?? DateTime.now()).toKst();
-
-  /// Returns the current KST wall-clock [DateTime].
-  static DateTime now() => from();
-
   /// Formats [dateTime] as `yyyyMMdd` (e.g. `20261224`).
   static String formatDate(DateTime dateTime) => dateTime.toCompactDate();
 
@@ -24,7 +11,7 @@ abstract final class KstDateTime {
   static String formatDateTime(DateTime dateTime) =>
       dateTime.toCompactDateTime();
 
-  /// Parses `yyyyMMdd` + `HHmm` strings into a KST [DateTime] (`DateTime.new`).
+  /// Parses `yyyyMMdd` + `HHmm` strings into a standard [DateTime] (`DateTime.new`).
   ///
   /// Returns `null` when the format is invalid or out of calendar range
   /// (preventing silent `DateTime` rollover such as month 13 or hour 25).
@@ -74,28 +61,8 @@ abstract final class KstDateTime {
   }
 }
 
-/// Functional pipeline extensions for KST conversion & compact date/time formatting.
+/// Functional pipeline extensions for compact date/time formatting.
 extension KstDateTimeX on DateTime {
-  /// Converts this [DateTime] to KST (UTC+9) as a standard `DateTime.new` instance.
-  ///
-  /// Returns `this` directly when already a local KST (`UTC+9`) timestamp.
-  DateTime toKst() {
-    if (!isUtc && timeZoneOffset == KstDateTime.offset) {
-      return this;
-    }
-    final kst = (isUtc ? this : toUtc()).add(KstDateTime.offset);
-    return DateTime(
-      kst.year,
-      kst.month,
-      kst.day,
-      kst.hour,
-      kst.minute,
-      kst.second,
-      kst.millisecond,
-      kst.microsecond,
-    );
-  }
-
   /// Formats this [DateTime] as compact `yyyyMMdd`.
   String toCompactDate() =>
       '${year.toString().padLeft(4, '0')}'
