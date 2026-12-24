@@ -5,7 +5,7 @@ void main() {
   group('ShortTermDateTimeResolver', () {
     // Helper: creates a DateTime whose KST wall-clock is (y, m, d, h, min)
     DateTime kst(int y, int m, int d, int h, int min) =>
-        DateTime.utc(y, m, d, h, min).subtract(KstDateTime.kstOffset);
+        DateTime.utc(y, m, d, h, min).subtract(KstDateTime.offset);
 
     group('UltraShortNowcast (HH:10 release)', () {
       test('rolls back to previous day 2300 between 00:00 and 00:09 KST', () {
@@ -84,21 +84,21 @@ void main() {
           ShortTermDateTimeResolver.resolveForecastVersion(
             ForecastFileType.odam,
             at0700,
-          ).toKmaDateTime(),
+          ).toCompactDateTime(),
           '202612240600',
         );
         expect(
           ShortTermDateTimeResolver.resolveForecastVersion(
             ForecastFileType.vsrt,
             at0700,
-          ).toKmaDateTime(),
+          ).toCompactDateTime(),
           '202612240630',
         );
         expect(
           ShortTermDateTimeResolver.resolveForecastVersion(
             ForecastFileType.shrt,
             at0700,
-          ).toKmaDateTime(),
+          ).toCompactDateTime(),
           '202612240500',
         );
       });

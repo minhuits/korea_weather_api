@@ -24,9 +24,12 @@ void main() {
       expect(parsed?.isUtc, isFalse);
     });
 
-    test('tryParse returns null on invalid input', () {
+    test('tryParse returns null on invalid or out-of-range input', () {
       expect(KstDateTime.tryParse('2026', '0500'), isNull);
       expect(KstDateTime.tryParse('20261224', 'ab00'), isNull);
+      expect(KstDateTime.tryParse('20261301', '0500'), isNull);
+      expect(KstDateTime.tryParse('20260230', '0500'), isNull);
+      expect(KstDateTime.tryParse('20261224', '2500'), isNull);
     });
   });
 }
