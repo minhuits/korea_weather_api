@@ -57,7 +57,7 @@ final class ShortTermForecastService {
             numOfRows: numOfRows,
             dataType: effectiveType,
           )
-          .toQueryParameters(),
+          .toQuery(),
       fromMap: UltraShortNowcastItem.fromMap,
     );
   }
@@ -82,7 +82,7 @@ final class ShortTermForecastService {
             numOfRows: numOfRows,
             dataType: effectiveType,
           )
-          .toQueryParameters(),
+          .toQuery(),
       fromMap: UltraShortForecastItem.fromMap,
     );
   }
@@ -107,7 +107,7 @@ final class ShortTermForecastService {
             numOfRows: numOfRows,
             dataType: effectiveType,
           )
-          .toQueryParameters(),
+          .toQuery(),
       fromMap: ShortTermForecastItem.fromMap,
     );
   }
@@ -132,7 +132,7 @@ final class ShortTermForecastService {
             numOfRows: numOfRows,
             dataType: effectiveType,
           )
-          .toQueryParameters(),
+          .toQuery(),
       fromMap: ForecastVersionItem.fromMap,
     );
   }

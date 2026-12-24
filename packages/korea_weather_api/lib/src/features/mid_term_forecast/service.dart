@@ -53,7 +53,7 @@ final class MidTermForecastService {
             numOfRows: numOfRows,
             dataType: effectiveType,
           )
-          .toQueryParameters(),
+          .toQuery(),
       fromMap: MidOutlookItem.fromMap,
     );
   }
@@ -136,7 +136,7 @@ final class MidTermForecastService {
             numOfRows: numOfRows,
             dataType: effectiveType,
           )
-          .toQueryParameters(),
+          .toQuery(),
       fromMap: fromMap,
     );
   }

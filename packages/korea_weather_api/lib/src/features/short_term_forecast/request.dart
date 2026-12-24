@@ -57,7 +57,7 @@ typedef ForecastVersionRequest = $ForecastVersionRequest;
 
 /// Converts [GridForecastRequest] into KMA query parameters.
 extension GridForecastRequestX on GridForecastRequest {
-  Map<String, String> toQueryParameters() => {
+  Map<String, String> toQuery() => {
     'serviceKey': serviceKey,
     'pageNo': '$pageNo',
     'numOfRows': '$numOfRows',
@@ -71,7 +71,7 @@ extension GridForecastRequestX on GridForecastRequest {
 
 /// Converts [ForecastVersionRequest] into KMA query parameters.
 extension ForecastVersionRequestX on ForecastVersionRequest {
-  Map<String, String> toQueryParameters() => {
+  Map<String, String> toQuery() => {
     'serviceKey': serviceKey,
     'pageNo': '$pageNo',
     'numOfRows': '$numOfRows',
