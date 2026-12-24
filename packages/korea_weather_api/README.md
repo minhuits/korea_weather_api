@@ -11,7 +11,7 @@ Flutter(iOS, Android, Web, macOS, Windows, Linux)와 Dart 서버/CLI 모든 플�
   - `client.midTerm.*`: `fetchOutlook`, `fetchLand`, `fetchTemperature`, `fetchSea`
 - **`fpdart` + `error_guard` 기반 에러 처리**: `KoreaDataTask<KoreaDataResponse<T>>` (`TaskEither`) 반환, `KoreaDataErrorType` / `KoreaDataApiErrorCode` enum 패턴 매칭
 - **JSON + XML 통합 파싱**: `DataType.json` / `DataType.xml` 선택 지원, 게이트웨이 XML 에러 자동 폴백
-- **정확한 KST 발표시각 보정**: 현재 시각뿐만 아니라 과거 날짜(어제 날씨 등)도 KST(UTC+9) 기준으로 자동 계산 + `WeatherBaseTime.exact(DateTime)` 수동 지정 지원 (요청·응답 모델 모두 `DateTime` 기반)
+- **정확한 발표시각 보정**: 현재 시각뿐만 아니라 과거 날짜(어제 날씨 등)도 기상청 발표 시각에 맞춰 자동 계산 + `WeatherBaseTime.exact(DateTime)` 수동 지정 지원 (요청·응답 모델 모두 `DateTime` 기반)
 - **위경도 & 격자 좌표 모두 지원**: `KoreaLocation.fromLatLng(...)` / `KoreaLocation.grid(nx:, ny:)`
 - **도메인 헬퍼**: `WeatherCategory`, `SkyStatus`, `PrecipitationType` enum 및 `groupedByForecastTime()` 시간대별 그룹핑
 - **HTTP 클라이언트 주입**: 기본 `dio` + `error_guard_dio` (`DioKoreaDataClient`), 커스텀 `Dio` 인스턴스 또는 `KoreaDataHttpClient` 구현체 주입 가능

@@ -1,5 +1,5 @@
 export 'api/data_type.dart';
-export 'api/default_http_client.dart';
+export 'api/dio_http_client.dart';
 export 'api/gateway.dart';
 export 'api/http_client.dart';
 export 'api/pagination_query.dart';
@@ -10,4 +10,4 @@ export 'api/service_key.dart';
 export 'compact_datetime.dart';
 export 'config.dart';
 export 'exception.dart';
-export 'lcc_projection.dart';
+export 'lambert_conformal_conic.dart';

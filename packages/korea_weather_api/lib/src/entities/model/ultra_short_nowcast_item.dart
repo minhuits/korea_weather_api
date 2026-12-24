@@ -16,7 +16,7 @@ class UltraShortNowcastItem with UltraShortNowcastItemMappable {
     required this.obsrValue,
   });
 
-  /// Base KST timestamp combined from KMA `baseDate` and `baseTime`.
+  /// Base timestamp combined from KMA `baseDate` and `baseTime`.
   final DateTime baseDateTime;
   final String category;
   final int nx;

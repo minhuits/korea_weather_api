@@ -38,7 +38,7 @@ lib/src/shared/      (Generic utilities, HTTP, config, hooks, exceptions)
 ### Folder & File Minimalism
 - **No small subfolders**: Do not create a subfolder when it would contain **3 or fewer files**.
 - **No single-slice wrapper folders**: If an API/domain has a single feature and is not expected to expand, keep files flat without extra nesting.
-- **Shorten redundant prefixes**: Omit prefixes already implied by the parent folder or package (e.g., `short_term_forecast/datetime_resolver.dart`, not `short_term_forecast/short_term_datetime_resolver.dart`).
+- **Shorten redundant prefixes**: Omit prefixes already implied by the parent folder or package (e.g., `short_term_forecast/schedule.dart`, not `short_term_forecast/short_term_schedule.dart`).
 - **1:1 file-to-class alignment**: Align each file's name with its primary exported class or extension.
 
 ### Barrels & Imports

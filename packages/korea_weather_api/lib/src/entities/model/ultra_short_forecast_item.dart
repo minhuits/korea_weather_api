@@ -22,10 +22,10 @@ class UltraShortForecastItem with UltraShortForecastItemMappable {
     @MappableField(hook: FlexibleIntHook()) required this.ny,
   });
 
-  /// Base KST timestamp combined from KMA `baseDate` and `baseTime`.
+  /// Base timestamp combined from KMA `baseDate` and `baseTime`.
   final DateTime baseDateTime;
 
-  /// Forecast target KST timestamp combined from KMA `fcstDate` and `fcstTime`.
+  /// Forecast target timestamp combined from KMA `fcstDate` and `fcstTime`.
   final DateTime forecastDateTime;
 
   final String category;
