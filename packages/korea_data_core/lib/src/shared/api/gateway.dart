@@ -1,3 +1,5 @@
+import 'package:error_guard/error_guard.dart';
+import 'package:error_guard_fpdart/error_guard_fpdart.dart';
 import 'package:fpdart/fpdart.dart';
 
 import 'package:korea_data_core/src/index.dart'
@@ -14,8 +16,8 @@ import 'package:korea_data_core/src/index.dart'
 /// Reusable functional gateway for Korean Public Data Portal GET endpoints.
 ///
 /// Composes URI construction -> request -> status verification ->
-/// [ResponseEnvelope.parse] via `TaskEither.flatMap`, leaving Dart
-/// `Error` / `UncheckedError` uncaught per `error_guard` conventions.
+/// [ResponseEnvelope.parse] via `error_guard_fpdart` ([FpErrorGuard]) and
+/// `TaskEither.flatMap`, leaving Dart `Error` / `UncheckedError` uncaught.
 final class DataPortalGateway {
   const DataPortalGateway({
     required DataPortalClient client,
@@ -55,51 +57,45 @@ final class DataPortalGateway {
   DataPortalTask<Uri> _buildUri(
     String path,
     Map<String, String> Function() buildQuery,
-  ) {
-    return TaskEither.fromEither(
-      Either.tryCatch(
-        () => Uri.https(host, path, buildQuery()),
-        (error, _) => switch (error) {
-          final DataPortalException exception => exception,
-          final Error dartError => throw dartError,
-          _ => DataPortalException.validation(
-            'Failed to build request URI for $path: $error',
-            cause: error,
+  ) => TaskEither.fromEither(
+    FpErrorGuard.run(
+      () => Uri.https(host, path, buildQuery()),
+      prefix: 'DataPortal',
+      errorMessage: ErrorMessage('Failed to build request URI for $path.'),
+    ).mapLeft(
+      (exception) => switch (exception.cause) {
+        final DataPortalException portal => portal,
+        _ => DataPortalException.validation(
+          exception.message.english,
+          cause: exception.cause ?? exception,
+        ),
+      },
+    ),
+  );
+
+  DataPortalTask<DataPortalRawResponse> _sendRequest(Uri uri, String path) =>
+      FpErrorGuard.runAsync(
+        () => _client.request(uri, timeout: timeout),
+        prefix: 'DataPortal',
+        errorMessage: ErrorMessage('Unexpected error while requesting $path.'),
+      ).mapLeft(
+        (exception) => switch (exception.cause) {
+          final DataPortalException portal => portal,
+          _ => DataPortalException.network(
+            exception.message.english,
+            cause: exception.cause ?? exception,
           ),
         },
-      ),
-    );
-  }
-
-  DataPortalTask<DataPortalRawResponse> _sendRequest(Uri uri, String path) {
-    return TaskEither(() async {
-      try {
-        return Right(await _client.request(uri, timeout: timeout));
-      } on DataPortalException catch (exception) {
-        return Left(exception);
-      } on Exception catch (exception) {
-        return Left(
-          DataPortalException.network(
-            'Unexpected error while requesting $path: $exception',
-            cause: exception,
-          ),
-        );
-      }
-    });
-  }
+      );
 
   DataPortalTask<DataPortalRawResponse> _ensureOk(
     DataPortalRawResponse response,
     String path,
-  ) {
-    if (response.statusCode >= 200 && response.statusCode < 300) {
-      return TaskEither.right(response);
-    }
-    return TaskEither.left(
-      DataPortalException.http(
-        statusCode: response.statusCode,
-        detail: 'HTTP ${response.statusCode} from $path',
-      ),
-    );
-  }
+  ) => response.toCustomTaskEitherIf<DataPortalException>(
+    (res) => res.statusCode < 200 || res.statusCode >= 300,
+    (res) => DataPortalException.http(
+      statusCode: res.statusCode,
+      detail: 'HTTP ${res.statusCode} from $path',
+    ),
+  );
 }

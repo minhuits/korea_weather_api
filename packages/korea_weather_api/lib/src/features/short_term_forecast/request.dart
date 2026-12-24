@@ -8,29 +8,9 @@ import 'package:korea_data_core/korea_data_core.dart'
         PaginationQuery,
         ServiceKey;
 import 'package:korea_weather_api/src/index.dart'
-    show ForecastFileType, ShortTermSchedule, WeatherBaseTime;
+    show ForecastFileType, KmaBaseRequest, ShortTermSchedule, WeatherBaseTime;
 
 part 'request.superclass.dart';
-
-/// Base query parameters shared across KMA `VilageFcstInfoService_2.0` APIs.
-class KmaBaseRequest {
-  const KmaBaseRequest({
-    required this.serviceKey,
-    required this.pageNo,
-    required this.numOfRows,
-    required this.dataType,
-    required this.baseDateTime,
-  });
-
-  final String serviceKey;
-  final int pageNo;
-  final int numOfRows;
-  final DataType dataType;
-
-  /// Resolved timestamp formatted to `base_date`/`base_time` or `basedatetime`
-  /// at the HTTP query boundary.
-  final DateTime baseDateTime;
-}
 
 /// Grid parameters shared by 초단기실황, 초단기예보, and 단기예보.
 class GridForecastFields {

@@ -1,3 +1,5 @@
+import 'package:error_guard/error_guard.dart';
+import 'package:error_guard_fpdart/error_guard_fpdart.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:zard/zard.dart';
 
@@ -119,16 +121,13 @@ abstract final class ResponseEnvelope {
       resultMessage: normalized['resultMsg'] as String,
     );
 
-    if (header.resultCode != DataPortalConfig.normalResultCode) {
-      return Left(
-        DataPortalException.api(
-          resultCode: header.resultCode,
-          resultMessage: header.resultMessage,
-        ),
-      );
-    }
-
-    return Right(header);
+    return header.toCustomEitherIf<DataPortalException>(
+      (value) => value.resultCode != DataPortalConfig.normalResultCode,
+      (value) => DataPortalException.api(
+        resultCode: value.resultCode,
+        resultMessage: value.resultMessage,
+      ),
+    );
   }
 
   static DataPortalEither<DataPortalResponse<T>> _parseBody<T>(
@@ -176,23 +175,20 @@ abstract final class ResponseEnvelope {
   static DataPortalEither<List<T>> _deserializeItems<T>(
     List<Map<String, dynamic>> rawItems,
     T Function(Map<String, dynamic> json) fromJson,
-  ) {
-    final result = <T>[];
-    for (final raw in rawItems) {
-      try {
-        result.add(fromJson(raw));
-      } on Object catch (exception) {
-        if (exception is Error) rethrow;
-        return Left(
-          DataPortalException.parse(
-            'Failed to deserialize item: $exception',
-            cause: exception,
+  ) =>
+      FpErrorGuard.run(
+        () => [for (final raw in rawItems) fromJson(raw)],
+        prefix: 'DataPortal',
+        errorMessage: const ErrorMessage('Failed to deserialize item.'),
+      ).mapLeft(
+        (exception) => switch (exception.cause) {
+          final DataPortalException portal => portal,
+          _ => DataPortalException.parse(
+            'Failed to deserialize item: ${exception.cause ?? exception}',
+            cause: exception.cause ?? exception,
           ),
-        );
-      }
-    }
-    return Right(result);
-  }
+        },
+      );
 
   static List<Map<String, dynamic>> _extractItemList(Object? itemsNode) {
     return switch (itemsNode) {
