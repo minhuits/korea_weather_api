@@ -8,7 +8,7 @@ final class FlexibleIntHook extends MappingHook {
   const FlexibleIntHook();
 
   @override
-  Object? beforeDecode(Object? value) => ResponseEnvelope.coerceInt(value) ?? 0;
+  Object? beforeDecode(Object? value) => Payload.coerceInt(value) ?? 0;
 }
 
 /// Nullable variant of [FlexibleIntHook] that preserves `null` when absent.
@@ -16,7 +16,7 @@ final class FlexibleNullableIntHook extends MappingHook {
   const FlexibleNullableIntHook();
 
   @override
-  Object? beforeDecode(Object? value) => ResponseEnvelope.coerceInt(value);
+  Object? beforeDecode(Object? value) => Payload.coerceInt(value);
 }
 
 /// Nullable double [MappingHook] coercing JSON `num` and XML Parker `String` into `double?`.

@@ -3,11 +3,11 @@ import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/src/index.dart'
     show
-        DataType,
         DataPortalConfig,
         DataPortalEither,
         DataPortalException,
         DataPortalResponse,
+        DataType,
         PaginationInfo,
         Payload,
         ResponseHeader;
@@ -51,11 +51,8 @@ abstract final class ResponseEnvelope {
       body: body,
       requestedType: requestedType,
       fromJson: fromJson,
-    ).getOrElse((err) => throw err);
+    ).getOrElse((exception) => throw exception);
   }
-
-  /// Coerces an `int`, `num`, or numeric `String` into an `int?`.
-  static int? coerceInt(Object? value) => Payload.coerceInt(value);
 
   static DataPortalEither<Map<String, dynamic>> _rejectGatewayError(
     Map<String, dynamic> rootMap,
@@ -184,10 +181,13 @@ abstract final class ResponseEnvelope {
     for (final raw in rawItems) {
       try {
         result.add(fromJson(raw));
-      } on Object catch (e) {
-        if (e is Error) rethrow;
+      } on Object catch (exception) {
+        if (exception is Error) rethrow;
         return Left(
-          DataPortalException.parse('Failed to deserialize item: $e', cause: e),
+          DataPortalException.parse(
+            'Failed to deserialize item: $exception',
+            cause: exception,
+          ),
         );
       }
     }

@@ -3,11 +3,11 @@ import 'package:error_guard_dio/error_guard_dio.dart';
 
 import 'package:korea_data_core/src/index.dart'
     show
+        DataPortalClient,
         DataPortalConfig,
         DataPortalException,
-        DataPortalClient,
-        DataPortalRawResponse,
-        DataPortalLogger;
+        DataPortalLogger,
+        DataPortalRawResponse;
 
 abstract final class _UriRedactor {
   static Uri redactServiceKey(Uri uri) {
@@ -71,7 +71,6 @@ final class DioDataPortalClient implements DataPortalClient {
             uri,
             options: Options(
               headers: headers,
-              sendTimeout: effectiveTimeout,
               receiveTimeout: effectiveTimeout,
               responseType: ResponseType.plain,
             ),
@@ -92,15 +91,18 @@ final class DioDataPortalClient implements DataPortalClient {
         body: body,
         headers: flattenedHeaders,
       );
-    } on DioGuardException catch (e) {
-      if (e.statusCode case final statusCode?) {
+    } on DioGuardException catch (exception) {
+      if (exception.statusCode case final statusCode?) {
         throw DataPortalException.http(
           statusCode: statusCode,
-          detail: e.message.english,
-          cause: e,
+          detail: exception.message.english,
+          cause: exception,
         );
       }
-      throw DataPortalException.network(e.message.english, cause: e);
+      throw DataPortalException.network(
+        exception.message.english,
+        cause: exception,
+      );
     }
   }
 
