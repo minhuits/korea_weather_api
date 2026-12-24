@@ -130,7 +130,7 @@ final class ShortTermRequestBuilder {
 
   ForecastVersionRequest buildForecastVersion({
     required ForecastFileType fileType,
-    required DateTime? baseDateTime,
+    required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
     required DataType dataType,
@@ -142,7 +142,8 @@ final class ShortTermRequestBuilder {
       numOfRows: numOfRows,
       dataType: dataType,
       baseDateTime: ShortTermDateTimeResolver.resolveForecastVersion(
-        baseDateTime,
+        fileType,
+        baseTime ?? WeatherBaseTime.auto(),
       ),
       fileType: fileType,
     );

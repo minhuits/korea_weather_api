@@ -103,7 +103,7 @@ final class ShortTermForecastService {
   /// 예보버전조회 (`getFcstVersion`).
   KoreaDataTask<KoreaDataResponse<ForecastVersionItem>> getForecastVersion({
     ForecastFileType fileType = ForecastFileType.odam,
-    DateTime? baseDateTime,
+    WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
@@ -115,7 +115,7 @@ final class ShortTermForecastService {
       buildQuery: () => _requestBuilder
           .buildForecastVersion(
             fileType: fileType,
-            baseDateTime: baseDateTime,
+            baseTime: baseTime,
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,

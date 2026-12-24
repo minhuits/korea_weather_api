@@ -77,11 +77,30 @@ void main() {
     });
 
     group('ForecastVersion & Exact BaseTime', () {
-      test('subtracts 30 minutes (not month) for ForecastVersion', () {
-        final resolved = ShortTermDateTimeResolver.resolveForecastVersion(
-          kst(2026, 12, 24, 5, 0),
+      test('resolves ForecastVersion according to fileType schedule', () {
+        final at0700 = WeatherBaseTime.auto(kst(2026, 12, 24, 7, 0));
+
+        expect(
+          ShortTermDateTimeResolver.resolveForecastVersion(
+            ForecastFileType.odam,
+            at0700,
+          ).toKmaDateTime(),
+          '202612240600',
         );
-        expect(KstDateTime.formatDateTime(resolved), '202612240430');
+        expect(
+          ShortTermDateTimeResolver.resolveForecastVersion(
+            ForecastFileType.vsrt,
+            at0700,
+          ).toKmaDateTime(),
+          '202612240630',
+        );
+        expect(
+          ShortTermDateTimeResolver.resolveForecastVersion(
+            ForecastFileType.shrt,
+            at0700,
+          ).toKmaDateTime(),
+          '202612240500',
+        );
       });
 
       test('exact WeatherBaseTime passes through unmodified in KST', () {

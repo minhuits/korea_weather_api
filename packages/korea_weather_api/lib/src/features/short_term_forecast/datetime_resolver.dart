@@ -1,6 +1,7 @@
 import 'package:korea_data_core/korea_data_core.dart';
 
 import '../../entities/entities.dart';
+import 'file_type.dart';
 
 /// Resolves valid KMA `VilageFcstInfoService_2.0` release timestamps in KST (UTC+9).
 ///
@@ -52,11 +53,18 @@ abstract final class ShortTermDateTimeResolver {
     };
   }
 
-  /// Resolves KST [DateTime] for 예보버전조회 (`getFcstVersion`).
-  static DateTime resolveForecastVersion([DateTime? dateTime]) {
-    final kst = KstDateTime.from(dateTime);
-    return kst.subtract(const Duration(minutes: 30));
-  }
+  /// Resolves KST [DateTime] for 예보버전조회 (`getFcstVersion`) according to [fileType]:
+  /// - [ForecastFileType.odam]: 초단기실황 발표시각 기준
+  /// - [ForecastFileType.vsrt]: 초단기예보 발표시각 기준
+  /// - [ForecastFileType.shrt]: 단기예보 발표시각 기준
+  static DateTime resolveForecastVersion(
+    ForecastFileType fileType,
+    WeatherBaseTime baseTime,
+  ) => switch (fileType) {
+    ForecastFileType.odam => resolveUltraShortNowcast(baseTime),
+    ForecastFileType.vsrt => resolveUltraShortForecast(baseTime),
+    ForecastFileType.shrt => resolveShortTermForecast(baseTime),
+  };
 
   static DateTime _resolveNowcastKst(DateTime kst) {
     return kst.minute < 10
