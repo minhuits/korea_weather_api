@@ -1,6 +1,12 @@
-import 'package:korea_data_core/korea_data_core.dart';
+import 'package:korea_data_core/korea_data_core.dart'
+    show
+        DataType,
+        DioKoreaDataClient,
+        KoreaDataConfig,
+        KoreaDataHttpClient,
+        KoreaDataLogger;
 
-import 'features/short_term_forecast/short_term_forecast.dart';
+import 'index.dart' show ShortTermForecastService;
 
 /// Top-level facade client for Korea Meteorological Administration (KMA) Open APIs.
 ///

@@ -1,6 +1,5 @@
-import '../shared/shared.dart';
-import 'geo_coordinate.dart';
-import 'grid_coordinate.dart';
+import '../index.dart'
+    show GeoCoordinate, GridCoordinate, LambertConformalConic;
 
 /// KMA DFS (5km) domain coordinate converter between WGS84 [GeoCoordinate]
 /// and KMA [GridCoordinate] (`nx`, `ny`).

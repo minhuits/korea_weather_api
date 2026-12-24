@@ -27,7 +27,28 @@ export 'package:korea_data_core/korea_data_core.dart'
         ResponseHeader,
         UriRedactionX;
 
-export 'src/client.dart';
-export 'src/entities/entities.dart';
-export 'src/features/short_term_forecast/short_term_forecast.dart';
-export 'src/shared/shared.dart';
+export 'src/index.dart'
+    show
+        AutoWeatherBaseTime,
+        ExactWeatherBaseTime,
+        ForecastFileType,
+        ForecastGroup,
+        ForecastVersionItem,
+        ForecastVersionRequest,
+        ForecastVersionRequestX,
+        GridForecastRequest,
+        GridForecastRequestX,
+        KmaApiConfig,
+        KoreaWeatherClient,
+        PrecipitationType,
+        ShortTermDateTimeResolver,
+        ShortTermForecastItem,
+        ShortTermForecastListX,
+        ShortTermForecastService,
+        SkyStatus,
+        UltraShortForecastItem,
+        UltraShortForecastListX,
+        UltraShortNowcastItem,
+        UltraShortNowcastListX,
+        WeatherBaseTime,
+        WeatherCategory;

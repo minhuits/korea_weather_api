@@ -24,5 +24,4 @@ export 'package:korea_data_core/korea_data_core.dart'
         ResponseHeader,
         UriRedactionX;
 
-export 'src/client.dart';
-export 'src/shared/shared.dart';
+export 'src/index.dart' show AirKoreaApiConfig, AirKoreaClient;

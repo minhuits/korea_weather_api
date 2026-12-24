@@ -1,9 +1,24 @@
-import 'package:korea_data_core/korea_data_core.dart';
+import 'package:korea_data_core/korea_data_core.dart'
+    show
+        DataType,
+        KoreaDataExecutor,
+        KoreaDataHttpClient,
+        KoreaDataResponse,
+        KoreaDataTask,
+        KoreaLocation;
 
-import '../../entities/entities.dart';
-import '../../shared/shared.dart';
-import 'file_type.dart';
-import 'request.dart';
+import '../../index.dart'
+    show
+        ForecastFileType,
+        ForecastVersionItem,
+        ForecastVersionRequestX,
+        GridForecastRequestX,
+        KmaApiConfig,
+        ShortTermForecastItem,
+        ShortTermRequestBuilder,
+        UltraShortForecastItem,
+        UltraShortNowcastItem,
+        WeatherBaseTime;
 
 /// Thin endpoint facade for KMA 단기예보 조회서비스 (`VilageFcstInfoService_2.0`).
 ///

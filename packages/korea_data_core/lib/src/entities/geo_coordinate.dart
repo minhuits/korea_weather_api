@@ -1,6 +1,6 @@
 import 'package:zard/zard.dart';
 
-import '../shared/shared.dart';
+import '../index.dart' show KoreaDataException;
 
 /// WGS84 geographic coordinate (latitude / longitude in decimal degrees).
 final class GeoCoordinate {

@@ -1,7 +1,11 @@
-import 'package:korea_data_core/korea_data_core.dart';
+import 'package:korea_data_core/korea_data_core.dart' show KstDateTime;
 
-import '../../entities/entities.dart';
-import 'file_type.dart';
+import '../../index.dart'
+    show
+        AutoWeatherBaseTime,
+        ExactWeatherBaseTime,
+        ForecastFileType,
+        WeatherBaseTime;
 
 /// Resolves valid KMA `VilageFcstInfoService_2.0` release timestamps in KST (UTC+9).
 ///

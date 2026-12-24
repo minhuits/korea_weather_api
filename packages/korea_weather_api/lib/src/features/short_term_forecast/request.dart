@@ -1,9 +1,14 @@
-import 'package:korea_data_core/korea_data_core.dart';
+import 'package:korea_data_core/korea_data_core.dart'
+    show
+        DataType,
+        KoreaLocation,
+        KstDateTimeX,
+        QueryValidator,
+        ServiceKeyNormalizer;
 import 'package:superclass/superclass.dart';
 
-import '../../entities/entities.dart';
-import 'datetime_resolver.dart';
-import 'file_type.dart';
+import '../../index.dart'
+    show ForecastFileType, ShortTermDateTimeResolver, WeatherBaseTime;
 
 part 'request.superclass.dart';
 
