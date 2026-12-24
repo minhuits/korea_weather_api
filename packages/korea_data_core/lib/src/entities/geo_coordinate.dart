@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/src/index.dart' show DataPortalException;
 
@@ -7,38 +6,37 @@ import 'package:korea_data_core/src/index.dart' show DataPortalException;
 final class GeoCoordinate extends Equatable {
   const GeoCoordinate({required this.latitude, required this.longitude});
 
-  static final _latSchema = z.double()
-      .min(-90.0, message: 'latitude must be >= -90')
-      .max(90.0, message: 'latitude must be <= 90');
-
-  static final _lngSchema = z.double()
-      .min(-180.0, message: 'longitude must be >= -180')
-      .max(180.0, message: 'longitude must be <= 180');
-
   /// Default Seoul City Hall latitude (`37.5635694`).
   static const double seoulLatitude = 37.5635694;
 
   /// Default Seoul City Hall longitude (`126.9800083`).
   static const double seoulLongitude = 126.9800083;
 
-  /// Creates a `zard`-validated [GeoCoordinate] (defaults to Seoul City Hall).
+  static const double _minLatitude = -90.0;
+  static const double _maxLatitude = 90.0;
+  static const double _minLongitude = -180.0;
+  static const double _maxLongitude = 180.0;
+
+  /// Creates a validated [GeoCoordinate] (defaults to Seoul City Hall).
   ///
   /// Throws [DataPortalException] (`DataPortalErrorType.validation`) when out of range.
   factory GeoCoordinate.validated({
     double latitude = seoulLatitude,
     double longitude = seoulLongitude,
   }) {
-    final latResult = _latSchema.safeParse(latitude);
-    if (!latResult.success) {
+    if (!latitude.isFinite ||
+        latitude < _minLatitude ||
+        latitude > _maxLatitude) {
       throw DataPortalException.validation(
-        latResult.error?.issues.firstOrNull?.message ?? 'Invalid latitude.',
+        'latitude must be between $_minLatitude and $_maxLatitude.',
         value: latitude,
       );
     }
-    final lngResult = _lngSchema.safeParse(longitude);
-    if (!lngResult.success) {
+    if (!longitude.isFinite ||
+        longitude < _minLongitude ||
+        longitude > _maxLongitude) {
       throw DataPortalException.validation(
-        lngResult.error?.issues.firstOrNull?.message ?? 'Invalid longitude.',
+        'longitude must be between $_minLongitude and $_maxLongitude.',
         value: longitude,
       );
     }

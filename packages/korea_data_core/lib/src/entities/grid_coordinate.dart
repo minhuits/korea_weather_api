@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/src/index.dart' show DataPortalException;
 
@@ -7,34 +6,30 @@ import 'package:korea_data_core/src/index.dart' show DataPortalException;
 final class GridCoordinate extends Equatable {
   const GridCoordinate({required this.nx, required this.ny});
 
-  static final _nxSchema = z.int()
-      .min(1, message: 'nx must be >= 1')
-      .max(149, message: 'nx must be <= 149');
-  static final _nySchema = z.int()
-      .min(1, message: 'ny must be >= 1')
-      .max(253, message: 'ny must be <= 253');
-
   /// Default Seoul City Hall grid X (`60`).
   static const int seoulNx = 60;
 
   /// Default Seoul City Hall grid Y (`127`).
   static const int seoulNy = 127;
 
-  /// Creates a `zard`-validated [GridCoordinate] (defaults to Seoul `60, 127`).
+  static const int _minNx = 1;
+  static const int _maxNx = 149;
+  static const int _minNy = 1;
+  static const int _maxNy = 253;
+
+  /// Creates a validated [GridCoordinate] (defaults to Seoul `60, 127`).
   ///
   /// Throws [DataPortalException] (`DataPortalErrorType.validation`) when out of KMA grid bounds.
   factory GridCoordinate.validated({int nx = seoulNx, int ny = seoulNy}) {
-    final nxResult = _nxSchema.safeParse(nx);
-    if (!nxResult.success) {
+    if (nx < _minNx || nx > _maxNx) {
       throw DataPortalException.validation(
-        nxResult.error?.issues.firstOrNull?.message ?? 'Invalid nx.',
+        'nx must be between $_minNx and $_maxNx.',
         value: nx,
       );
     }
-    final nyResult = _nySchema.safeParse(ny);
-    if (!nyResult.success) {
+    if (ny < _minNy || ny > _maxNy) {
       throw DataPortalException.validation(
-        nyResult.error?.issues.firstOrNull?.message ?? 'Invalid ny.',
+        'ny must be between $_minNy and $_maxNy.',
         value: ny,
       );
     }

@@ -1,3 +1,8 @@
+## 2.0.2
+
+* **FIX**: Removed `zard` dependency to achieve full Flutter Web and Dart WASM compatibility.
+* **CHORE**: Expanded `equatable` constraint to `>=2.0.7 <4.0.0` and updated `pubspec.yaml` description to pure English ASCII.
+
 ## 2.0.1
 
 * **DOCS**: Added detailed short-term/mid-term usage examples, v1.x to v2.0.0 migration `diff` & mapping table, and `data.go.kr` API key issuance guide to README.

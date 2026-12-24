@@ -1,5 +1,3 @@
-import 'package:zard/zard.dart';
-
 import 'package:korea_data_core/korea_data_core.dart'
     show DataPortalException, DataType;
 
@@ -18,20 +16,14 @@ class AirKoreaBaseRequest {
   final int numOfRows;
 }
 
-/// Shared `zard`-backed query text validation helpers for AirKorea endpoints.
+/// Shared query text validation helpers for AirKorea endpoints.
 abstract final class AirKoreaQueryValidation {
-  static final _nonBlankTextSchema = z.string().min(
-    1,
-    message: 'Value must not be empty',
-  );
-
   /// Validates and trims a required non-blank query string [rawValue].
   ///
   /// Throws [DataPortalException] (`DataPortalErrorType.validation`) when blank.
   static String requireNonBlank(String rawValue, {required String fieldName}) {
     final trimmed = rawValue.trim();
-    final result = _nonBlankTextSchema.safeParse(trimmed);
-    if (!result.success) {
+    if (trimmed.isEmpty) {
       throw DataPortalException.validation(
         '$fieldName must not be empty.',
         value: rawValue,

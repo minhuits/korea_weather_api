@@ -1,6 +1,5 @@
 import 'package:string_extensions/string_extensions.dart';
 import 'package:superclass/superclass.dart';
-import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/korea_data_core.dart'
     show
@@ -62,15 +61,10 @@ extension MidRegionRequestQuery on MidRegionRequest {
   };
 }
 
-/// Builds `zard`-validated `superclass` request DTOs for KMA `MidFcstInfoService`.
+/// Builds validated `superclass` request DTOs for KMA `MidFcstInfoService`.
 final class MidTermQuery {
   MidTermQuery({required String serviceKey})
     : _serviceKey = ServiceKey.normalize(serviceKey);
-
-  static final _codeSchema = z.string().min(
-    1,
-    message: 'Code must not be empty.',
-  );
 
   final String _serviceKey;
 
@@ -117,7 +111,7 @@ final class MidTermQuery {
 
   String _validateCode(String raw, {required String fieldName}) {
     final trimmed = raw.trim();
-    if (trimmed.isBlank || !_codeSchema.safeParse(trimmed).success) {
+    if (trimmed.isBlank) {
       throw DataPortalException.validation(
         '$fieldName must not be empty or blank.',
         value: raw,

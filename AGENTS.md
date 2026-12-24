@@ -14,7 +14,8 @@ This repository is a Pure Dart 3 (`sdk: ^3.8.0`) **Dart Pub Workspace** monorepo
   - Do **not** depend on `flutter` or `package:meta`.
   - Do **not** import `dart:io` in `lib/` (keep packages platform-agnostic for Flutter Web/Mobile/Desktop/Server).
   - Never disable TLS/SSL verification (no `HttpOverrides`).
-  - Keep `pubspec.yaml` dependencies minimal — zero unused direct dependencies.
+  - Keep `pubspec.yaml` dependencies minimal (zero unused direct dependencies) and **WASM-compatible** (never depend on packages that transitively import `dart:io` unconditionally).
+  - Keep `pubspec.yaml` `description` in pure English ASCII between 60 and 180 characters for `pub.dev` Pana scoring.
 
 ---
 
@@ -67,7 +68,7 @@ Do not mix responsibilities across these libraries:
 | **Response Models** | `dart_mappable` | Use `@MappableClass()` / `@MappableEnum()`, `@MappableField(key: ...)` for clean Dart domain field names, and `MappingHook` (`FlexibleIntHook`, `KmaDateTimeHook`, `AirKoreaNullable*Hook`). Do **not** use `freezed` or `json_serializable`. |
 | **Value Objects** | `equatable` | Extend `Equatable` for non-`@MappableClass()` value objects (`GeoCoordinate`, `GridCoordinate`, `KoreaLocation`, `ResponseHeader`, `PaginationInfo`, `WeatherBaseTime`, projection models, etc.) instead of writing manual `operator ==` / `hashCode`. |
 | **API Request DTOs** | `superclass` | Compose request DTOs via `@Superclass(...)` (`Merge`, `Pick`, `Omit`) over shared base request classes (`shared/request.dart`), serializing with `toQuery()`. |
-| **Boundary Validation** | `zard` | Validate inputs and external payloads at boundaries (`ServiceKey`, pagination, coordinates, area codes, response envelope). Always `.trim()` before `.min(1)` on non-blank text checks. |
+| **Boundary Validation** | Pure Dart + `error_guard` | Validate inputs and external payloads at boundaries (`ServiceKey`, pagination, coordinates, area codes, response envelope) using pure Dart checks without `dart:io`-dependent schema libraries. |
 | **Transport** | `dio` + `error_guard_dio` | Abstract behind `DataPortalClient`; default implementation is `DioDataPortalClient` (omit `sendTimeout` on body-less `GET` requests). |
 | **Error & Async FP** | `error_guard` + `error_guard_fpdart` + `fpdart` | Use `FpErrorGuard.run`, `FpErrorGuard.runAsync`, `toCustomEitherIf`, `toCustomTaskEitherIf`, and `toLeft` instead of raw `try/catch` or `Either.tryCatch`. Return `DataPortalResponseTask<T>` (`DataPortalTask<DataPortalResponse<T>>`) and `Option<T>`. Errors extend `CustomCheckedException<Object?>` with `DataPortalErrorType` / `DataPortalApiErrorCode` enums. |
 | **XML/JSON & Strings** | `xml2json` + `string_extensions` | Normalize XML via Parker format before envelope decoding. |

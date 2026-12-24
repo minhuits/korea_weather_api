@@ -1,7 +1,6 @@
 import 'package:error_guard/error_guard.dart';
 import 'package:error_guard_fpdart/error_guard_fpdart.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:zard/zard.dart';
 
 import 'package:korea_data_core/src/index.dart'
     show
@@ -17,11 +16,6 @@ import 'package:korea_data_core/src/index.dart'
 /// Parses decoded Korean Public Data Portal response envelopes into
 /// [DataPortalResponse] using a pure `Either.flatMap` pipeline.
 abstract final class ResponseEnvelope {
-  static final _headerSchema = z.map({
-    'resultCode': z.string().min(1),
-    'resultMsg': z.string(),
-  });
-
   /// Functional parsing entrypoint returning [DataPortalEither] of [DataPortalResponse].
   static DataPortalEither<DataPortalResponse<T>> parse<T>({
     required String body,
@@ -103,22 +97,19 @@ abstract final class ResponseEnvelope {
       );
     }
 
-    final normalized = <String, dynamic>{
-      'resultCode': headerRaw['resultCode']?.toString() ?? '',
-      'resultMsg': headerRaw['resultMsg']?.toString() ?? '',
-    };
-    final validation = _headerSchema.safeParse(normalized);
-    if (!validation.success) {
+    final resultCode = headerRaw['resultCode']?.toString().trim() ?? '';
+    final resultMessage = headerRaw['resultMsg']?.toString() ?? '';
+    if (resultCode.isEmpty) {
       return Left(
         DataPortalException.parse(
-          'Invalid response header: ${validation.error?.issues.firstOrNull?.message}',
+          'Invalid response header: missing resultCode.',
         ),
       );
     }
 
     final header = ResponseHeader(
-      resultCode: normalized['resultCode'] as String,
-      resultMessage: normalized['resultMsg'] as String,
+      resultCode: resultCode,
+      resultMessage: resultMessage,
     );
 
     return header.toCustomEitherIf<DataPortalException>(
