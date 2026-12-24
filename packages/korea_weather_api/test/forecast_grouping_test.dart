@@ -70,13 +70,13 @@ void main() {
           ),
         ];
 
-        final groups = items.groupByForecastTime();
+        final groups = items.groupedByForecastTime();
         expect(groups, hasLength(2));
 
         final first = groups.first;
         expect(first.forecastDateTime, fcst06);
-        expect(first.fcstDate, '20261224');
-        expect(first.fcstTime, '0600');
+        expect(first.forecastDate, '20261224');
+        expect(first.forecastTime, '0600');
         expect(first.temperature, 1.5);
         expect(first.skyStatus, SkyStatus.mostlyCloudy);
         expect(first.precipitationType, PrecipitationType.none);
@@ -109,7 +109,7 @@ void main() {
         ),
       ];
 
-      final map = items.toCategoryMap();
+      final map = items.indexedByCategory();
       expect(map[WeatherCategory.t1h]?.numericValue, 12.1);
       expect(
         map[WeatherCategory.pty]?.precipitationType,

@@ -29,7 +29,7 @@ void main() {
   group('ShortTermForecastService', () {
     test('fetches and parses UltraShortNowcast JSON response', () async {
       final fakeHttp = _FakeHttpClient(
-        (_) async => KoreaDataHttpResponse.create(
+        (_) async => KoreaDataHttpResponse.make(
           statusCode: 200,
           body: '''
           {
@@ -87,7 +87,7 @@ void main() {
       'fetches and parses ShortTermForecast XML response (Parker int coercion)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.create(
+          (_) async => KoreaDataHttpResponse.make(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -158,7 +158,7 @@ void main() {
       'returns Left(KoreaDataException) on HTTP error and API error',
       () async {
         final http500 = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.create(statusCode: 500, body: ''),
+          (_) async => KoreaDataHttpResponse.make(statusCode: 500, body: ''),
         );
         final client500 = KoreaWeatherClient(
           serviceKey: 'key',

@@ -38,9 +38,9 @@ final class MidTermForecastService {
 
   /// 중기전망조회 (`getMidFcst`).
   ///
-  /// [stnId] defaults to `'108'` (전국).
+  /// [stationId] defaults to `'108'` (전국).
   KoreaDataTask<KoreaDataResponse<MidOutlookItem>> fetchOutlook({
-    String stnId = '108',
+    String stationId = '108',
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
@@ -52,7 +52,7 @@ final class MidTermForecastService {
       dataType: effectiveType,
       buildQuery: () => _query
           .buildOutlook(
-            stnId: stnId,
+            stationId: stationId,
             baseTime: baseTime,
             pageNo: pageNo,
             numOfRows: numOfRows,
@@ -65,16 +65,16 @@ final class MidTermForecastService {
 
   /// 중기육상예보조회 (`getMidLandFcst`).
   ///
-  /// Example [regId]: `'11B00000'` (서울·인천·경기도).
+  /// Example [regionId]: `'11B00000'` (서울·인천·경기도).
   KoreaDataTask<KoreaDataResponse<MidLandItem>> fetchLand({
-    required String regId,
+    required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
   }) => _fetchRegion(
     path: KmaApiConfig.midTermLandPath,
-    regId: regId,
+    regionId: regionId,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
@@ -84,16 +84,16 @@ final class MidTermForecastService {
 
   /// 중기기온조회 (`getMidTa`).
   ///
-  /// Example [regId]: `'11B10101'` (서울).
+  /// Example [regionId]: `'11B10101'` (서울).
   KoreaDataTask<KoreaDataResponse<MidTemperatureItem>> fetchTemperature({
-    required String regId,
+    required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
   }) => _fetchRegion(
     path: KmaApiConfig.midTermTemperaturePath,
-    regId: regId,
+    regionId: regionId,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
@@ -103,16 +103,16 @@ final class MidTermForecastService {
 
   /// 중기해상예보조회 (`getMidSeaFcst`).
   ///
-  /// Example [regId]: `'12A20000'` (서해중부).
+  /// Example [regionId]: `'12A20000'` (서해중부).
   KoreaDataTask<KoreaDataResponse<MidSeaItem>> fetchSea({
-    required String regId,
+    required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
   }) => _fetchRegion(
     path: KmaApiConfig.midTermSeaPath,
-    regId: regId,
+    regionId: regionId,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
@@ -122,7 +122,7 @@ final class MidTermForecastService {
 
   KoreaDataTask<KoreaDataResponse<T>> _fetchRegion<T>({
     required String path,
-    required String regId,
+    required String regionId,
     required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
@@ -135,7 +135,7 @@ final class MidTermForecastService {
       dataType: effectiveType,
       buildQuery: () => _query
           .buildRegion(
-            regId: regId,
+            regionId: regionId,
             baseTime: baseTime,
             pageNo: pageNo,
             numOfRows: numOfRows,

@@ -33,9 +33,9 @@ Future<void> main() async {
         'Fetched ${response.items.length} items '
         '(totalCount: ${response.pagination.totalCount})',
       );
-      for (final group in response.items.groupByForecastTime().take(5)) {
+      for (final group in response.items.groupedByForecastTime().take(5)) {
         stdout.writeln(
-          '${group.fcstDate} ${group.fcstTime} -> '
+          '${group.forecastDate} ${group.forecastTime} -> '
           '${group.temperature}°C, ${group.skyStatus?.label}, '
           '${group.precipitationText}',
         );

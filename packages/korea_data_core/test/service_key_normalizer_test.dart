@@ -36,7 +36,7 @@ void main() {
         'serviceKey': 'secret-key',
         'pageNo': '1',
       });
-      final redacted = uri.redactServiceKey();
+      final redacted = uri.redactingServiceKey();
       expect(redacted.queryParameters['serviceKey'], '***');
       expect(redacted.queryParameters['pageNo'], '1');
     });

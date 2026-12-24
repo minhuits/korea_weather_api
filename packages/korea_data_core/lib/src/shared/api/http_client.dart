@@ -10,7 +10,7 @@ final class KoreaDataHttpResponse {
   });
 
   /// Convenience factory with default empty [headers].
-  factory KoreaDataHttpResponse.create({
+  factory KoreaDataHttpResponse.make({
     required int statusCode,
     required String body,
     Map<String, String> headers = const {},

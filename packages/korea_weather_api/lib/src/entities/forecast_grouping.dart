@@ -30,8 +30,8 @@ List<ForecastGroup> _groupItems<T>(
 
 /// Domain grouping helpers for [ShortTermForecastItem] lists.
 extension ShortTermForecastListX on Iterable<ShortTermForecastItem> {
-  /// Groups flat KMA items by [ShortTermForecastItem.forecastDateTime] sorted chronologically.
-  List<ForecastGroup> groupByForecastTime() => _groupItems(
+  /// Returns a chronologically sorted list of [ForecastGroup] grouped by forecast time.
+  List<ForecastGroup> groupedByForecastTime() => _groupItems(
     this,
     dateOf: (item) => item.forecastDateTime,
     categoryOf: (item) => item.category,
@@ -41,8 +41,8 @@ extension ShortTermForecastListX on Iterable<ShortTermForecastItem> {
 
 /// Domain grouping helpers for [UltraShortForecastItem] lists.
 extension UltraShortForecastListX on Iterable<UltraShortForecastItem> {
-  /// Groups flat KMA ultra-short forecast items by [UltraShortForecastItem.forecastDateTime].
-  List<ForecastGroup> groupByForecastTime() => _groupItems(
+  /// Returns a chronologically sorted list of [ForecastGroup] grouped by forecast time.
+  List<ForecastGroup> groupedByForecastTime() => _groupItems(
     this,
     dateOf: (item) => item.forecastDateTime,
     categoryOf: (item) => item.category,
@@ -52,7 +52,7 @@ extension UltraShortForecastListX on Iterable<UltraShortForecastItem> {
 
 /// Convenience lookup helpers for [UltraShortNowcastItem] lists.
 extension UltraShortNowcastListX on Iterable<UltraShortNowcastItem> {
-  /// Converts nowcast items into a map keyed by [WeatherCategory].
-  Map<WeatherCategory, UltraShortNowcastItem> toCategoryMap() =>
+  /// Returns an unmodifiable map of nowcast items indexed by [WeatherCategory].
+  Map<WeatherCategory, UltraShortNowcastItem> indexedByCategory() =>
       Map.unmodifiable({for (final item in this) ?item.weatherCategory: item});
 }

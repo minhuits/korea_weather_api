@@ -12,7 +12,7 @@ import 'package:korea_data_core/src/index.dart'
 /// Pure [Uri] extension for redacting Public Data Portal service keys before logging.
 extension UriRedactionX on Uri {
   /// Returns a copy of this URI with `serviceKey` / `ServiceKey` replaced by `***`.
-  Uri redactServiceKey() {
+  Uri redactingServiceKey() {
     if (!queryParameters.containsKey('serviceKey') &&
         !queryParameters.containsKey('ServiceKey')) {
       return this;
@@ -59,7 +59,7 @@ final class DioKoreaDataClient implements KoreaDataHttpClient {
     Duration? timeout,
   }) async {
     final effectiveTimeout = timeout ?? defaultTimeout;
-    onLog?.call('GET ${uri.redactServiceKey()}');
+    onLog?.call('GET ${uri.redactingServiceKey()}');
 
     try {
       final response = await _dio

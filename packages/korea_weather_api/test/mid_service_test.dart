@@ -28,7 +28,7 @@ void main() {
       'fetches and parses MidOutlookItem JSON response (getMidFcst)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.create(
+          (_) async => KoreaDataHttpResponse.make(
             statusCode: 200,
             body: '''
           {
@@ -58,7 +58,7 @@ void main() {
 
         final result = await client.midTerm
             .fetchOutlook(
-              stnId: '108',
+              stationId: '108',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -78,7 +78,7 @@ void main() {
       'fetches and parses MidLandItem JSON and converts to daily forecasts',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.create(
+          (_) async => KoreaDataHttpResponse.make(
             statusCode: 200,
             body: '''
           {
@@ -124,7 +124,7 @@ void main() {
 
         final result = await client.midTerm
             .fetchLand(
-              regId: '11B00000',
+              regionId: '11B00000',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 18, 0)),
             )
             .run();
@@ -148,7 +148,7 @@ void main() {
       'fetches and parses MidTemperatureItem XML (Parker int coercion)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.create(
+          (_) async => KoreaDataHttpResponse.make(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -185,7 +185,7 @@ void main() {
 
         final result = await client.midTerm
             .fetchTemperature(
-              regId: '11B10101',
+              regionId: '11B10101',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -208,7 +208,7 @@ void main() {
       'fetches and parses MidSeaItem XML (Parker double coercion)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => KoreaDataHttpResponse.create(
+          (_) async => KoreaDataHttpResponse.make(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -246,7 +246,7 @@ void main() {
 
         final result = await client.midTerm
             .fetchSea(
-              regId: '12A20000',
+              regionId: '12A20000',
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -266,18 +266,21 @@ void main() {
         final client = KoreaWeatherClient(
           serviceKey: 'test-key',
           httpClient: _FakeHttpClient(
-            (_) async =>
-                KoreaDataHttpResponse.create(statusCode: 200, body: ''),
+            (_) async => KoreaDataHttpResponse.make(statusCode: 200, body: ''),
           ),
         );
 
-        final blankStn = await client.midTerm.fetchOutlook(stnId: '  ').run();
+        final blankStn = await client.midTerm
+            .fetchOutlook(stationId: '  ')
+            .run();
         blankStn.match(
           (err) => expect(err.type, KoreaDataErrorType.validation),
           (_) => fail('Expected Left on blank stnId'),
         );
 
-        final blankReg = await client.midTerm.fetchTemperature(regId: '').run();
+        final blankReg = await client.midTerm
+            .fetchTemperature(regionId: '')
+            .run();
         blankReg.match(
           (err) => expect(err.type, KoreaDataErrorType.validation),
           (_) => fail('Expected Left on blank regId'),

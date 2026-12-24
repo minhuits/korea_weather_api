@@ -75,40 +75,43 @@ final class MidTermQuery {
   final String _serviceKey;
 
   MidOutlookRequest buildOutlook({
-    required String stnId,
+    required String stationId,
     required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
     required DataType dataType,
   }) {
     PaginationQuery.validate(pageNo: pageNo, numOfRows: numOfRows);
-    final normalizedStnId = _validateCode(stnId, fieldName: 'stnId');
+    final normalizedStationId = _validateCode(
+      stationId,
+      fieldName: 'stationId',
+    );
     return MidOutlookRequest(
       serviceKey: _serviceKey,
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
       baseDateTime: MidTermSchedule.resolve(baseTime ?? WeatherBaseTime.auto()),
-      stnId: normalizedStnId,
+      stnId: normalizedStationId,
     );
   }
 
   MidRegionRequest buildRegion({
-    required String regId,
+    required String regionId,
     required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
     required DataType dataType,
   }) {
     PaginationQuery.validate(pageNo: pageNo, numOfRows: numOfRows);
-    final normalizedRegId = _validateCode(regId, fieldName: 'regId');
+    final normalizedRegionId = _validateCode(regionId, fieldName: 'regionId');
     return MidRegionRequest(
       serviceKey: _serviceKey,
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
       baseDateTime: MidTermSchedule.resolve(baseTime ?? WeatherBaseTime.auto()),
-      regId: normalizedRegId,
+      regId: normalizedRegionId,
     );
   }
 
