@@ -2,13 +2,13 @@ import 'package:fpdart/fpdart.dart';
 
 import 'package:korea_data_core/src/index.dart'
     show
-        DataType,
+        DataPortalClient,
         DataPortalConfig,
         DataPortalException,
-        DataPortalClient,
         DataPortalRawResponse,
-        DataPortalResponse,
+        DataPortalResponseTask,
         DataPortalTask,
+        DataType,
         ResponseEnvelope;
 
 /// Reusable functional gateway for Korean Public Data Portal GET endpoints.
@@ -32,7 +32,7 @@ final class DataPortalGateway {
   final Duration? timeout;
 
   /// Fetches and parses a GET endpoint at [path] using [buildQuery] and [fromMap].
-  DataPortalTask<DataPortalResponse<T>> fetch<T>({
+  DataPortalResponseTask<T> fetch<T>({
     required String path,
     required DataType dataType,
     required Map<String, String> Function() buildQuery,

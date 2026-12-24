@@ -9,7 +9,7 @@ Flutter(iOS, Android, Web, macOS, Windows, Linux)와 Dart 서버/CLI 모든 플�
 - **서비스 네임스페이스 API**:
   - `client.shortTerm.*`: `fetchNowcast`, `fetchUltraForecast`, `fetchForecast`, `fetchVersion`
   - `client.midTerm.*`: `fetchOutlook`, `fetchLand`, `fetchTemperature`, `fetchSea`
-- **`fpdart` + `error_guard` 기반 에러 처리**: `DataPortalTask<DataPortalResponse<T>>` (`TaskEither`) 반환, `DataPortalErrorType` / `DataPortalApiErrorCode` enum 패턴 매칭
+- **`fpdart` + `error_guard` 기반 에러 처리**: `DataPortalResponseTask<T>` (`DataPortalTask<DataPortalResponse<T>>`) 반환, `DataPortalErrorType` / `DataPortalApiErrorCode` enum 패턴 매칭
 - **JSON + XML 통합 파싱**: `DataType.json` / `DataType.xml` 선택 지원, 게이트웨이 XML 에러 자동 폴백
 - **정확한 발표시각 보정**: 현재 시각뿐만 아니라 과거 날짜(어제 날씨 등)도 기상청 발표 시각에 맞춰 자동 계산 + `WeatherBaseTime.exact(DateTime)` 수동 지정 지원 (요청·응답 모델 모두 `DateTime` 기반)
 - **위경도 & 격자 좌표 모두 지원**: `KoreaLocation.fromLatLng(...)` / `KoreaLocation.grid(nx:, ny:)`

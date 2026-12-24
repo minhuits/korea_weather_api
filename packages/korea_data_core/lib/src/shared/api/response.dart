@@ -1,6 +1,9 @@
 import 'package:equatable/equatable.dart';
 
-import 'package:korea_data_core/src/index.dart' show DataType;
+import 'package:korea_data_core/src/index.dart' show DataPortalTask, DataType;
+
+/// Asynchronous [DataPortalTask] resolving to a [DataPortalResponse] of [T].
+typedef DataPortalResponseTask<T> = DataPortalTask<DataPortalResponse<T>>;
 
 /// Header metadata returned by Korean Public Data Portal Open APIs.
 final class ResponseHeader extends Equatable {

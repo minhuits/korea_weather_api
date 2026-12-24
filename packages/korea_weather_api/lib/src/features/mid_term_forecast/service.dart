@@ -1,10 +1,5 @@
 import 'package:korea_data_core/korea_data_core.dart'
-    show
-        DataType,
-        DataPortalGateway,
-        DataPortalClient,
-        DataPortalResponse,
-        DataPortalTask;
+    show DataPortalClient, DataPortalGateway, DataPortalResponseTask, DataType;
 import 'package:korea_weather_api/src/index.dart'
     show
         KmaApiConfig,
@@ -39,7 +34,7 @@ final class MidTermForecastService {
   /// Fetches 중기전망조회 (`getMidFcst`).
   ///
   /// [stationId] defaults to `'108'` (전국).
-  DataPortalTask<DataPortalResponse<MidOutlookItem>> fetchOutlook({
+  DataPortalResponseTask<MidOutlookItem> fetchOutlook({
     String stationId = '108',
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -66,7 +61,7 @@ final class MidTermForecastService {
   /// Fetches 중기육상예보조회 (`getMidLandFcst`).
   ///
   /// Example [regionId]: `'11B00000'` (서울·인천·경기도).
-  DataPortalTask<DataPortalResponse<MidLandItem>> fetchLand({
+  DataPortalResponseTask<MidLandItem> fetchLand({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -85,7 +80,7 @@ final class MidTermForecastService {
   /// Fetches 중기기온조회 (`getMidTa`).
   ///
   /// Example [regionId]: `'11B10101'` (서울).
-  DataPortalTask<DataPortalResponse<MidTemperatureItem>> fetchTemperature({
+  DataPortalResponseTask<MidTemperatureItem> fetchTemperature({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -104,7 +99,7 @@ final class MidTermForecastService {
   /// Fetches 중기해상예보조회 (`getMidSeaFcst`).
   ///
   /// Example [regionId]: `'12A20000'` (서해중부).
-  DataPortalTask<DataPortalResponse<MidSeaItem>> fetchSea({
+  DataPortalResponseTask<MidSeaItem> fetchSea({
     required String regionId,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -120,7 +115,7 @@ final class MidTermForecastService {
     fromMap: MidSeaItem.fromMap,
   );
 
-  DataPortalTask<DataPortalResponse<T>> _fetchRegion<T>({
+  DataPortalResponseTask<T> _fetchRegion<T>({
     required String path,
     required String regionId,
     required WeatherBaseTime? baseTime,

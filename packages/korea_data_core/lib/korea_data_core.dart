@@ -14,6 +14,7 @@ export 'src/index.dart'
         DataPortalLogger,
         DataPortalRawResponse,
         DataPortalResponse,
+        DataPortalResponseTask,
         DataPortalTask,
         DataType,
         DioDataPortalClient,

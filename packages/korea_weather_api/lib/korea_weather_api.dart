@@ -13,6 +13,7 @@ export 'package:korea_data_core/korea_data_core.dart'
         DataPortalLogger,
         DataPortalRawResponse,
         DataPortalResponse,
+        DataPortalResponseTask,
         DataPortalTask,
         DataType,
         DioDataPortalClient,

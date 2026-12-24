@@ -1,10 +1,9 @@
 import 'package:korea_data_core/korea_data_core.dart'
     show
-        DataType,
-        DataPortalGateway,
         DataPortalClient,
-        DataPortalResponse,
-        DataPortalTask,
+        DataPortalGateway,
+        DataPortalResponseTask,
+        DataType,
         KoreaLocation;
 import 'package:korea_weather_api/src/index.dart'
     show
@@ -39,7 +38,7 @@ final class ShortTermForecastService {
   final DataType defaultDataType;
 
   /// Fetches 초단기실황조회 (`getUltraSrtNcst`).
-  DataPortalTask<DataPortalResponse<UltraShortNowcastItem>> fetchNowcast({
+  DataPortalResponseTask<UltraShortNowcastItem> fetchNowcast({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -64,8 +63,7 @@ final class ShortTermForecastService {
   }
 
   /// Fetches 초단기예보조회 (`getUltraSrtFcst`).
-  DataPortalTask<DataPortalResponse<UltraShortForecastItem>>
-  fetchUltraForecast({
+  DataPortalResponseTask<UltraShortForecastItem> fetchUltraForecast({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -90,7 +88,7 @@ final class ShortTermForecastService {
   }
 
   /// Fetches 단기예보조회 (`getVilageFcst`).
-  DataPortalTask<DataPortalResponse<ShortTermForecastItem>> fetchForecast({
+  DataPortalResponseTask<ShortTermForecastItem> fetchForecast({
     KoreaLocation location = KoreaLocation.seoul,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -115,7 +113,7 @@ final class ShortTermForecastService {
   }
 
   /// Fetches 예보버전조회 (`getFcstVersion`).
-  DataPortalTask<DataPortalResponse<ForecastVersionItem>> fetchVersion({
+  DataPortalResponseTask<ForecastVersionItem> fetchVersion({
     ForecastFileType fileType = ForecastFileType.odam,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
