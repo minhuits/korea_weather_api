@@ -7,13 +7,14 @@ This repository is a Pure Dart 3 (`sdk: ^3.8.0`) **Dart Pub Workspace** monorepo
 ## 1. Monorepo Scope & Constraints
 
 - **Workspace packages** (`resolution: workspace`):
-  - `packages/korea_data_core`: Shared `apis.data.go.kr` core (HTTP, `ServiceKey`, pagination, JSON/XML envelope parsing, `DataPortalDateTime`, `LambertConformalConic`, `GeoCoordinateConversion`/`GridCoordinateConversion`, `DataPortalException`).
+  - `packages/korea_data_core`: Shared `apis.data.go.kr` core (`DataPortalClient`, `DioDataPortalClient`, `DataPortalGateway`, `ServiceKey`, `PaginationQuery`, `Payload`, `ResponseEnvelope`, `DataPortalDateTime`, `LambertConformalConic`, `GeoCoordinateConversion`/`GridCoordinateConversion`, `KoreaLocation`, `DataPortalException`).
   - `packages/korea_weather_api`: KMA Short-term (`VilageFcstInfoService_2.0`) & Mid-term (`MidFcstInfoService`) Forecast APIs.
   - `packages/airkorea_api`: Korea Environment Corporation AirKorea Open APIs (`ArpltnInforInqireSvc`, `MsrstnInfoInqireSvc`).
 - **Pure Dart 3 only**:
   - Do **not** depend on `flutter` or `package:meta`.
   - Do **not** import `dart:io` in `lib/` (keep packages platform-agnostic for Flutter Web/Mobile/Desktop/Server).
   - Never disable TLS/SSL verification (no `HttpOverrides`).
+  - Keep `pubspec.yaml` dependencies minimal — zero unused direct dependencies.
 
 ---
 
@@ -24,15 +25,16 @@ This repository is a Pure Dart 3 (`sdk: ^3.8.0`) **Dart Pub Workspace** monorepo
 lib/src/client.dart  (Facade root — no `app/` folder)
        │
        ▼
-lib/src/features/    (API feature slices: services, queries, resolvers)
+lib/src/features/    (API feature slices: services, queries, schedules)
        │
        ▼
 lib/src/entities/    (Domain models, value objects, domain helpers)
        │
        ▼
-lib/src/shared/      (Generic utilities, HTTP, config, hooks, exceptions)
+lib/src/shared/      (Generic utilities, base requests, config, hooks, exceptions)
 ```
 - Lower layers must **never** import from higher layers.
+- **No cross-slice imports**: Sibling folders under `features/` must **never** import from one another; lift shared base requests or validation helpers to `shared/`.
 - Do **not** create an `app/` folder; place package-wide configuration/utilities in `shared/` and the client facade at `lib/src/client.dart`.
 
 ### Folder & File Minimalism
@@ -48,7 +50,7 @@ lib/src/shared/      (Generic utilities, HTTP, config, hooks, exceptions)
   import 'package:korea_weather_api/src/index.dart' show ShortTermQuery;
   ```
 - **Zero relative imports** (`./`, `../`) anywhere in `lib/` or `test/`.
-- Public entrypoints (`lib/<package>.dart`) must re-export with explicit `show` clauses (never blind `export '...';`).
+- Public entrypoints (`lib/<package>.dart`) must re-export with explicit `show` clauses (alphabetically sorted, never blind `export '...';`).
 - **Import ordering** (blank line between groups, alphabetical within each group):
   1. `dart:` core libraries
   2. External community packages
@@ -56,18 +58,18 @@ lib/src/shared/      (Generic utilities, HTTP, config, hooks, exceptions)
 
 ---
 
-## 3. Tech Stack & 3-Way Role Separation
+## 3. Tech Stack & 4-Way Role Separation
 
 Do not mix responsibilities across these libraries:
 
 | Concern | Package | Rule |
 | :--- | :--- | :--- |
-| **Response Models** | `dart_mappable` | Use `@MappableClass()` / `@MappableEnum()` and `MappingHook` (`FlexibleIntHook`, `KmaDateTimeHook`, etc.). Do **not** use `freezed` or `json_serializable`. |
+| **Response Models** | `dart_mappable` | Use `@MappableClass()` / `@MappableEnum()`, `@MappableField(key: ...)` for clean Dart domain field names, and `MappingHook` (`FlexibleIntHook`, `KmaDateTimeHook`, `AirKoreaNullable*Hook`). Do **not** use `freezed` or `json_serializable`. |
 | **Value Objects** | `equatable` | Extend `Equatable` for non-`@MappableClass()` value objects (`GeoCoordinate`, `GridCoordinate`, `KoreaLocation`, `ResponseHeader`, `PaginationInfo`, `WeatherBaseTime`, projection models, etc.) instead of writing manual `operator ==` / `hashCode`. |
-| **API Request DTOs** | `superclass` | Compose request DTOs via `@Superclass(...)` (`Merge`, `Pick`, `Omit`) over shared base request classes. |
-| **Boundary Validation** | `zard` | Validate inputs and external payloads at boundaries (`ServiceKey`, pagination, coordinates, area codes, response envelope). |
-| **HTTP Transport** | `dio` + `error_guard_dio` | Abstract behind `DataPortalClient`; default implementation is `DioDataPortalClient`. |
-| **Error & Async FP** | `error_guard` + `error_guard_fpdart` + `fpdart` | Return `DataPortalTask<R>` (`TaskEither<DataPortalException, R>`) and `Option<T>`. Errors extend `CustomCheckedException<Object?>` with `DataPortalErrorType` / `DataPortalApiErrorCode` enums. |
+| **API Request DTOs** | `superclass` | Compose request DTOs via `@Superclass(...)` (`Merge`, `Pick`, `Omit`) over shared base request classes (`shared/request.dart`), serializing with `toQuery()`. |
+| **Boundary Validation** | `zard` | Validate inputs and external payloads at boundaries (`ServiceKey`, pagination, coordinates, area codes, response envelope). Always `.trim()` before `.min(1)` on non-blank text checks. |
+| **Transport** | `dio` + `error_guard_dio` | Abstract behind `DataPortalClient`; default implementation is `DioDataPortalClient` (omit `sendTimeout` on body-less `GET` requests). |
+| **Error & Async FP** | `error_guard` + `error_guard_fpdart` + `fpdart` | Use `FpErrorGuard.run`, `FpErrorGuard.runAsync`, `toCustomEitherIf`, `toCustomTaskEitherIf`, and `toLeft` instead of raw `try/catch` or `Either.tryCatch`. Return `DataPortalResponseTask<T>` (`DataPortalTask<DataPortalResponse<T>>`) and `Option<T>`. Errors extend `CustomCheckedException<Object?>` with `DataPortalErrorType` / `DataPortalApiErrorCode` enums. |
 | **XML/JSON & Strings** | `xml2json` + `string_extensions` | Normalize XML via Parker format before envelope decoding. |
 
 ---
@@ -77,58 +79,64 @@ Do not mix responsibilities across these libraries:
 - **Constructors**:
   - Do **not** annotate classes with `@immutable` (no `package:meta`).
   - Default constructors must be `const` with explicit required parameters.
-  - Put default values, normalization, and validation in `factory` constructors (e.g., `DateTime? dateTime` defaults to `DateTime.new()` inside the factory).
+  - Put default values, normalization, and validation in `factory` constructors (e.g., `DateTime? dateTime` defaults to `DateTime.now()` inside the factory).
 - **Null Safety & Exceptions**:
   - **Zero `!`** non-null assertion operators in `lib/` and `test/`.
-  - Never catch or swallow Dart `Error` / `UncheckedError` — only handle expected failures through `error_guard` / `DataPortalTask`.
+  - Never catch or swallow Dart `Error` / `UncheckedError` — always route fallible boundaries through `FpErrorGuard` / `DataPortalTask`.
 - **Date & Time**:
-  - Use local `DateTime` (`DateTime.new()`); do **not** apply manual UTC+9 timezone conversion.
+  - Use local `DateTime` (`DateTime.new`); do **not** apply manual UTC+9 timezone conversion.
   - Use `DataPortalDateTime` extension (`toDate()`, `toTime()`, `toDateTime()`, `DataPortalDateTime.tryParse(...)`).
 - **Extension Interface Pattern**:
   - Implement non-trivial extension logic inside a private `abstract final class` (`_DataPortalDateTime`, `_KmaGrid`, `_UriRedactor`, `_ForecastGrouping`), keeping the public `extension` as a thin interface delegating to it.
 - **Modern Dart 3.8 Syntax**:
-  - Use Dart 3.8 null-aware map elements (`'key': ?value`, `?key: value`), pattern matching (`switch` expressions, map/record destructuring), and extension methods.
+  - Use Dart 3.8 null-aware map elements (`'key': ?value`, `?key: value`), pattern matching (`switch` expressions, `if (x case final v?)`, map/record destructuring), and extension methods.
   - Follow `analysis_options.yaml`: `always_declare_return_types`, `prefer_const_constructors`, `prefer_final_locals`, `prefer_single_quotes`, `cancel_subscriptions`, `close_sinks`, `unawaited_futures`.
 - **SRP & Clean Code**:
-  - Keep pure math/algorithms separate from domain adapters (e.g., `LambertConformalConic` vs `KmaGrid`).
+  - Keep pure math/algorithms separate from domain adapters (`LambertConformalConic` vs `_KmaGrid`).
   - Keep query builders, response decoders, envelope parsers, and service facades in distinct single-responsibility units.
   - Replace magic numbers with named constants; eliminate duplicated logic (DRY).
 
 ---
 
-## 5. Naming Conventions
+## 5. Naming & Documentation Conventions
 
-Follow **Apple Swift API Design Guidelines**, standard English grammar, and Clean Code:
+Priority order: **1. Effective Dart** → **2. Apple Swift API Design Guidelines** → Clean Code.
 
 - **Class vs Method Priority**:
   - Class names take priority over method names and must be clear domain nouns containing the domain keyword.
   - Method names must be short, intuitive role verbs and must **not** repeat words already stated by the class name.
+  - Name extensions by role without an `X` suffix (`DataPortalDateTime`, `GeoCoordinateConversion`, `UriRedaction`, `ShortTermForecastGrouping`).
 - **No Dart Keywords as Function/Method Names**:
-  - Never name a function or method after a Dart keyword or reserved/contextual token (e.g., do **not** use `get`; use `fetch`, `request`, `execute`, or `resolve`).
+  - Never name a function or method after a Dart keyword or reserved/contextual token (e.g., do **not** use `get`; use `fetch`, `find`, `request`, or `execute`).
 - **Verb Semantics & Pairs**:
-  - `fetch*`: High-level remote API data retrieval (`fetchForecast`, `fetchOutlook`, `fetchLand`).
-  - `request`: Low-level HTTP transport call (`DataPortalClient.request`).
-  - `from*` / `to*`: Conversions (`toDate`, `toTime`, `toDateTime`, `toGrid`, `toGeo`).
+  - `fetch*`: Remote forecast/data retrieval (`fetchNowcast`, `fetchForecast`, `fetchOutlook`).
+  - `find*` / `findBy*`: Conditional lookup queries (`findByStation`, `findBySido`, `findNearby`, `ShortTermSchedule.findForecast`).
+  - `request`: Low-level transport call (`DataPortalClient.request`).
+  - `from*` / `to*`: Symmetric conversions (`fromLatLng`/`fromGrid`, `toDate`/`toTime`/`toDateTime`, `toGrid`/`toGeo`, `toQuery`).
+  - `parse` / `parseOrThrow` / `tryParse`: Never embed return types like `Either` in method names (`ResponseEnvelope.parse`, `ResponseEnvelope.parseOrThrow`, `DataPortalDateTime.tryParse`).
   - `make`: Factory constructing an instance from non-trivial inputs (`DataPortalRawResponse.make`).
-  - `tryParse`: Fallible parsing without throwing.
-  - Keep symmetric antonym pairs consistent (`encode`/`decode`, `toGrid`/`toGeo`).
 - **Non-mutating Operations**:
   - Methods returning a transformed copy use `-ed` or `-ing` forms (`groupedByForecastTime()`, `indexedByCategory()`, `redactingServiceKey()`).
 - **Booleans**:
-  - Read as grammatical assertions (`isSuccess`, `hasData`); never combine `is` with a base verb (e.g., no `isFetch`).
+  - Read as grammatical assertions (`isSuccess`, `hasMore`); never combine `is` with a base verb (e.g., no `isFetch`).
 - **Plurality & Clarity**:
   - Strictly distinguish singular objects from collections (`item` vs `items`, `regionId` vs `regionIds`).
-  - Avoid cryptic abbreviations in public APIs (`stationId`, `regionId`, `forecastDate`, `forecastTime`, `baseDateTime`).
+  - Avoid cryptic abbreviations in public APIs (`stationId`, `regionId`, `resultMessage`, `value`, `summary`, `client`).
+- **Effective Dart Doc Comments (`///`)**:
+  - Document public APIs only — do **not** put `///` on private classes or `_` members.
+  - Use third-person verbs for methods (`Fetches ...`, `Finds ...`), noun phrases for properties, `"Whether ..."` for booleans, and end sentences with a period.
+  - Never put generic type arguments inside `[...]` links (write `[DataPortalResponse]`, not `[DataPortalResponse<T>]`), and use `[ClassName.new]` for unnamed constructors.
 
 ---
 
 ## 6. Public Data Portal (`apis.data.go.kr`) Rules
 
 - **Spec Fidelity**: Verify endpoint paths, query parameter names, date/time formats, and response fields against official `apis.data.go.kr` documentation before implementing.
-- **Secret Hygiene**: Never leak `serviceKey` in logs, URLs, `toString()`, or exception messages — always sanitize with `redactingServiceKey()` (`REDACTED`).
+- **Secret Hygiene**: Never expose `serviceKey` via public getters, logs, URLs, `toString()`, or exception messages — always sanitize with `redactingServiceKey()` (`REDACTED`).
 - **AirKorea (`airkorea_api`) Specifics**:
   - Uses `returnType=json|xml` (lowercase via `DataType.name`), not `dataType`.
-  - JSON `body.items` is a direct `List` (already supported by `ResponseEnvelope`).
+  - JSON `body.items` is a direct `List` (supported by `ResponseEnvelope`).
+  - Missing numeric values arrive as `"-"` or `""` (coerced to `null` via `AirKoreaNullable*Hook`).
 
 ---
 
@@ -138,7 +146,8 @@ Run these checks before committing changes:
 
 ```bash
 # 1. Code generation (when @MappableClass / @Superclass changes)
-(cd packages/korea_weather_api && dart run build_runner build --delete-conflicting-outputs)
+(cd packages/korea_weather_api && dart run build_runner build)
+(cd packages/airkorea_api && dart run build_runner build)
 
 # 2. Formatting & static analysis (from repo root)
 dart format --output=none --set-exit-if-changed .

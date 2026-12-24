@@ -23,8 +23,9 @@ dart analyze
 (cd packages/airkorea_api && dart test)
 ```
 
-To regenerate `dart_mappable` / `superclass` outputs in `korea_weather_api`:
+To regenerate `dart_mappable` / `superclass` outputs:
 
 ```bash
 (cd packages/korea_weather_api && dart run build_runner build)
+(cd packages/airkorea_api && dart run build_runner build)
 ```
