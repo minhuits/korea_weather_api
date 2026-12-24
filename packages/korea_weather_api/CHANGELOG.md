@@ -1,0 +1,36 @@
+## 2.0.0
+
+* **BREAKING**: Migrated to Pure Dart 3 (`sdk: ^3.8.0`) within a Dart Pub Workspace monorepo (`korea_data_core`, `korea_weather_api`, `airkorea_api`).
+* **BREAKING**: Removed Flutter SDK dependency, `pretty_dio_logger`, `intl`, and global `WeatherHttpOverrides`. Upgraded transport layer to `dio` v5 + `error_guard_dio` via `DataPortalClient` / `DioDataPortalClient`.
+* **BREAKING**: Redesigned Public API around `KoreaWeatherClient` (`client.shortTerm.*`, `client.midTerm.*`) returning `DataPortalResponseTask<T>` (`fpdart` + `error_guard_fpdart`).
+* **FIX**: Fixed `ShortTermSchedule` to compute release times strictly from passed local `DateTime` (`DateTime.new`), resolving historical date lookup (Issue #1), midnight `2400` formatting bug, and `ForecastVersion` `month - 30` bug.
+* **FEAT**: Added Mid-term Forecast (`MidFcstInfoService`) service namespace (`client.midTerm.*`): `fetchOutlook`, `fetchLand`, `fetchTemperature`, `fetchSea` with `toDailyForecasts()` projections and `MidTermSchedule.find` (`0600` / `1800`).
+* **FEAT**: Adopted 4-way separation of concerns: `dart_mappable` (models & `MappingHook`), `equatable` (value objects), `superclass` (merged API request DTOs with `toQuery()`), and `zard` (runtime schema validation).
+* **FEAT**: Added `KoreaLocation.fromLatLng` & `KoreaLocation.fromGrid`, `WeatherBaseTime.auto` & `WeatherBaseTime.exact`, `DataPortalException` with `DataPortalErrorType` & `DataPortalApiErrorCode` enums, `xml2json` unified JSON/XML parsing, and `ForecastGroup` domain helpers (`groupedByForecastTime`, `indexedByCategory`).
+
+## 1.0.4
+
+* DateTimeAdapter Class Code Recycle
+* ChangeMapParameter Class Code Recycle
+* MapAdapter Class Code Recycle
+* LICENSE 문서 업데이트: 연도와 저작권 소유자의 이름 추가
+
+## 1.0.3
+
+* Request Models Code Recycle : 불필요한 Json Key 제거
+
+## 1.0.2
+
+* README 문서 업데이트
+
+## 1.0.1
+
+* README 문서 업데이트
+
+## 1.0.0
+
+* initial release version.
+
+## 0.0.1
+
+* Describe initial release.

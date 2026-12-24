@@ -1,0 +1,55 @@
+import 'package:korea_data_core/src/index.dart'
+    show GeoCoordinate, GridCoordinate, LambertConformalConic;
+
+abstract final class _KmaGrid {
+  static const double _gridRoundingOffset = 1.5;
+  static const double _gridOriginIndexOffset = 1.0;
+
+  static final LambertConformalConic _kmaProjection = LambertConformalConic(
+    earthRadiusKm: 6371.00877,
+    gridSpacingKm: 5.0,
+    standardParallel1Deg: 30.0,
+    standardParallel2Deg: 60.0,
+    originLongitudeDeg: 126.0,
+    originLatitudeDeg: 38.0,
+    originX: 210.0 / 5.0,
+    originY: 675.0 / 5.0,
+  );
+
+  static GridCoordinate fromLatLng({
+    required double latitude,
+    required double longitude,
+  }) {
+    final (:x, :y) = _kmaProjection.forward(
+      latitude: latitude,
+      longitude: longitude,
+    );
+    return GridCoordinate.validated(
+      nx: (x + _gridRoundingOffset).floor(),
+      ny: (y + _gridRoundingOffset).floor(),
+    );
+  }
+
+  static GridCoordinate fromGeo(GeoCoordinate geo) =>
+      fromLatLng(latitude: geo.latitude, longitude: geo.longitude);
+
+  static GeoCoordinate toGeo(GridCoordinate grid) {
+    final (:latitude, :longitude) = _kmaProjection.inverse(
+      x: grid.nx - _gridOriginIndexOffset,
+      y: grid.ny - _gridOriginIndexOffset,
+    );
+    return GeoCoordinate.validated(latitude: latitude, longitude: longitude);
+  }
+}
+
+/// Extension interface for converting a WGS84 [GeoCoordinate] to a KMA grid coordinate.
+extension GeoCoordinateConversion on GeoCoordinate {
+  /// Converts this WGS84 coordinate to a KMA [GridCoordinate].
+  GridCoordinate toGrid() => _KmaGrid.fromGeo(this);
+}
+
+/// Extension interface for converting a KMA [GridCoordinate] to a WGS84 coordinate.
+extension GridCoordinateConversion on GridCoordinate {
+  /// Converts this KMA grid coordinate back to an approximate [GeoCoordinate].
+  GeoCoordinate toGeo() => _KmaGrid.toGeo(this);
+}

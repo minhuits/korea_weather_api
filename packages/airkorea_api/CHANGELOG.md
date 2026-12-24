@@ -1,0 +1,6 @@
+## 0.1.0
+
+* Initial release of `airkorea_api` built on `korea_data_core` (Pure Dart 3, FSD architecture).
+* Added `AirKoreaClient` with `airPollution` (`ArpltnInforInqireSvc`: `findByStation`, `findBySido`, `findForecast`) and `station` (`MsrstnInfoInqireSvc`: `findNearby`, `findList`, `findTmCoordinate`) namespaces.
+* Added `dart_mappable` response models (`AirMeasurementItem`, `AirForecastItem`, `NearbyStationItem`, `StationItem`, `TmCoordinateItem`) with `"-"` missing-value hooks and `AirQualityGrade` / `regionalGrades` helpers.
+* Added `superclass` merged request DTOs and `zard` boundary validation with `returnType=json|xml` support.

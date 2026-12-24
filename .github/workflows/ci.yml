@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [master, develop, main, 'refactor/**']
+  pull_request:
+    branches: [master, develop, main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Install workspace dependencies
+        run: dart pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze workspace
+        run: dart analyze
+
+      - name: Test korea_data_core
+        working-directory: packages/korea_data_core
+        run: dart test
+
+      - name: Test korea_weather_api
+        working-directory: packages/korea_weather_api
+        run: dart test
+
+      - name: Test airkorea_api
+        working-directory: packages/airkorea_api
+        run: dart test
