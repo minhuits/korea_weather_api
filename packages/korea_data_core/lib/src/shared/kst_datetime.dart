@@ -77,8 +77,13 @@ abstract final class KstDateTime {
 /// Functional pipeline extensions for KST conversion & compact date/time formatting.
 extension KstDateTimeX on DateTime {
   /// Converts this [DateTime] to KST (UTC+9) as a standard `DateTime.new` instance.
+  ///
+  /// Returns `this` directly when already a local KST (`UTC+9`) timestamp.
   DateTime toKst() {
-    final kst = toUtc().add(KstDateTime.offset);
+    if (!isUtc && timeZoneOffset == KstDateTime.offset) {
+      return this;
+    }
+    final kst = (isUtc ? this : toUtc()).add(KstDateTime.offset);
     return DateTime(
       kst.year,
       kst.month,
