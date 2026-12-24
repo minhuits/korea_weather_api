@@ -48,7 +48,7 @@ final class ShortTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.get(
+    return _executor.execute(
       path: KmaApiConfig.ultraShortNowcastPath,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder
@@ -74,7 +74,7 @@ final class ShortTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.get(
+    return _executor.execute(
       path: KmaApiConfig.ultraShortForecastPath,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder
@@ -99,7 +99,7 @@ final class ShortTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.get(
+    return _executor.execute(
       path: KmaApiConfig.shortTermForecastPath,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder
@@ -124,7 +124,7 @@ final class ShortTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.get(
+    return _executor.execute(
       path: KmaApiConfig.forecastVersionPath,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder

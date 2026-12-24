@@ -32,7 +32,7 @@ final class KoreaDataExecutor {
   final Duration? timeout;
 
   /// Executes a GET request to [path] using [buildQuery] and parses items with [fromMap].
-  KoreaDataTask<KoreaDataResponse<T>> get<T>({
+  KoreaDataTask<KoreaDataResponse<T>> execute<T>({
     required String path,
     required DataType dataType,
     required Map<String, String> Function() buildQuery,
@@ -74,7 +74,7 @@ final class KoreaDataExecutor {
   KoreaDataTask<KoreaDataHttpResponse> _dispatch(Uri uri, String path) {
     return TaskEither(() async {
       try {
-        return Right(await _httpClient.get(uri, timeout: timeout));
+        return Right(await _httpClient.fetch(uri, timeout: timeout));
       } on KoreaDataException catch (e) {
         return Left(e);
       } on Exception catch (e) {

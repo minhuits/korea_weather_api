@@ -53,7 +53,7 @@ final class DioKoreaDataClient implements KoreaDataHttpClient {
   final KoreaDataLogger? onLog;
 
   @override
-  Future<KoreaDataHttpResponse> get(
+  Future<KoreaDataHttpResponse> fetch(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,

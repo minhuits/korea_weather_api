@@ -39,7 +39,7 @@ final class KoreaDataHttpResponse {
 /// plug in custom adapters or mock clients in tests.
 abstract interface class KoreaDataHttpClient {
   /// Sends an HTTP GET request to [uri].
-  Future<KoreaDataHttpResponse> get(
+  Future<KoreaDataHttpResponse> fetch(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,

@@ -47,7 +47,7 @@ final class MidTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.get(
+    return _executor.execute(
       path: KmaApiConfig.midTermOutlookPath,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder
@@ -74,7 +74,7 @@ final class MidTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.get(
+    return _executor.execute(
       path: KmaApiConfig.midTermLandPath,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder
@@ -101,7 +101,7 @@ final class MidTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.get(
+    return _executor.execute(
       path: KmaApiConfig.midTermTemperaturePath,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder
@@ -128,7 +128,7 @@ final class MidTermForecastService {
     DataType? dataType,
   }) {
     final effectiveType = dataType ?? defaultDataType;
-    return _executor.get(
+    return _executor.execute(
       path: KmaApiConfig.midTermSeaPath,
       dataType: effectiveType,
       buildQuery: () => _requestBuilder

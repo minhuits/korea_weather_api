@@ -9,7 +9,7 @@ final class _FakeHttpClient implements KoreaDataHttpClient {
   bool closed = false;
 
   @override
-  Future<KoreaDataHttpResponse> get(
+  Future<KoreaDataHttpResponse> fetch(
     Uri uri, {
     Map<String, String>? headers,
     Duration? timeout,
