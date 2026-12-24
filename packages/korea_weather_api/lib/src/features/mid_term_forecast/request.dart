@@ -46,7 +46,7 @@ extension MidOutlookRequestX on MidOutlookRequest {
     'numOfRows': '$numOfRows',
     'dataType': dataType.queryValue,
     'stnId': stnId,
-    'tmFc': baseDateTime.toCompactDateTime(),
+    'tmFc': baseDateTime.toDateTime(),
   };
 }
 
@@ -58,7 +58,7 @@ extension MidRegionRequestX on MidRegionRequest {
     'numOfRows': '$numOfRows',
     'dataType': dataType.queryValue,
     'regId': regId,
-    'tmFc': baseDateTime.toCompactDateTime(),
+    'tmFc': baseDateTime.toDateTime(),
   };
 }
 

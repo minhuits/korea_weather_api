@@ -19,10 +19,10 @@ final class ForecastGroup {
   final Map<String, String> values;
 
   /// Formatted KST date string (`yyyyMMdd`).
-  String get fcstDate => forecastDateTime.toCompactDate();
+  String get fcstDate => forecastDateTime.toDate();
 
   /// Formatted KST time string (`HHmm`).
-  String get fcstTime => forecastDateTime.toCompactTime();
+  String get fcstTime => forecastDateTime.toTime();
 
   /// Looks up a raw value by [category] as an `fpdart` [Option].
   Option<String> rawOf(WeatherCategory category) => Option.fromNullable(

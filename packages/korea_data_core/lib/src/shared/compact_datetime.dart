@@ -2,14 +2,13 @@
 /// and parsing utilities without requiring `package:intl`.
 abstract final class CompactDateTime {
   /// Formats [dateTime] as `yyyyMMdd` (e.g. `20261224`).
-  static String formatDate(DateTime dateTime) => dateTime.toCompactDate();
+  static String formatDate(DateTime dateTime) => dateTime.toDate();
 
   /// Formats [dateTime] as `HHmm` in 24-hour `00`–`23` format (e.g. `0030`).
-  static String formatTime(DateTime dateTime) => dateTime.toCompactTime();
+  static String formatTime(DateTime dateTime) => dateTime.toTime();
 
   /// Formats [dateTime] as `yyyyMMddHHmm` (e.g. `202612240500`).
-  static String formatDateTime(DateTime dateTime) =>
-      dateTime.toCompactDateTime();
+  static String formatDateTime(DateTime dateTime) => dateTime.toDateTime();
 
   /// Parses `yyyyMMdd` + `HHmm` strings into a standard [DateTime] (`DateTime.new`).
   ///
@@ -63,17 +62,17 @@ abstract final class CompactDateTime {
 
 /// Functional pipeline extensions for compact date/time formatting.
 extension CompactDateTimeX on DateTime {
-  /// Formats this [DateTime] as compact `yyyyMMdd`.
-  String toCompactDate() =>
+  /// Formats this [DateTime] as `yyyyMMdd`.
+  String toDate() =>
       '${year.toString().padLeft(4, '0')}'
       '${month.toString().padLeft(2, '0')}'
       '${day.toString().padLeft(2, '0')}';
 
-  /// Formats this [DateTime] as compact `HHmm` (`00`–`23`).
-  String toCompactTime() =>
+  /// Formats this [DateTime] as `HHmm` (`00`–`23`).
+  String toTime() =>
       '${hour.toString().padLeft(2, '0')}'
       '${minute.toString().padLeft(2, '0')}';
 
-  /// Formats this [DateTime] as compact `yyyyMMddHHmm`.
-  String toCompactDateTime() => '${toCompactDate()}${toCompactTime()}';
+  /// Formats this [DateTime] as `yyyyMMddHHmm`.
+  String toDateTime() => '${toDate()}${toTime()}';
 }

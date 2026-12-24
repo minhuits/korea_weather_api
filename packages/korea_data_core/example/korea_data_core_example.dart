@@ -7,5 +7,5 @@ void main() {
   );
   print('Seoul grid: nx=${seoul.nx}, ny=${seoul.ny}');
 
-  print('Current compact datetime: ${DateTime.now().toCompactDateTime()}');
+  print('Current compact datetime: ${DateTime.now().toDateTime()}');
 }

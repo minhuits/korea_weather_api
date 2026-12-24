@@ -57,8 +57,8 @@ extension GridForecastRequestX on GridForecastRequest {
     'pageNo': '$pageNo',
     'numOfRows': '$numOfRows',
     'dataType': dataType.queryValue,
-    'base_date': baseDateTime.toCompactDate(),
-    'base_time': baseDateTime.toCompactTime(),
+    'base_date': baseDateTime.toDate(),
+    'base_time': baseDateTime.toTime(),
     'nx': '$nx',
     'ny': '$ny',
   };
@@ -72,7 +72,7 @@ extension ForecastVersionRequestX on ForecastVersionRequest {
     'numOfRows': '$numOfRows',
     'dataType': dataType.queryValue,
     'ftype': fileType.queryValue,
-    'basedatetime': baseDateTime.toCompactDateTime(),
+    'basedatetime': baseDateTime.toDateTime(),
   };
 }
 

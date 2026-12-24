@@ -16,8 +16,8 @@ void main() {
         final resolved = ShortTermSchedule.resolveNowcast(
           WeatherBaseTime.auto(DateTime(2026, 12, 24, 0, 10)),
         );
-        expect(resolved.toCompactDate(), '20261224');
-        expect(resolved.toCompactTime(), '0000');
+        expect(resolved.toDate(), '20261224');
+        expect(resolved.toTime(), '0000');
       });
 
       test('supports historical dates (Issue #1 regression)', () {
@@ -81,21 +81,21 @@ void main() {
           ShortTermSchedule.resolveVersion(
             ForecastFileType.odam,
             at0700,
-          ).toCompactDateTime(),
+          ).toDateTime(),
           '202612240600',
         );
         expect(
           ShortTermSchedule.resolveVersion(
             ForecastFileType.vsrt,
             at0700,
-          ).toCompactDateTime(),
+          ).toDateTime(),
           '202612240630',
         );
         expect(
           ShortTermSchedule.resolveVersion(
             ForecastFileType.shrt,
             at0700,
-          ).toCompactDateTime(),
+          ).toDateTime(),
           '202612240500',
         );
       });
