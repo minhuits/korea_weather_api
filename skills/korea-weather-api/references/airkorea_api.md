@@ -13,14 +13,14 @@ Create `AirKoreaClient` and access endpoints through `airPollution` and `station
 | :--- | :--- | :--- | :--- |
 | `findByStation` | `getMsrstnAcctoRltmMesureDnsty` | `stationName`, `dataTerm` (`AirDataTerm`) | `AirMeasurementItem` |
 | `findBySido` | `getCtprvnRltmMesureDnsty` | `sidoName` (e.g. `'서울'`, `'전국'`) | `AirMeasurementItem` |
-| `findForecast` | `getMinuDustFrcstDspth` | `searchDate` (`DateTime?`), `informCode` (`AirPollutantCode?`) | `AirForecastItem` |
+| `findAllForecasts` | `getMinuDustFrcstDspth` | `searchDate` (`DateTime?`), `informCode` (`AirPollutantCode?`) | `AirForecastItem` |
 
 ### Monitoring Stations (`client.station.*`)
 | Method | AirKorea Operation | Key Parameters | Return Item |
 | :--- | :--- | :--- | :--- |
-| `findNearby` | `getNearbyMsrstnList` | `tmX`, `tmY` | `NearbyStationItem` |
-| `findList` | `getMsrstnList` | `address?`, `stationName?` | `StationItem` |
-| `findTmCoordinate` | `getTMStdrCrdnt` | `umdName` (e.g. `'역삼동'`) | `TmCoordinateItem` |
+| `findAllNearby` | `getNearbyMsrstnList` | `tmX`, `tmY` | `NearbyStationItem` |
+| `findAll` | `getMsrstnList` | `address?`, `stationName?` | `StationItem` |
+| `findTmCoordinateByUmd` | `getTMStdrCrdnt` | `umdName` (e.g. `'역삼동'`) | `TmCoordinateItem` |
 
 ## 2. Typical Location-to-Air-Quality Flow
 
@@ -28,7 +28,7 @@ Create `AirKoreaClient` and access endpoints through `airPollution` and `station
 final client = AirKoreaClient(serviceKey: envKey);
 try {
   // 1. Resolve TM coordinates by neighborhood (읍/면/동)
-  final tmResult = await client.station.findTmCoordinate(umdName: '역삼동').run();
+  final tmResult = await client.station.findTmCoordinateByUmd(umdName: '역삼동').run();
 
   // 2. Find nearest monitoring station using tmX / tmY
   // 3. Fetch real-time PM10 / PM2.5 measurements for that station

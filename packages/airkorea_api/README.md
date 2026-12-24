@@ -6,8 +6,8 @@
 
 - **Pure Dart 3 패키지**: Flutter(iOS, Android, Web, Desktop) 및 Dart 서버/CLI 모두 지원
 - **서비스 네임스페이스 API**:
-  - `client.airPollution.*`: `findByStation`, `findBySido`, `findForecast`
-  - `client.station.*`: `findNearby`, `findList`, `findTmCoordinate`
+  - `client.airPollution.*`: `findByStation`, `findBySido`, `findAllForecasts`
+  - `client.station.*`: `findAll`, `findAllNearby`, `findTmCoordinateByUmd`
 - **`fpdart` + `error_guard` 기반 에러 처리**: `DataPortalResponseTask<T>` 반환, `DataPortalErrorType` / `DataPortalApiErrorCode` 패턴 매칭
 - **결측치(`"-"`) 안전 파싱**: 장비 점검/통신장애로 내려오는 `"-"` 값을 `null`로 자동 변환
 - **JSON + XML 통합 파싱**: `returnType=json|xml` 자동 매핑 및 게이트웨이 XML 에러 폴백
