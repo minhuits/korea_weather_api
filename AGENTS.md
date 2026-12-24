@@ -78,6 +78,7 @@ Do not mix responsibilities across these libraries:
 
 - **Constructors**:
   - Do **not** annotate classes with `@immutable` (no `package:meta`).
+  - **Zero `late`**: Avoid `late` fields — when initialization requires derived values or shared dependencies, compute them in a `factory` constructor and delegate to a private `const _(...)` constructor.
   - Default constructors must be `const` with explicit required parameters.
   - Put default values, normalization, and validation in `factory` constructors (e.g., `DateTime? dateTime` defaults to `DateTime.now()` inside the factory).
 - **Null Safety & Exceptions**:

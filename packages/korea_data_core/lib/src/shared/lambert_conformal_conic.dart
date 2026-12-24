@@ -5,7 +5,46 @@ import 'dart:math' as math;
 /// Decoupled from domain coordinate models so it can be reused with any
 /// ellipsoid/grid parameter set (e.g. KMA 5km DFS grid).
 final class LambertConformalConic {
-  LambertConformalConic({
+  factory LambertConformalConic({
+    required double earthRadiusKm,
+    required double gridSpacingKm,
+    required double standardParallel1Deg,
+    required double standardParallel2Deg,
+    required double originLongitudeDeg,
+    required double originLatitudeDeg,
+    required double originX,
+    required double originY,
+  }) {
+    final re = earthRadiusKm / gridSpacingKm;
+    final slat1 = standardParallel1Deg * _degToRad;
+    final slat2 = standardParallel2Deg * _degToRad;
+    final oLon = originLongitudeDeg * _degToRad;
+    final oLat = originLatitudeDeg * _degToRad;
+    final sn = _computeSn(slat1, slat2);
+    final sf =
+        math.pow(math.tan(math.pi * 0.25 + slat1 * 0.5), sn) *
+        math.cos(slat1) /
+        sn;
+    final ro = re * sf / math.pow(math.tan(math.pi * 0.25 + oLat * 0.5), sn);
+
+    return LambertConformalConic._(
+      earthRadiusKm: earthRadiusKm,
+      gridSpacingKm: gridSpacingKm,
+      standardParallel1Deg: standardParallel1Deg,
+      standardParallel2Deg: standardParallel2Deg,
+      originLongitudeDeg: originLongitudeDeg,
+      originLatitudeDeg: originLatitudeDeg,
+      originX: originX,
+      originY: originY,
+      re: re,
+      oLon: oLon,
+      sn: sn,
+      sf: sf,
+      ro: ro,
+    );
+  }
+
+  const LambertConformalConic._({
     required this.earthRadiusKm,
     required this.gridSpacingKm,
     required this.standardParallel1Deg,
@@ -14,21 +53,16 @@ final class LambertConformalConic {
     required this.originLatitudeDeg,
     required this.originX,
     required this.originY,
-  }) : _re = earthRadiusKm / gridSpacingKm,
-       _oLon = originLongitudeDeg * _degToRad,
-       _sn = _computeSn(
-         standardParallel1Deg * _degToRad,
-         standardParallel2Deg * _degToRad,
-       ) {
-    final slat1 = standardParallel1Deg * _degToRad;
-    final oLat = originLatitudeDeg * _degToRad;
-
-    _sf =
-        math.pow(math.tan(math.pi * 0.25 + slat1 * 0.5), _sn) *
-        math.cos(slat1) /
-        _sn;
-    _ro = _re * _sf / math.pow(math.tan(math.pi * 0.25 + oLat * 0.5), _sn);
-  }
+    required double re,
+    required double oLon,
+    required double sn,
+    required double sf,
+    required double ro,
+  }) : _re = re,
+       _oLon = oLon,
+       _sn = sn,
+       _sf = sf,
+       _ro = ro;
 
   static const double _degToRad = math.pi / 180.0;
   static const double _radToDeg = 180.0 / math.pi;
@@ -45,8 +79,8 @@ final class LambertConformalConic {
   final double _re;
   final double _oLon;
   final double _sn;
-  late final double _sf;
-  late final double _ro;
+  final double _sf;
+  final double _ro;
 
   static double _computeSn(double slat1, double slat2) =>
       math.log(math.cos(slat1) / math.cos(slat2)) /
