@@ -1,4 +1,4 @@
-import '../index.dart'
+import 'package:korea_data_core/src/index.dart'
     show GeoCoordinate, GridCoordinate, LambertConformalConic;
 
 /// KMA DFS (5km) domain coordinate converter between WGS84 [GeoCoordinate]

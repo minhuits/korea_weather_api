@@ -1,6 +1,6 @@
 import 'package:zard/zard.dart';
 
-import '../exception.dart';
+import 'package:korea_data_core/src/index.dart' show KoreaDataException;
 
 /// Shared `zard` schema validator for common Public Data Portal query parameters.
 abstract final class QueryValidator {

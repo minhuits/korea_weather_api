@@ -1,4 +1,4 @@
-import 'data_type.dart';
+import 'package:korea_data_core/src/index.dart' show DataType;
 
 /// Header metadata returned by Korean Public Data Portal Open APIs.
 final class ResponseHeader {

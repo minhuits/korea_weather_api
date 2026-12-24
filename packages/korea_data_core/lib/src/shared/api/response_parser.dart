@@ -1,11 +1,16 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:zard/zard.dart';
 
-import '../config.dart';
-import '../exception.dart';
-import 'data_type.dart';
-import 'payload_decoder.dart';
-import 'response.dart';
+import 'package:korea_data_core/src/index.dart'
+    show
+        DataType,
+        KoreaDataConfig,
+        KoreaDataEither,
+        KoreaDataException,
+        KoreaDataResponse,
+        PaginationInfo,
+        PayloadDecoder,
+        ResponseHeader;
 
 /// Parses decoded Korean Public Data Portal response envelopes into
 /// [KoreaDataResponse<T>] using a pure `Either.flatMap` pipeline.

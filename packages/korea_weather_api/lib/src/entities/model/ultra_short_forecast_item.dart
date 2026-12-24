@@ -1,9 +1,12 @@
 import 'package:dart_mappable/dart_mappable.dart';
 
-import '../../shared/shared.dart';
-import 'category.dart';
-import 'precipitation_type.dart';
-import 'sky_status.dart';
+import 'package:korea_weather_api/src/index.dart'
+    show
+        FlexibleIntHook,
+        KmaDateTimeHook,
+        PrecipitationType,
+        SkyStatus,
+        WeatherCategory;
 
 part 'ultra_short_forecast_item.mapper.dart';
 

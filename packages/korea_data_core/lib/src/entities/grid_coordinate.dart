@@ -1,6 +1,6 @@
 import 'package:zard/zard.dart';
 
-import '../index.dart' show KoreaDataException;
+import 'package:korea_data_core/src/index.dart' show KoreaDataException;
 
 /// KMA DFS (Digital Forecast System) grid coordinate (`nx`, `ny`).
 final class GridCoordinate {

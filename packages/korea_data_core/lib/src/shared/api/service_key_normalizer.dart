@@ -1,7 +1,7 @@
 import 'package:string_extensions/string_extensions.dart';
 import 'package:zard/zard.dart';
 
-import '../exception.dart';
+import 'package:korea_data_core/src/index.dart' show KoreaDataException;
 
 /// Normalizes Korean Public Data Portal (`data.go.kr`) service keys so that
 /// passing either the **Encoding** key or the **Decoding** key works safely

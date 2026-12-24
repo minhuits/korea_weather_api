@@ -1,6 +1,5 @@
-import 'geo_coordinate.dart';
-import 'grid_converter.dart';
-import 'grid_coordinate.dart';
+import 'package:korea_data_core/src/index.dart'
+    show GeoCoordinate, GridConverter, GridCoordinate;
 
 /// Domain-neutral Korean location model supporting both WGS84 latitude/longitude
 /// and KMA DFS grid (`nx`, `ny`) coordinates.

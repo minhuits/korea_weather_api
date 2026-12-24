@@ -1,9 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:error_guard_dio/error_guard_dio.dart';
 
-import '../config.dart';
-import '../exception.dart';
-import 'http_client.dart';
+import 'package:korea_data_core/src/index.dart'
+    show
+        KoreaDataConfig,
+        KoreaDataException,
+        KoreaDataHttpClient,
+        KoreaDataHttpResponse,
+        KoreaDataLogger;
 
 /// Pure [Uri] extension for redacting Public Data Portal service keys before logging.
 extension UriRedactionX on Uri {

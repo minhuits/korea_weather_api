@@ -2,9 +2,8 @@ import 'package:fpdart/fpdart.dart';
 import 'package:korea_data_core/korea_data_core.dart';
 import 'package:string_extensions/string_extensions.dart';
 
-import 'category.dart';
-import 'precipitation_type.dart';
-import 'sky_status.dart';
+import 'package:korea_weather_api/src/index.dart'
+    show PrecipitationType, SkyStatus, WeatherCategory;
 
 /// Domain helper grouping raw KMA forecast items by target [forecastDateTime].
 ///

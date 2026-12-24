@@ -4,7 +4,8 @@ import 'package:fpdart/fpdart.dart';
 import 'package:string_extensions/string_extensions.dart';
 import 'package:xml2json/xml2json.dart';
 
-import '../exception.dart';
+import 'package:korea_data_core/src/index.dart'
+    show KoreaDataEither, KoreaDataException;
 
 /// Decodes raw JSON or XML payloads (via `xml2json` Parker format) into a
 /// normalized `Map<String, dynamic>`, returning [KoreaDataEither].

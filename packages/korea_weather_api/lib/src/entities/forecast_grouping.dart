@@ -1,8 +1,10 @@
-import 'model/category.dart';
-import 'model/forecast_group.dart';
-import 'model/short_term_forecast_item.dart';
-import 'model/ultra_short_forecast_item.dart';
-import 'model/ultra_short_nowcast_item.dart';
+import 'package:korea_weather_api/src/index.dart'
+    show
+        ForecastGroup,
+        ShortTermForecastItem,
+        UltraShortForecastItem,
+        UltraShortNowcastItem,
+        WeatherCategory;
 
 List<ForecastGroup> _buildGroups(Map<DateTime, Map<String, String>> buckets) {
   final entries = buckets.entries.toList()

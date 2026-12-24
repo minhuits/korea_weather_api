@@ -1,11 +1,15 @@
 import 'package:fpdart/fpdart.dart';
 
-import '../config.dart';
-import '../exception.dart';
-import 'data_type.dart';
-import 'http_client.dart';
-import 'response.dart';
-import 'response_parser.dart';
+import 'package:korea_data_core/src/index.dart'
+    show
+        DataType,
+        KoreaDataConfig,
+        KoreaDataException,
+        KoreaDataHttpClient,
+        KoreaDataHttpResponse,
+        KoreaDataResponse,
+        KoreaDataTask,
+        ResponseParser;
 
 /// Reusable functional execution pipeline for Korean Public Data Portal GET endpoints.
 ///
