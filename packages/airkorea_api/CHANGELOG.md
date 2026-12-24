@@ -1,4 +1,4 @@
-## 0.1.0
+## 1.0.0
 
 * Initial release of `airkorea_api` built on `korea_data_core` (Pure Dart 3, FSD architecture).
 * Added `AirKoreaClient` with `airPollution` (`ArpltnInforInqireSvc`: `findByStation`, `findBySido`, `findAllForecasts`) and `station` (`MsrstnInfoInqireSvc`: `findAll`, `findAllNearby`, `findTmCoordinateByUmd`) namespaces.

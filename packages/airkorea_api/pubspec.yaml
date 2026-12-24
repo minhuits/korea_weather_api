@@ -1,5 +1,5 @@
 name: airkorea_api
-version: 0.1.0
+version: 1.0.0
 description: Pure Dart client for Korea Environment Corporation AirKorea Open APIs (한국환경공단 에어코리아 대기오염정보).
 repository: https://github.com/minhuits/korea_weather_api
 resolution: workspace
@@ -9,7 +9,7 @@ environment:
 
 dependencies:
   dart_mappable: ^4.6.0
-  korea_data_core: ^0.1.0
+  korea_data_core: ^1.0.0
   superclass: ^0.8.0
   zard: ^1.4.0
 

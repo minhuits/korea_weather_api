@@ -23,9 +23,9 @@ corresponding reference files:
 
 | Use Case | Package | Reference |
 | :--- | :--- | :--- |
-| Shared core (HTTP, XML/JSON, errors, grid, datetime) | `korea_data_core: ^0.1.0` | [Core Guide](./references/korea_data_core.md) |
+| Shared core (HTTP, XML/JSON, errors, grid, datetime) | `korea_data_core: ^1.0.0` | [Core Guide](./references/korea_data_core.md) |
 | KMA Short-term & Mid-term Weather Forecasts | `korea_weather_api: ^2.0.0` | [Weather Guide](./references/korea_weather_api.md) |
-| AirKorea Air Quality & Monitoring Stations | `airkorea_api: ^0.1.0` | [AirKorea Guide](./references/airkorea_api.md) |
+| AirKorea Air Quality & Monitoring Stations | `airkorea_api: ^1.0.0` | [AirKorea Guide](./references/airkorea_api.md) |
 
 `korea_weather_api` and `airkorea_api` re-export the core types
 (`DataPortalClient`, `DioDataPortalClient`, `DataPortalException`,

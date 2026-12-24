@@ -1,6 +1,6 @@
 # `korea_data_core` Reference
 
-Use `korea_data_core` (`^0.1.0`) when building custom Korean Public Data Portal
+Use `korea_data_core` (`^1.0.0`) when building custom Korean Public Data Portal
 (`apis.data.go.kr`) clients or reusing coordinate, datetime, and envelope
 parsing utilities.
 

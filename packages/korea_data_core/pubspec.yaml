@@ -1,5 +1,5 @@
 name: korea_data_core
-version: 0.1.0
+version: 1.0.0
 description: Shared core utilities for Korean Public Data Portal (data.go.kr) Open APIs — HTTP abstraction, JSON/XML parsing, error handling, compact datetime formatting, and coordinate conversion.
 repository: https://github.com/minhuits/korea_weather_api
 resolution: workspace

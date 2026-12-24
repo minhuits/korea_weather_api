@@ -1,6 +1,6 @@
 # `airkorea_api` Reference
 
-Use `airkorea_api` (`^0.1.0`) for Korea Environment Corporation AirKorea
+Use `airkorea_api` (`^1.0.0`) for Korea Environment Corporation AirKorea
 Air Pollution (`ArpltnInforInqireSvc`) and Monitoring Station
 (`MsrstnInfoInqireSvc`) Open APIs.
 
