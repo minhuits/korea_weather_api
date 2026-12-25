@@ -20,9 +20,9 @@ Korea Environment Corporation AirKorea Open APIs on `apis.data.go.kr`:
    - Preserve endpoint-specific `ver` defaults (`1.3` for station realtime, `1.0` for sido realtime, `1.1` for nearby stations).
 3. **Missing-Value (`"-"`) Coercion**:
    - AirKorea returns `"-"` or `""` during sensor maintenance. Always apply `AirKoreaNullableIntHook`, `AirKoreaNullableDoubleHook`, `AirKoreaNullableStringHook`, and `AirKoreaGradeHook` so missing values cleanly parse as `null`.
-4. **Typed Enums & Private Bridge**:
-   - Maintain `AirSido` (`.queryValue` / `fromName`), `AirQualityGrade` (`.code` / `.label` / `fromCode`), `AirDataTerm`, and `AirPollutantCode`.
-   - `AirPollutionService.findBySido` accepts both `AirSido? sido` and `String? sidoName` via private `_resolveSidoName` **inside `buildQuery`** (rejecting both-provided and neither-provided as `Left(DataPortalException.validation)`).
+4. **Typed Enums & Sealed Union**:
+   - Maintain `AirSidoCode` (`sealed class` with `.query(String)`), `AirSido implements AirSidoCode` (`.queryValue` / `fromName`), `AirQualityGrade` (`.code` / `.label` / `fromCode`), `AirDataTerm`, and `AirPollutantCode`.
+   - `AirPollutionService.findBySido` accepts `required AirSidoCode sido` directly for compile-time safety.
 5. **Code Generation**:
    - After modifying `@MappableClass` or `@Superclass` definitions, run:
      `(cd packages/airkorea_api && dart run build_runner build)`

@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'package:korea_data_core/korea_data_core.dart' show DataPortalException;
+
 /// Strategy for determining `base_date` and `base_time` in a KMA request.
 sealed class WeatherBaseTime extends Equatable {
   const WeatherBaseTime();
@@ -42,4 +44,19 @@ final class ExactWeatherBaseTime extends WeatherBaseTime {
 
   @override
   List<Object?> get props => [dateTime];
+}
+
+/// Package-internal bridge resolving optional [DateTime] and [WeatherBaseTime].
+extension WeatherBaseTimeResolution on WeatherBaseTime? {
+  /// Returns `WeatherBaseTime.auto(dateTime)` when [dateTime] is provided,
+  /// or `this` otherwise; throws [DataPortalException] if both are non-null.
+  WeatherBaseTime? resolveWith(DateTime? dateTime) {
+    if (dateTime != null && this != null) {
+      throw DataPortalException.validation(
+        'Specify either dateTime or baseTime, not both.',
+      );
+    }
+    if (dateTime != null) return WeatherBaseTime.auto(dateTime);
+    return this;
+  }
 }

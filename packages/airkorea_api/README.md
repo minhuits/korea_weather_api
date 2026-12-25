@@ -6,7 +6,7 @@
 
 - **Pure Dart 3 패키지**: Flutter(iOS, Android, Web, Desktop) 및 Dart 서버/CLI 모두 지원
 - **서비스 네임스페이스 API (JPA `findAll` / `findBy` / `find` 규칙)**:
-  - `client.airPollution.*`: `findByStation`, `findBySido` (`AirSido.queryValue` / `String`), `findAllForecasts`
+  - `client.airPollution.*`: `findByStation`, `findBySido` (`AirSido` Enum / `AirSidoCode.query`), `findAllForecasts`
   - `client.station.*`: `findAll`, `findAllNearby`, `findTmCoordinateByUmd`
 - **`fpdart` + `error_guard` 기반 에러 처리**: `DataPortalResponseTask<T>` 반환 + 일반 `async`/`await`용 `.runOrThrow()` 확장 메서드 제공
 - **결측치(`"-"`) 안전 파싱**: 장비 점검/통신장애로 내려오는 `"-"` 값을 `null`로 자동 변환
@@ -18,7 +18,7 @@
 
 ```yaml
 dependencies:
-  airkorea_api: ^1.0.0
+  airkorea_api: ^2.0.0
 ```
 
 ## AI 에이전트 스킬 설치 (권장)
@@ -109,10 +109,10 @@ Future<void> main() async {
 }
 ```
 
-### 2. 시도별 실시간 대기질 (`AirSido` Enum & `String`) 및 측정소 목록 조회
+### 2. 시도별 실시간 대기질 (`AirSido` & `AirSidoCode.query`) 및 측정소 목록 조회
 
 ```dart
-// Enum 파라미터로 바로 조회 + runOrThrow()
+// Enum으로 바로 조회 + runOrThrow()
 final seoulAir = await client.airPollution
     .findBySido(sido: AirSido.seoul, dataType: DataType.xml)
     .runOrThrow();
@@ -122,9 +122,9 @@ final stationsResult = await client.station
     .findAll(address: AirSido.seoul.queryValue, numOfRows: 50)
     .run();
 
-// 필요 시 원본 String 직접 전달도 지원
+// 필요 시 원본 시도명을 AirSidoCode.query()로 직접 전달 가능
 final busanResult = await client.airPollution
-    .findBySido(sidoName: '부산')
+    .findBySido(sido: const AirSidoCode.query('부산'))
     .run();
 ```
 

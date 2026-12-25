@@ -1,5 +1,35 @@
+/// Type-safe AirKorea province/city union for 시도별 실시간 측정정보 조회.
+///
+/// Use [AirSido] enum values for official provinces/cities, or
+/// [AirSidoCode.query] for a custom raw `sidoName`.
+sealed class AirSidoCode {
+  /// Query parameter value expected by AirKorea `sidoName`.
+  String get queryValue;
+
+  /// Wraps a raw Korean sido name (`sidoName`) for direct querying.
+  const factory AirSidoCode.query(String queryValue) = _QueryAirSidoCode;
+}
+
+final class _QueryAirSidoCode implements AirSidoCode {
+  const _QueryAirSidoCode(this.queryValue);
+
+  @override
+  final String queryValue;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is _QueryAirSidoCode && other.queryValue == queryValue;
+
+  @override
+  int get hashCode => queryValue.hashCode;
+
+  @override
+  String toString() => 'AirSidoCode.query($queryValue)';
+}
+
 /// Official AirKorea province/city names (`sidoName`) for 시도별 실시간 측정정보 조회.
-enum AirSido {
+enum AirSido implements AirSidoCode {
   /// 전국.
   nationwide('전국'),
 
@@ -57,6 +87,7 @@ enum AirSido {
   const AirSido(this.queryValue);
 
   /// Query parameter value expected by AirKorea `sidoName`.
+  @override
   final String queryValue;
 
   /// Maps a raw Korean sido name to [AirSido], or `null` if unrecognized.

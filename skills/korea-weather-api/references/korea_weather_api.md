@@ -1,6 +1,6 @@
 # `korea_weather_api` Reference
 
-Use `korea_weather_api` (`^2.0.0`) for Korea Meteorological Administration (KMA)
+Use `korea_weather_api` (`^3.0.0`) for Korea Meteorological Administration (KMA)
 Short-term (`VilageFcstInfoService_2.0`) and Mid-term (`MidFcstInfoService`)
 Open APIs.
 
@@ -17,12 +17,12 @@ Create `KoreaWeatherClient` and access endpoints through `shortTerm` and `midTer
 | `findVersionByFileType` | `getFcstVersion` (예보버전) | `ForecastVersionItem` |
 
 ### Mid-term (`client.midTerm.*`)
-| Method | KMA Operation | Key Parameter | Return Item |
+| Method | KMA Operation | Key Parameter (`sealed class` union) | Return Item |
 | :--- | :--- | :--- | :--- |
-| `findOutlookByStation` | `getMidFcst` (중기전망) | `station` (`MidTermStation`) or `stationId` (default `'108'`) | `MidOutlookItem` |
-| `findLandByRegion` | `getMidLandFcst` (중기육상) | `region` (`MidTermLandRegion`) or `regionId` (`'11B00000'`) | `MidLandItem` |
-| `findTemperatureByRegion` | `getMidTa` (중기기온) | `region` (`MidTermTemperatureRegion`) or `regionId` (`'11B10101'`) | `MidTemperatureItem` |
-| `findSeaByRegion` | `getMidSeaFcst` (중기해상) | `region` (`MidTermSeaRegion`) or `regionId` (`'12A20000'`) | `MidSeaItem` |
+| `findOutlookByStation` | `getMidFcst` (중기전망) | `station` (`MidTermStation` or `MidTermStationCode.query`, default `nationwide`) | `MidOutlookItem` |
+| `findLandByRegion` | `getMidLandFcst` (중기육상) | `region` (`MidTermLandRegion` or `MidTermLandCode.query`) | `MidLandItem` |
+| `findTemperatureByRegion` | `getMidTa` (중기기온) | `region` (`MidTermTemperatureRegion` or `MidTermTemperatureCode.query`) | `MidTemperatureItem` |
+| `findSeaByRegion` | `getMidSeaFcst` (중기해상) | `region` (`MidTermSeaRegion` or `MidTermSeaCode.query`) | `MidSeaItem` |
 
 ## 2. Base Time Control (`dateTime` / `WeatherBaseTime`)
 

@@ -1,6 +1,6 @@
 # `airkorea_api` Reference
 
-Use `airkorea_api` (`^1.0.0`) for Korea Environment Corporation AirKorea
+Use `airkorea_api` (`^2.0.0`) for Korea Environment Corporation AirKorea
 Air Pollution (`ArpltnInforInqireSvc`) and Monitoring Station
 (`MsrstnInfoInqireSvc`) Open APIs.
 
@@ -12,7 +12,7 @@ Create `AirKoreaClient` and access endpoints through `airPollution` and `station
 | Method | AirKorea Operation | Key Parameters | Return Item |
 | :--- | :--- | :--- | :--- |
 | `findByStation` | `getMsrstnAcctoRltmMesureDnsty` | `stationName`, `dataTerm` (`AirDataTerm`) | `AirMeasurementItem` |
-| `findBySido` | `getCtprvnRltmMesureDnsty` | `sido` (`AirSido`) or `sidoName` (`'서울'`, `'전국'`) | `AirMeasurementItem` |
+| `findBySido` | `getCtprvnRltmMesureDnsty` | `sido` (`AirSido` or `AirSidoCode.query`) | `AirMeasurementItem` |
 | `findAllForecasts` | `getMinuDustFrcstDspth` | `searchDate` (`DateTime?`), `informCode` (`AirPollutantCode?`) | `AirForecastItem` |
 
 ### Monitoring Stations (`client.station.*`)

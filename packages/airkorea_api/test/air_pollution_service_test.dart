@@ -135,7 +135,9 @@ void main() {
         client: fakeClient,
       );
 
-      final result = await client.airPollution.findBySido(sidoName: '서울').run();
+      final result = await client.airPollution
+          .findBySido(sido: AirSido.seoul)
+          .run();
 
       expect(fakeClient.lastUri?.path, AirKoreaApiConfig.sidoRealtimePath);
       expect(fakeClient.lastUri?.queryParameters['returnType'], 'xml');
@@ -233,7 +235,7 @@ void main() {
         );
 
         final sidoResult = await client.airPollution
-            .findBySido(sidoName: '')
+            .findBySido(sido: const AirSidoCode.query(''))
             .run();
         sidoResult.match(
           (error) => expect(error.type, DataPortalErrorType.validation),
@@ -243,12 +245,10 @@ void main() {
     );
 
     test(
-      'findBySido supports both AirSido and raw String and validates conflicts',
+      'findBySido supports both AirSido enum and AirSidoCode.query union',
       () async {
-        var requestCount = 0;
-        final fakeClient = _FakeClient((_) async {
-          requestCount++;
-          return DataPortalRawResponse.make(
+        final fakeClient = _FakeClient(
+          (_) async => DataPortalRawResponse.make(
             statusCode: 200,
             body: '''
             {
@@ -263,8 +263,8 @@ void main() {
               }
             }
             ''',
-          );
-        });
+          ),
+        );
 
         final client = AirKoreaClient(
           serviceKey: 'test-key',
@@ -274,25 +274,18 @@ void main() {
         final response = await client.airPollution
             .findBySido(sido: AirSido.seoul)
             .runOrThrow();
-
         expect(fakeClient.lastUri?.queryParameters['sidoName'], '서울');
         expect(response.items, isEmpty);
 
-        final bothProvided = await client.airPollution
-            .findBySido(sido: AirSido.seoul, sidoName: '부산')
-            .run();
-        bothProvided.match(
-          (err) => expect(err.type, DataPortalErrorType.validation),
-          (_) => fail('Expected Left when both sido and sidoName provided'),
-        );
+        await client.airPollution
+            .findBySido(sido: const AirSidoCode.query('부산'))
+            .runOrThrow();
+        expect(fakeClient.lastUri?.queryParameters['sidoName'], '부산');
 
-        final neitherProvided = await client.airPollution.findBySido().run();
-        neitherProvided.match(
-          (err) => expect(err.type, DataPortalErrorType.validation),
-          (_) => fail('Expected Left when neither sido nor sidoName provided'),
+        expect(
+          const AirSidoCode.query('부산'),
+          equals(const AirSidoCode.query('부산')),
         );
-
-        expect(requestCount, 1);
         expect(AirSido.fromName('부산'), AirSido.busan);
         expect(AirSido.fromName('전국'), AirSido.nationwide);
         expect(AirSido.fromName('알수없음'), isNull);

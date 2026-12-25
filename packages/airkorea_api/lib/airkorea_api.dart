@@ -38,6 +38,7 @@ export 'src/index.dart'
         AirPollutionService,
         AirQualityGrade,
         AirSido,
+        AirSidoCode,
         NearbyStationItem,
         NearbyStationRequest,
         NearbyStationRequestQuery,

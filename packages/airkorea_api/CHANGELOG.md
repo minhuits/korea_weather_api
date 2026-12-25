@@ -1,6 +1,6 @@
-## 1.1.0
+## 2.0.0
 
-* **FEAT**: Added official `AirSido` enum (17 provinces/cities + `nationwide`) with `.queryValue` and `fromName()`, supported alongside raw `sidoName` in `AirPollutionService.findBySido` via a private bridge.
+* **BREAKING / FEAT**: Replaced raw `String sidoName` parameter in `AirPollutionService.findBySido` with compile-time safe `sealed class` + `enum implements` union (`AirSidoCode` / `AirSido`). Pass `AirSido.seoul` directly or wrap custom names with `AirSidoCode.query('...')`.
 * **FEAT**: Re-exported `DataPortalTaskExecution.runOrThrow()` from `korea_data_core` (`^1.1.0`).
 * **FIX**: Replaced `zard` with WASM-compatible `luthor` to achieve full Flutter Web and Dart WASM compatibility.
 * **CHORE**: Updated `pubspec.yaml` description to pure English ASCII and added opt-in live API smoke tests (`test/live_smoke_test.dart`).

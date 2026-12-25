@@ -7,16 +7,11 @@ import 'package:airkorea_api/src/index.dart'
         AirMeasurementItem,
         AirPollutantCode,
         AirPollutionQuery,
-        AirSido,
+        AirSidoCode,
         SidoRealtimeRequestQuery,
         StationRealtimeRequestQuery;
 import 'package:korea_data_core/korea_data_core.dart'
-    show
-        DataPortalClient,
-        DataPortalException,
-        DataPortalGateway,
-        DataPortalResponseTask,
-        DataType;
+    show DataPortalClient, DataPortalGateway, DataPortalResponseTask, DataType;
 
 /// Thin endpoint facade for AirKorea 대기오염정보 조회서비스 (`ArpltnInforInqireSvc`).
 ///
@@ -66,13 +61,11 @@ final class AirPollutionService {
     );
   }
 
-  /// Finds 시도별 실시간 측정정보 조회 (`getCtprvnRltmMesureDnsty`) by [sido] or raw [sidoName].
+  /// Finds 시도별 실시간 측정정보 조회 (`getCtprvnRltmMesureDnsty`) by [sido].
   ///
-  /// Example: `sido: AirSido.seoul` or `sidoName: '서울'`.
-  /// Returns `Left(DataPortalException.validation)` if both or neither are provided.
+  /// Accepts `AirSido` enum values or [AirSidoCode.query].
   DataPortalResponseTask<AirMeasurementItem> findBySido({
-    AirSido? sido,
-    String? sidoName,
+    required AirSidoCode sido,
     String version = AirKoreaApiConfig.sidoRealtimeVersion,
     int pageNo = 1,
     int numOfRows = 100,
@@ -84,7 +77,7 @@ final class AirPollutionService {
       dataType: type,
       buildQuery: () => _query
           .buildSidoRealtime(
-            sidoName: _resolveSidoName(sido: sido, sidoName: sidoName),
+            sidoName: sido.queryValue,
             returnType: type,
             version: version,
             pageNo: pageNo,
@@ -93,21 +86,6 @@ final class AirPollutionService {
           .toQuery(),
       fromMap: AirMeasurementItem.fromMap,
     );
-  }
-
-  String _resolveSidoName({required AirSido? sido, required String? sidoName}) {
-    if (sido != null && sidoName != null) {
-      throw DataPortalException.validation(
-        'Specify either sido or sidoName, not both.',
-      );
-    }
-    final resolved = sido?.queryValue ?? sidoName;
-    if (resolved == null) {
-      throw DataPortalException.validation(
-        'Either sido or sidoName is required.',
-      );
-    }
-    return resolved;
   }
 
   /// Finds all 대기질 예보통보 조회 (`getMinuDustFrcstDspth`) notifications.

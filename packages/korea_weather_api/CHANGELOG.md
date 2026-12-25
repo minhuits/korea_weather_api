@@ -1,6 +1,6 @@
-## 2.1.0
+## 3.0.0
 
-* **FEAT**: Added official KMA mid-term region enums (`MidTermStation`, `MidTermLandRegion`, `MidTermTemperatureRegion`, `MidTermSeaRegion`) with `.code`, `.label`, and `fromCode()`, supported alongside raw `String` codes in `MidTermForecastService` via a private bridge.
+* **BREAKING / FEAT**: Replaced raw `String` `stationId` / `regionId` parameters in `MidTermForecastService` with compile-time safe `sealed class` + `enum implements` unions (`MidTermStationCode` / `MidTermStation`, `MidTermLandCode` / `MidTermLandRegion`, `MidTermTemperatureCode` / `MidTermTemperatureRegion`, `MidTermSeaCode` / `MidTermSeaRegion`). Pass enum values directly or wrap custom codes with `.query('...')`.
 * **FEAT**: Added convenient `DateTime? dateTime` parameter across all `ShortTermForecastService` and `MidTermForecastService` methods (auto-resolving to `WeatherBaseTime.auto(dateTime)` while keeping `WeatherBaseTime? baseTime` for explicit control).
 * **FEAT**: Re-exported `DataPortalTaskExecution.runOrThrow()` from `korea_data_core` (`^1.1.0`).
 * **FIX**: Replaced `zard` with WASM-compatible `luthor` to achieve full Flutter Web and Dart WASM compatibility.

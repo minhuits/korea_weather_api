@@ -66,7 +66,7 @@ lib/src/shared/      (Generic utilities, base requests, config, hooks, exception
 - **Naming** (1. Effective Dart → 2. Apple Swift → Clean Code):
   - Never use Dart keywords as method names (no `get`).
   - JPA verb convention: `findAll*` (collections), `findBy*` / `find<Target>By*` (keyed lookups), `find<Target>` (local lookup), `fetch` (gateway), `request` (client), `from*`/`to*` (conversions), `parse`/`parseOrThrow`/`tryParse` (no return types in names).
-  - Dual enum/raw inputs use a single method + private bridge inside `buildQuery` (returning `Left(DataPortalException.validation)` on conflicts).
+  - For enum + custom raw code inputs, prefer `sealed class` + `enum implements` with a `.query(String)` factory for compile-time safety.
 - **Doc comments (`///`)**: Public APIs only (never on `_` members), third-person verbs, end with a period, no generic type arguments inside `[...]` links.
 - **Secret hygiene**: Never expose `serviceKey` in getters, logs, URIs, `toString()`, or exceptions — always redact via `redactingServiceKey()`.
 

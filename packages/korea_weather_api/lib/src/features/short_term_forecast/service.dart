@@ -1,7 +1,6 @@
 import 'package:korea_data_core/korea_data_core.dart'
     show
         DataPortalClient,
-        DataPortalException,
         DataPortalGateway,
         DataPortalResponseTask,
         DataType,
@@ -17,7 +16,8 @@ import 'package:korea_weather_api/src/index.dart'
         ShortTermQuery,
         UltraShortForecastItem,
         UltraShortNowcastItem,
-        WeatherBaseTime;
+        WeatherBaseTime,
+        WeatherBaseTimeResolution;
 
 /// Thin endpoint facade for KMA 단기예보 조회서비스 (`VilageFcstInfoService_2.0`).
 ///
@@ -57,7 +57,7 @@ final class ShortTermForecastService {
       buildQuery: () => _query
           .buildNowcast(
             location: location,
-            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
+            baseTime: baseTime.resolveWith(dateTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -86,7 +86,7 @@ final class ShortTermForecastService {
       buildQuery: () => _query
           .buildUltraForecast(
             location: location,
-            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
+            baseTime: baseTime.resolveWith(dateTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -115,7 +115,7 @@ final class ShortTermForecastService {
       buildQuery: () => _query
           .buildForecast(
             location: location,
-            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
+            baseTime: baseTime.resolveWith(dateTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -144,7 +144,7 @@ final class ShortTermForecastService {
       buildQuery: () => _query
           .buildVersion(
             fileType: fileType,
-            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
+            baseTime: baseTime.resolveWith(dateTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -152,18 +152,5 @@ final class ShortTermForecastService {
           .toQuery(),
       fromMap: ForecastVersionItem.fromMap,
     );
-  }
-
-  WeatherBaseTime? _resolveBaseTime({
-    required DateTime? dateTime,
-    required WeatherBaseTime? baseTime,
-  }) {
-    if (dateTime != null && baseTime != null) {
-      throw DataPortalException.validation(
-        'Specify either dateTime or baseTime, not both.',
-      );
-    }
-    if (dateTime != null) return WeatherBaseTime.auto(dateTime);
-    return baseTime;
   }
 }

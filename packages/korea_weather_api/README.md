@@ -8,7 +8,7 @@ Flutter(iOS, Android, Web, macOS, Windows, Linux)와 Dart 서버/CLI 모든 플�
 - **Pure Dart 3 패키지**: `flutter` SDK 및 `WeatherHttpOverrides`(전역 SSL 우회) 제거
 - **서비스 네임스페이스 API (JPA `findAll` / `findBy` / `find` 규칙)**:
   - `client.shortTerm.*`: `findNowcastByLocation`, `findUltraForecastByLocation`, `findForecastByLocation`, `findVersionByFileType`
-  - `client.midTerm.*`: `findOutlookByStation`, `findLandByRegion`, `findTemperatureByRegion`, `findSeaByRegion` + 구역코드 Enum 4종(`MidTermStation`, `MidTermLandRegion`, `MidTermTemperatureRegion`, `MidTermSeaRegion`) 양방향 변환(`.code` / `fromCode`) 제공
+  - `client.midTerm.*`: `findOutlookByStation`, `findLandByRegion`, `findTemperatureByRegion`, `findSeaByRegion` — `sealed class` + `enum implements` 유니온(`MidTermStation`, `MidTermLandRegion`, `MidTermTemperatureRegion`, `MidTermSeaRegion` 및 `.query(...)`)으로 컴파일 타임 타입 안전성 보장
 - **`fpdart` + `error_guard` 기반 에러 처리**: `DataPortalResponseTask<T>` (`TaskEither<DataPortalException, DataPortalResponse<T>>`) 반환 + 일반 `async`/`await` 팀을 위한 `.runOrThrow()` 확장 메서드 제공
 - **JSON + XML 통합 파싱**: `DataType.json` / `DataType.xml` 선택 지원, 게이트웨이 XML 에러 자동 폴백
 - **정확한 발표시각 보정**: 현재 시각뿐만 아니라 과거 날짜(어제 날씨 등)도 기상청 발표 시각에 맞춰 자동 계산 + `WeatherBaseTime.exact(DateTime)` 수동 지정 지원
@@ -22,7 +22,7 @@ Flutter(iOS, Android, Web, macOS, Windows, Linux)와 Dart 서버/CLI 모든 플�
 
 ```yaml
 dependencies:
-  korea_weather_api: ^2.0.0
+  korea_weather_api: ^3.0.0
 ```
 
 ## AI 에이전트 스킬 설치 (권장)
@@ -124,10 +124,10 @@ nowcastResult.match(
 );
 ```
 
-### 3. 중기예보 조회 (Enum & 원본 코드 `String` 단일 메서드 지원)
+### 3. 중기예보 조회 (Enum & `.query()` 유니온 지원)
 
 ```dart
-// 1) Enum 파라미터로 바로 조회 (추천 — 오타 방지 & 자동완성)
+// 1) Enum으로 바로 조회 (추천 — 오타 방지 & 자동완성)
 final outlook = await client.midTerm
     .findOutlookByStation(station: MidTermStation.nationwide)
     .runOrThrow(); // fpdart 대신 일반 async/await + try/catch 사용 가능
@@ -161,9 +161,11 @@ final version = await client.shortTerm
     .runOrThrow();
 print('단기예보 버전: ${version.items.firstOrNull?.version}');
 
-// 2) Enum에 없는 세부 시군구 코드는 동일 메서드의 regionId(String)로 직접 조회
+// 2) Enum에 없는 세부 시군구 코드는 .query()로 직접 조회
 final customCityTemp = await client.midTerm
-    .findTemperatureByRegion(regionId: '11B20702')
+    .findTemperatureByRegion(
+      region: const MidTermTemperatureCode.query('11B20702'),
+    )
     .run();
 ```
 

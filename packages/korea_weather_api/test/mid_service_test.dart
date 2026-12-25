@@ -58,7 +58,7 @@ void main() {
 
         final result = await client.midTerm
             .findOutlookByStation(
-              stationId: '108',
+              station: MidTermStation.nationwide,
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -124,7 +124,7 @@ void main() {
 
         final result = await client.midTerm
             .findLandByRegion(
-              regionId: '11B00000',
+              region: MidTermLandRegion.seoulIncheonGyeonggi,
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 18, 0)),
             )
             .run();
@@ -185,7 +185,7 @@ void main() {
 
         final result = await client.midTerm
             .findTemperatureByRegion(
-              regionId: '11B10101',
+              region: MidTermTemperatureRegion.seoul,
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -246,7 +246,7 @@ void main() {
 
         final result = await client.midTerm
             .findSeaByRegion(
-              regionId: '12A20000',
+              region: MidTermSeaRegion.westSeaCentral,
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -271,7 +271,7 @@ void main() {
         );
 
         final blankStn = await client.midTerm
-            .findOutlookByStation(stationId: '  ')
+            .findOutlookByStation(station: const MidTermStationCode.query('  '))
             .run();
         blankStn.match(
           (err) => expect(err.type, DataPortalErrorType.validation),
@@ -279,7 +279,9 @@ void main() {
         );
 
         final blankReg = await client.midTerm
-            .findTemperatureByRegion(regionId: '')
+            .findTemperatureByRegion(
+              region: const MidTermTemperatureCode.query(''),
+            )
             .run();
         blankReg.match(
           (err) => expect(err.type, DataPortalErrorType.validation),
@@ -289,7 +291,7 @@ void main() {
     );
 
     test(
-      'supports both enum and raw String parameters via private bridge and validates conflicts',
+      'supports enum and .query() sealed union codes and resolves dateTime',
       () async {
         var requestCount = 0;
         final fakeHttp = _FakeHttpClient((_) async {
@@ -319,13 +321,13 @@ void main() {
         );
         final baseTime = WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0));
 
-        // Defaults to nationwide ('108') when both omitted
+        // Defaults to nationwide ('108') when station omitted
         await client.midTerm
             .findOutlookByStation(baseTime: baseTime)
             .runOrThrow();
         expect(fakeHttp.lastUri?.queryParameters['stnId'], '108');
 
-        // Typed enum parameters directly
+        // Enum values directly
         await client.midTerm
             .findOutlookByStation(
               station: MidTermStation.seoulIncheonGyeonggi,
@@ -342,13 +344,14 @@ void main() {
             .runOrThrow();
         expect(fakeHttp.lastUri?.queryParameters['regId'], '11H20000');
 
+        // Custom raw code via .query()
         await client.midTerm
             .findTemperatureByRegion(
-              region: MidTermTemperatureRegion.seoul,
+              region: const MidTermTemperatureCode.query('11B20702'),
               baseTime: baseTime,
             )
             .runOrThrow();
-        expect(fakeHttp.lastUri?.queryParameters['regId'], '11B10101');
+        expect(fakeHttp.lastUri?.queryParameters['regId'], '11B20702');
 
         await client.midTerm
             .findSeaByRegion(
@@ -359,35 +362,6 @@ void main() {
         expect(fakeHttp.lastUri?.queryParameters['regId'], '12C20000');
 
         final countBeforeErrors = requestCount;
-
-        // Both provided -> Left(validation) without HTTP call
-        final bothProvided = await client.midTerm
-            .findLandByRegion(
-              region: MidTermLandRegion.jeju,
-              regionId: '11B00000',
-            )
-            .run();
-        bothProvided.match(
-          (err) => expect(err.type, DataPortalErrorType.validation),
-          (_) => fail('Expected Left when both region and regionId provided'),
-        );
-
-        // Neither provided -> Left(validation) without HTTP call
-        final neitherProvided = await client.midTerm.findLandByRegion().run();
-        neitherProvided.match(
-          (err) => expect(err.type, DataPortalErrorType.validation),
-          (_) =>
-              fail('Expected Left when neither region nor regionId provided'),
-        );
-
-        // Explicit empty stationId must not silently fall back to '108'
-        final emptyStation = await client.midTerm
-            .findOutlookByStation(stationId: '')
-            .run();
-        emptyStation.match(
-          (err) => expect(err.type, DataPortalErrorType.validation),
-          (_) => fail('Expected Left on explicit empty stationId'),
-        );
 
         // Both dateTime and baseTime -> Left(validation) without HTTP call
         final timeConflict = await client.midTerm
@@ -409,6 +383,10 @@ void main() {
             .runOrThrow();
         expect(fakeHttp.lastUri?.queryParameters['tmFc'], '202612240600');
 
+        expect(
+          const MidTermTemperatureCode.query('11B20702'),
+          equals(const MidTermTemperatureCode.query('11B20702')),
+        );
         expect(MidTermStation.fromCode('108'), MidTermStation.nationwide);
         expect(MidTermStation.fromCode('999'), isNull);
         expect(
