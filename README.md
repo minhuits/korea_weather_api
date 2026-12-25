@@ -32,6 +32,9 @@ dart analyze
 (cd packages/korea_weather_api && dart test)
 (cd packages/airkorea_api && dart test)
 
+# Collect LCOV coverage across all packages (outputs coverage/lcov.info)
+./scripts/coverage.sh
+
 # Optional: run live API smoke tests with a real data.go.kr key
 DATA_GO_KR_SERVICE_KEY="YOUR_KEY" dart test packages/korea_weather_api/test/live_smoke_test.dart
 DATA_GO_KR_SERVICE_KEY="YOUR_KEY" dart test packages/airkorea_api/test/live_smoke_test.dart

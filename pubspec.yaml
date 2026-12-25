@@ -8,3 +8,6 @@ workspace:
   - packages/korea_data_core
   - packages/korea_weather_api
   - packages/airkorea_api
+
+dev_dependencies:
+  coverage: ^1.15.0

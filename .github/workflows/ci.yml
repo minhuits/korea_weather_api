@@ -61,6 +61,22 @@ jobs:
         working-directory: packages/airkorea_api
         run: dart test
 
+      - name: Collect LCOV coverage
+        if: matrix.sdk == 'stable'
+        run: |
+          ./scripts/coverage.sh
+          {
+            echo "## Test Coverage (LCOV)"
+            cat coverage/summary.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload LCOV coverage artifact
+        if: matrix.sdk == 'stable'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lcov-coverage
+          path: coverage/lcov.info
+
       - name: Validate pub publish dry-run (korea_data_core)
         if: matrix.sdk == 'stable'
         working-directory: packages/korea_data_core
