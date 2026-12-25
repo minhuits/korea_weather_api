@@ -159,5 +159,55 @@ void main() {
         throwsA(isA<StateError>()),
       );
     });
+
+    test('runOrThrow returns response on Right', () async {
+      final client = _StubHttpClient(
+        (_, _) async => DataPortalRawResponse.make(
+          statusCode: 200,
+          body:
+              '{"response":{"header":{"resultCode":"00","resultMsg":"NORMAL_SERVICE"},'
+              '"body":{"dataType":"JSON","items":{"item":[{"name":"busan"}]},'
+              '"pageNo":1,"numOfRows":10,"totalCount":1}}}',
+        ),
+      );
+      final gateway = DataPortalGateway(client: client);
+
+      final response = await gateway
+          .fetch<String>(
+            path: '/test/endpoint',
+            dataType: DataType.json,
+            buildQuery: () => const {'pageNo': '1'},
+            fromMap: (map) => map['name'] as String,
+          )
+          .runOrThrow();
+
+      expect(response.items, equals(['busan']));
+    });
+
+    test('runOrThrow throws DataPortalException on Left', () async {
+      final client = _StubHttpClient(
+        (_, _) async =>
+            DataPortalRawResponse.make(statusCode: 500, body: 'Server Error'),
+      );
+      final gateway = DataPortalGateway(client: client);
+
+      await expectLater(
+        () => gateway
+            .fetch<Map<String, dynamic>>(
+              path: '/test/endpoint',
+              dataType: DataType.json,
+              buildQuery: () => const {},
+              fromMap: (map) => map,
+            )
+            .runOrThrow(),
+        throwsA(
+          isA<DataPortalException>().having(
+            (e) => e.type,
+            'type',
+            DataPortalErrorType.http,
+          ),
+        ),
+      );
+    });
   });
 }

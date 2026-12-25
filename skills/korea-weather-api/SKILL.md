@@ -26,6 +26,7 @@ corresponding reference files:
 | Shared core (HTTP, XML/JSON, errors, grid, datetime) | `korea_data_core: ^1.0.0` | [Core Guide](./references/korea_data_core.md) |
 | KMA Short-term & Mid-term Weather Forecasts | `korea_weather_api: ^2.0.0` | [Weather Guide](./references/korea_weather_api.md) |
 | AirKorea Air Quality & Monitoring Stations | `airkorea_api: ^1.0.0` | [AirKorea Guide](./references/airkorea_api.md) |
+| Environment Key Management (`flutter_dotenv`) & `Dio` Caching | All packages | [Env & Caching Guide](./references/env_guide.md) |
 
 `korea_weather_api` and `airkorea_api` re-export the core types
 (`DataPortalClient`, `DioDataPortalClient`, `DataPortalException`,
@@ -38,7 +39,8 @@ import `korea_data_core` directly.
 ### Functional Error Handling (`DataPortalResponseTask<T>`)
 Every service endpoint returns a lazy `DataPortalResponseTask<T>`
 (`TaskEither<DataPortalException, DataPortalResponse<T>>`). Execute with
-`.run()` and exhaustively handle `Left` and `Right` via `.match(...)`:
+`.run()` and exhaustively handle `Left` and `Right` via `.match(...)` (or call
+`.runOrThrow()` for imperative `async`/`await` + `try/catch`):
 
 ```dart
 final result = await client.shortTerm.findForecastByLocation(location: seoul).run();

@@ -19,16 +19,18 @@ Future<void> main() async {
   );
 
   try {
-    final seoul = KoreaLocation.fromLatLng(
-      latitude: 37.5635694,
-      longitude: 126.9800083,
-    );
-
-    final result = await client.shortTerm
-        .findForecastByLocation(location: seoul, numOfRows: 60)
+    // 1) 단기예보: KoreaLocation.seoul + dateTime 자동 보정 + groupedByForecastTime
+    final forecastResult = await client.shortTerm
+        .findForecastByLocation(
+          location: KoreaLocation.seoul,
+          dateTime: DateTime.now(),
+          numOfRows: 60,
+        )
         .run();
 
-    result.match((err) => stderr.writeln('Failed: $err'), (response) {
+    forecastResult.match((err) => stderr.writeln('Short-term failed: $err'), (
+      response,
+    ) {
       stdout.writeln(
         'Fetched ${response.items.length} items '
         '(totalCount: ${response.pagination.totalCount})',
@@ -37,18 +39,42 @@ Future<void> main() async {
         stdout.writeln(
           '${group.forecastDate} ${group.forecastTime} -> '
           '${group.temperature}°C, ${group.skyStatus?.label}, '
-          '${group.precipitationText}',
+          '${group.precipitationType?.label}, ${group.precipitationText}',
         );
       }
     });
+
+    // 2) 예보버전: ForecastFileType Enum + runOrThrow()
+    final version = await client.shortTerm
+        .findVersionByFileType(fileType: ForecastFileType.shrt)
+        .runOrThrow();
+    stdout.writeln('Version: ${version.items.firstOrNull?.version}');
+
+    // 3) 중기예보: MidTermStation / MidTermLandRegion / MidTermTemperatureRegion
     final outlook = await client.midTerm
-        .findOutlookByStation(stationId: '108')
-        .run();
-    outlook.match((err) => stderr.writeln('Mid-term failed: $err'), (response) {
-      if (response.items.isNotEmpty) {
-        stdout.writeln('\n[중기전망]\n${response.items.first.summary}');
-      }
-    });
+        .findOutlookByStation(station: MidTermStation.nationwide)
+        .runOrThrow();
+    stdout.writeln('\n[중기전망]\n${outlook.items.firstOrNull?.summary}');
+
+    final land = await client.midTerm
+        .findLandByRegion(region: MidTermLandRegion.seoulIncheonGyeonggi)
+        .runOrThrow();
+    final firstLandDay = land.items.firstOrNull?.toDailyForecasts().firstOrNull;
+    stdout.writeln(
+      '[중기육상 +${firstLandDay?.dayOffset}일] '
+      '${firstLandDay?.weatherAm ?? firstLandDay?.weather}',
+    );
+
+    final temp = await client.midTerm
+        .findTemperatureByRegion(region: MidTermTemperatureRegion.seoul)
+        .runOrThrow();
+    final firstTempDay = temp.items.firstOrNull?.toDailyForecasts().firstOrNull;
+    stdout.writeln(
+      '[중기기온 +${firstTempDay?.dayOffset}일] '
+      '${firstTempDay?.minTemperature}°C ~ ${firstTempDay?.maxTemperature}°C',
+    );
+  } on DataPortalException catch (e) {
+    stderr.writeln('API failed (${e.type.name}): ${e.message}');
   } finally {
     client.close();
   }

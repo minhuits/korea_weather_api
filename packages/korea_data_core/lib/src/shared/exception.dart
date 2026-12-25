@@ -7,6 +7,15 @@ typedef DataPortalTask<R> = CustomGuardTaskEither<DataPortalException, R>;
 /// Convenient `Either` ([CustomGuardEither]) alias for synchronous public data portal operations.
 typedef DataPortalEither<R> = CustomGuardEither<DataPortalException, R>;
 
+/// Imperative `async`/`await` execution helpers for [DataPortalTask].
+extension DataPortalTaskExecution<R> on DataPortalTask<R> {
+  /// Executes this task and returns the right value, throwing [DataPortalException] on failure.
+  Future<R> runOrThrow() async {
+    final result = await run();
+    return result.fold((exception) => throw exception, (value) => value);
+  }
+}
+
 /// High-level category for [DataPortalException].
 enum DataPortalErrorType {
   /// Network connectivity, DNS, socket, or timeout failure.

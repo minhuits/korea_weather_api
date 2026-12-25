@@ -1,7 +1,11 @@
-## 2.0.2
+## 2.1.0
 
+* **FEAT**: Added official KMA mid-term region enums (`MidTermStation`, `MidTermLandRegion`, `MidTermTemperatureRegion`, `MidTermSeaRegion`) with `.code`, `.label`, and `fromCode()`, supported alongside raw `String` codes in `MidTermForecastService` via a private bridge.
+* **FEAT**: Added convenient `DateTime? dateTime` parameter across all `ShortTermForecastService` and `MidTermForecastService` methods (auto-resolving to `WeatherBaseTime.auto(dateTime)` while keeping `WeatherBaseTime? baseTime` for explicit control).
+* **FEAT**: Re-exported `DataPortalTaskExecution.runOrThrow()` from `korea_data_core` (`^1.1.0`).
 * **FIX**: Replaced `zard` with WASM-compatible `luthor` to achieve full Flutter Web and Dart WASM compatibility.
-* **CHORE**: Expanded `equatable` constraint to `>=2.0.7 <4.0.0` and updated `pubspec.yaml` description to pure English ASCII.
+* **CHORE**: Expanded `equatable` constraint to `>=2.0.7 <4.0.0`, updated `pubspec.yaml` description to pure English ASCII, and added opt-in live API smoke tests (`test/live_smoke_test.dart`).
+* **DOCS**: Added `.env` / GitHub Actions key management guidance, AI Agent Skill installation instructions, and updated README & `example/` to showcase all enums and domain helpers.
 
 ## 2.0.1
 

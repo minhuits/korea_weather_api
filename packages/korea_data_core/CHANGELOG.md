@@ -1,7 +1,9 @@
-## 1.0.2
+## 1.1.0
 
+* **FEAT**: Added `DataPortalTaskExecution.runOrThrow()` extension on `DataPortalTask<R>` / `DataPortalResponseTask<T>` for imperative `async`/`await` + `try/catch` callers.
 * **FIX**: Replaced `zard` (which transitively imported `dart:io`) with WASM-compatible `luthor` to achieve full Flutter Web and Dart WASM compatibility.
 * **CHORE**: Expanded `equatable` constraint to `>=2.0.7 <4.0.0` (supports `equatable` 3.0.0) and shortened `pubspec.yaml` description to pure ASCII within 60–180 characters.
+* **DOCS**: Updated README and examples to showcase `KoreaLocation.seoul`, `PaginationQuery.validate`, `DataPortalErrorType`, and the companion AI Agent Skill.
 
 ## 1.0.1
 

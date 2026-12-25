@@ -11,6 +11,9 @@ parsing utilities.
   Redacts `serviceKey` / `ServiceKey` in logs via `UriRedaction.redactingServiceKey()`.
 - **`DataPortalGateway`**: Composes URI building → request → HTTP 2xx check →
   `ResponseEnvelope.parse` using `FpErrorGuard` (`error_guard_fpdart`).
+- **`DataPortalTaskExecution.runOrThrow()`**: Optional imperative helper on any
+  `DataPortalTask<R>` / `DataPortalResponseTask<T>` that resolves to `Future<R>`
+  and throws `DataPortalException` on `Left`.
 
 ```dart
 final gateway = DataPortalGateway(

@@ -1,6 +1,7 @@
 import 'package:korea_data_core/korea_data_core.dart'
     show
         DataPortalClient,
+        DataPortalException,
         DataPortalGateway,
         DataPortalResponseTask,
         DataType,
@@ -38,8 +39,12 @@ final class ShortTermForecastService {
   final DataType defaultDataType;
 
   /// Finds 초단기실황조회 (`getUltraSrtNcst`) by [location].
+  ///
+  /// Pass [dateTime] for automatic KMA release-time resolution, or [baseTime]
+  /// for explicit control (e.g. [WeatherBaseTime.exact]).
   DataPortalResponseTask<UltraShortNowcastItem> findNowcastByLocation({
     KoreaLocation location = KoreaLocation.seoul,
+    DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 100,
@@ -52,7 +57,7 @@ final class ShortTermForecastService {
       buildQuery: () => _query
           .buildNowcast(
             location: location,
-            baseTime: baseTime,
+            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -63,8 +68,12 @@ final class ShortTermForecastService {
   }
 
   /// Finds 초단기예보조회 (`getUltraSrtFcst`) by [location].
+  ///
+  /// Pass [dateTime] for automatic KMA release-time resolution, or [baseTime]
+  /// for explicit control (e.g. [WeatherBaseTime.exact]).
   DataPortalResponseTask<UltraShortForecastItem> findUltraForecastByLocation({
     KoreaLocation location = KoreaLocation.seoul,
+    DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 100,
@@ -77,7 +86,7 @@ final class ShortTermForecastService {
       buildQuery: () => _query
           .buildUltraForecast(
             location: location,
-            baseTime: baseTime,
+            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -88,8 +97,12 @@ final class ShortTermForecastService {
   }
 
   /// Finds 단기예보조회 (`getVilageFcst`) by [location].
+  ///
+  /// Pass [dateTime] for automatic KMA release-time resolution, or [baseTime]
+  /// for explicit control (e.g. [WeatherBaseTime.exact]).
   DataPortalResponseTask<ShortTermForecastItem> findForecastByLocation({
     KoreaLocation location = KoreaLocation.seoul,
+    DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 1000,
@@ -102,7 +115,7 @@ final class ShortTermForecastService {
       buildQuery: () => _query
           .buildForecast(
             location: location,
-            baseTime: baseTime,
+            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -113,8 +126,12 @@ final class ShortTermForecastService {
   }
 
   /// Finds 예보버전조회 (`getFcstVersion`) by [fileType].
+  ///
+  /// Pass [dateTime] for automatic KMA release-time resolution, or [baseTime]
+  /// for explicit control (e.g. [WeatherBaseTime.exact]).
   DataPortalResponseTask<ForecastVersionItem> findVersionByFileType({
     ForecastFileType fileType = ForecastFileType.odam,
+    DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
@@ -127,7 +144,7 @@ final class ShortTermForecastService {
       buildQuery: () => _query
           .buildVersion(
             fileType: fileType,
-            baseTime: baseTime,
+            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -135,5 +152,18 @@ final class ShortTermForecastService {
           .toQuery(),
       fromMap: ForecastVersionItem.fromMap,
     );
+  }
+
+  WeatherBaseTime? _resolveBaseTime({
+    required DateTime? dateTime,
+    required WeatherBaseTime? baseTime,
+  }) {
+    if (dateTime != null && baseTime != null) {
+      throw DataPortalException.validation(
+        'Specify either dateTime or baseTime, not both.',
+      );
+    }
+    if (dateTime != null) return WeatherBaseTime.auto(dateTime);
+    return baseTime;
   }
 }

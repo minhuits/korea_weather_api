@@ -239,5 +239,54 @@ void main() {
         );
       },
     );
+
+    test(
+      'resolves dateTime via auto bridge and rejects both dateTime and baseTime',
+      () async {
+        var requestCount = 0;
+        final fakeHttp = _FakeHttpClient((_) async {
+          requestCount++;
+          return DataPortalRawResponse.make(
+            statusCode: 200,
+            body: '''
+            {
+              "response": {
+                "header": {"resultCode": "00", "resultMsg": "NORMAL_SERVICE"},
+                "body": {
+                  "dataType": "JSON",
+                  "items": {"item": []},
+                  "pageNo": 1,
+                  "numOfRows": 10,
+                  "totalCount": 0
+                }
+              }
+            }
+            ''',
+          );
+        });
+        final client = KoreaWeatherClient(
+          serviceKey: 'test-key',
+          client: fakeHttp,
+        );
+
+        await client.shortTerm
+            .findForecastByLocation(dateTime: DateTime(2026, 12, 24, 6, 30))
+            .runOrThrow();
+        expect(fakeHttp.lastUri?.queryParameters['base_date'], '20261224');
+        expect(fakeHttp.lastUri?.queryParameters['base_time'], '0500');
+
+        final conflict = await client.shortTerm
+            .findForecastByLocation(
+              dateTime: DateTime(2026, 12, 24, 6, 30),
+              baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 5, 0)),
+            )
+            .run();
+        conflict.match(
+          (err) => expect(err.type, DataPortalErrorType.validation),
+          (_) => fail('Expected Left when both dateTime and baseTime provided'),
+        );
+        expect(requestCount, 1);
+      },
+    );
   });
 }

@@ -16,6 +16,7 @@ export 'src/index.dart'
         DataPortalResponse,
         DataPortalResponseTask,
         DataPortalTask,
+        DataPortalTaskExecution,
         DataType,
         DioDataPortalClient,
         GeoCoordinate,

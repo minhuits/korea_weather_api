@@ -7,6 +7,7 @@ export 'model/mid_land_item.dart';
 export 'model/mid_outlook_item.dart';
 export 'model/mid_sea_item.dart';
 export 'model/mid_temperature_item.dart';
+export 'model/mid_term_region.dart';
 export 'model/precipitation_type.dart';
 export 'model/short_term_forecast_item.dart';
 export 'model/sky_status.dart';

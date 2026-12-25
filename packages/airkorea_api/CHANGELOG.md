@@ -1,7 +1,10 @@
-## 1.0.2
+## 1.1.0
 
+* **FEAT**: Added official `AirSido` enum (17 provinces/cities + `nationwide`) with `.queryValue` and `fromName()`, supported alongside raw `sidoName` in `AirPollutionService.findBySido` via a private bridge.
+* **FEAT**: Re-exported `DataPortalTaskExecution.runOrThrow()` from `korea_data_core` (`^1.1.0`).
 * **FIX**: Replaced `zard` with WASM-compatible `luthor` to achieve full Flutter Web and Dart WASM compatibility.
-* **CHORE**: Updated `pubspec.yaml` description to pure English ASCII for `pub.dev` validation.
+* **CHORE**: Updated `pubspec.yaml` description to pure English ASCII and added opt-in live API smoke tests (`test/live_smoke_test.dart`).
+* **DOCS**: Added `.env` / GitHub Actions key management guidance, AI Agent Skill installation instructions, and updated README & `example/` to showcase `AirSido`, `AirDataTerm`, `AirPollutantCode`, and `AirQualityGrade`.
 
 ## 1.0.1
 

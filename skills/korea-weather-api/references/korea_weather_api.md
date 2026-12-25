@@ -19,26 +19,46 @@ Create `KoreaWeatherClient` and access endpoints through `shortTerm` and `midTer
 ### Mid-term (`client.midTerm.*`)
 | Method | KMA Operation | Key Parameter | Return Item |
 | :--- | :--- | :--- | :--- |
-| `findOutlookByStation` | `getMidFcst` (중기전망) | `stationId` (default `'108'`) | `MidOutlookItem` |
-| `findLandByRegion` | `getMidLandFcst` (중기육상) | `regionId` (e.g. `'11B00000'`) | `MidLandItem` |
-| `findTemperatureByRegion` | `getMidTa` (중기기온) | `regionId` (e.g. `'11B10101'`) | `MidTemperatureItem` |
-| `findSeaByRegion` | `getMidSeaFcst` (중기해상) | `regionId` (e.g. `'12A20000'`) | `MidSeaItem` |
+| `findOutlookByStation` | `getMidFcst` (중기전망) | `station` (`MidTermStation`) or `stationId` (default `'108'`) | `MidOutlookItem` |
+| `findLandByRegion` | `getMidLandFcst` (중기육상) | `region` (`MidTermLandRegion`) or `regionId` (`'11B00000'`) | `MidLandItem` |
+| `findTemperatureByRegion` | `getMidTa` (중기기온) | `region` (`MidTermTemperatureRegion`) or `regionId` (`'11B10101'`) | `MidTemperatureItem` |
+| `findSeaByRegion` | `getMidSeaFcst` (중기해상) | `region` (`MidTermSeaRegion`) or `regionId` (`'12A20000'`) | `MidSeaItem` |
 
-## 2. Base Time Control (`WeatherBaseTime`)
+## 2. Base Time Control (`dateTime` / `WeatherBaseTime`)
 
-- `WeatherBaseTime.auto([DateTime? dateTime])`: Automatically snaps to the latest
-  valid KMA release slot (supports both current and historical dates).
-- `WeatherBaseTime.exact(DateTime dateTime)`: Uses the exact timestamp without
-  snapping.
+- `dateTime: DateTime(...)`: Convenient default — automatically resolves to
+  `WeatherBaseTime.auto(dateTime)` inside the service.
+- `baseTime: WeatherBaseTime.auto([DateTime? dateTime])`: Automatically snaps to
+  the latest valid KMA release slot (supports both current and historical dates).
+- `baseTime: WeatherBaseTime.exact(DateTime dateTime)`: Uses the exact timestamp
+  without snapping. *(Passing both `dateTime` and `baseTime` returns
+  `Left(DataPortalException.validation)`.)*
 
 ```dart
 final yesterday = DateTime.now().subtract(const Duration(days: 1));
-final result = await client.shortTerm
+final forecast = await client.shortTerm
     .findForecastByLocation(
       location: KoreaLocation.seoul,
-      baseTime: WeatherBaseTime.auto(yesterday),
+      dateTime: yesterday,
     )
-    .run();
+    .runOrThrow();
+
+// Typed enums for mid-term forecasts and version lookup
+final outlook = await client.midTerm
+    .findOutlookByStation(station: MidTermStation.nationwide)
+    .runOrThrow();
+final land = await client.midTerm
+    .findLandByRegion(region: MidTermLandRegion.seoulIncheonGyeonggi)
+    .runOrThrow();
+final temp = await client.midTerm
+    .findTemperatureByRegion(region: MidTermTemperatureRegion.seoul)
+    .runOrThrow();
+final sea = await client.midTerm
+    .findSeaByRegion(region: MidTermSeaRegion.westSeaCentral)
+    .runOrThrow();
+final version = await client.shortTerm
+    .findVersionByFileType(fileType: ForecastFileType.shrt)
+    .runOrThrow();
 ```
 
 ## 3. Domain Helpers & Projections

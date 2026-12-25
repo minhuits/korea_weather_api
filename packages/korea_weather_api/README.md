@@ -8,8 +8,8 @@ Flutter(iOS, Android, Web, macOS, Windows, Linux)와 Dart 서버/CLI 모든 플�
 - **Pure Dart 3 패키지**: `flutter` SDK 및 `WeatherHttpOverrides`(전역 SSL 우회) 제거
 - **서비스 네임스페이스 API (JPA `findAll` / `findBy` / `find` 규칙)**:
   - `client.shortTerm.*`: `findNowcastByLocation`, `findUltraForecastByLocation`, `findForecastByLocation`, `findVersionByFileType`
-  - `client.midTerm.*`: `findOutlookByStation`, `findLandByRegion`, `findTemperatureByRegion`, `findSeaByRegion`
-- **`fpdart` + `error_guard` 기반 에러 처리**: `DataPortalResponseTask<T>` (`TaskEither<DataPortalException, DataPortalResponse<T>>`) 반환, `DataPortalErrorType` / `DataPortalApiErrorCode` enum 패턴 매칭
+  - `client.midTerm.*`: `findOutlookByStation`, `findLandByRegion`, `findTemperatureByRegion`, `findSeaByRegion` + 구역코드 Enum 4종(`MidTermStation`, `MidTermLandRegion`, `MidTermTemperatureRegion`, `MidTermSeaRegion`) 양방향 변환(`.code` / `fromCode`) 제공
+- **`fpdart` + `error_guard` 기반 에러 처리**: `DataPortalResponseTask<T>` (`TaskEither<DataPortalException, DataPortalResponse<T>>`) 반환 + 일반 `async`/`await` 팀을 위한 `.runOrThrow()` 확장 메서드 제공
 - **JSON + XML 통합 파싱**: `DataType.json` / `DataType.xml` 선택 지원, 게이트웨이 XML 에러 자동 폴백
 - **정확한 발표시각 보정**: 현재 시각뿐만 아니라 과거 날짜(어제 날씨 등)도 기상청 발표 시각에 맞춰 자동 계산 + `WeatherBaseTime.exact(DateTime)` 수동 지정 지원
 - **위경도 & 격자 좌표 모두 지원**: `KoreaLocation.fromLatLng(...)` / `KoreaLocation.fromGrid(nx:, ny:)`
@@ -25,6 +25,14 @@ dependencies:
   korea_weather_api: ^2.0.0
 ```
 
+## AI 에이전트 스킬 설치 (권장)
+
+Antigravity, Claude Code, Codex, Cursor 등 AI 코딩 에이전트를 사용 중이라면 공식 스킬([`skills/korea-weather-api`](https://github.com/minhuits/korea_weather_api/tree/master/skills/korea-weather-api))을 설치해두는 것을 권장합니다. API 사용 패턴, `.env`/GitHub Actions 키 설정, `Dio` 캐싱 예제를 에이전트가 바로 참조합니다.
+
+```bash
+npx skills add minhuits/korea_weather_api --skill korea-weather-api
+```
+
 ## 공공데이터포털 API 인증키 발급 방법
 
 1. [공공데이터포털(data.go.kr)](https://www.data.go.kr)에 회원가입 및 로그인합니다.
@@ -34,6 +42,11 @@ dependencies:
 3. **마이페이지 → 데이터 활용 → Open API → 개발계정**에서 발급된 **일반 인증키(Encoding 또는 Decoding)**를 복사합니다.
 4. `KoreaWeatherClient(serviceKey: ...)`에 그대로 전달하면 Encoding/Decoding 키 모두 자동으로 정규화되어 이중 인코딩 오류 없이 동작합니다.
    - *(참고: 활용신청 직후에는 게이트웨이 키 동기화까지 최대 1~2시간 소요될 수 있으며, 그 사이 `SERVICE_KEY_IS_NOT_REGISTERED_ERROR(30)`가 반환될 수 있습니다.)*
+
+### API 키 관리 (`.env` / GitHub Actions)
+
+- **로컬 개발 (`.env`)**: 인증키를 소스코드에 하드코딩하지 않도록 프로젝트 루트의 `.env` 파일(`.gitignore` 등록 필수)에 키를 보관하고, Flutter 앱에서는 [`flutter_dotenv`](https://pub.dev/packages/flutter_dotenv)로 로드해 주입하는 것을 권장합니다.
+- **CI/CD (GitHub Actions)**: 저장소의 **Settings → Secrets and variables → Actions**에 인증키를 Secret으로 등록한 뒤 워크플로우 실행 시 환경변수나 `.env`로 주입해 저장소 노출 없이 빌드·테스트할 수 있습니다.
 
 ---
 
@@ -51,19 +64,15 @@ Future<void> main() async {
   );
 
   try {
-    final seoul = KoreaLocation.fromLatLng(
-      latitude: 37.5635694,
-      longitude: 126.9800083,
-    );
+    // 기본 제공 상수(KoreaLocation.seoul) 또는 fromLatLng / fromGrid 사용 가능
+    const seoul = KoreaLocation.seoul;
 
     final result = await client.shortTerm
         .findForecastByLocation(
           location: seoul,
           numOfRows: 60,
-          // 과거 날짜 조회도 자동으로 유효 발표시각 계산
-          baseTime: WeatherBaseTime.auto(
-            DateTime.now().subtract(const Duration(days: 1)),
-          ),
+          // DateTime만 넘기면 과거 날짜도 자동으로 유효 발표시각 계산
+          dateTime: DateTime.now().subtract(const Duration(days: 1)),
         )
         .run();
 
@@ -115,46 +124,73 @@ nowcastResult.match(
 );
 ```
 
-### 3. 중기예보 조회 (`client.midTerm.*` + `toDailyForecasts`)
+### 3. 중기예보 조회 (Enum & 원본 코드 `String` 단일 메서드 지원)
 
 ```dart
-// 중기전망조회 (전국: '108')
-final outlookResult = await client.midTerm
-    .findOutlookByStation(stationId: '108')
-    .run();
+// 1) Enum 파라미터로 바로 조회 (추천 — 오타 방지 & 자동완성)
+final outlook = await client.midTerm
+    .findOutlookByStation(station: MidTermStation.nationwide)
+    .runOrThrow(); // fpdart 대신 일반 async/await + try/catch 사용 가능
+print('기상전망: ${outlook.items.firstOrNull?.summary}');
 
-outlookResult.map(
-  (response) => print('기상전망: ${response.items.firstOrNull?.summary}'),
-);
+final land = await client.midTerm
+    .findLandByRegion(region: MidTermLandRegion.seoulIncheonGyeonggi)
+    .runOrThrow();
+for (final day in land.items.firstOrNull?.toDailyForecasts() ?? const []) {
+  print(
+    '+${day.dayOffset}일 | 오전: ${day.weatherAm ?? day.weather} '
+    '(${day.rainProbabilityAm ?? day.rainProbability}%)',
+  );
+}
 
-// 중기육상예보조회 (서울·인천·경기도: '11B00000')
-final landResult = await client.midTerm
-    .findLandByRegion(regionId: '11B00000')
-    .run();
+final temp = await client.midTerm
+    .findTemperatureByRegion(region: MidTermTemperatureRegion.seoul)
+    .runOrThrow();
+final firstTemp = temp.items.firstOrNull?.toDailyForecasts().firstOrNull;
+print('서울 +${firstTemp?.dayOffset}일: ${firstTemp?.minTemperature}°C ~ ${firstTemp?.maxTemperature}°C');
 
-landResult.map((response) {
-  final days = response.items.firstOrNull?.toDailyForecasts() ?? const [];
-  for (final day in days) {
-    print(
-      '+${day.dayOffset}일 | 오전: ${day.weatherAm ?? day.weather} '
-      '(${day.rainProbabilityAm ?? day.rainProbability}%)',
-    );
-  }
-});
+final sea = await client.midTerm
+    .findSeaByRegion(region: MidTermSeaRegion.westSeaCentral)
+    .runOrThrow();
+final firstSea = sea.items.firstOrNull?.toDailyForecasts().firstOrNull;
+print('서해중부 +${firstSea?.dayOffset}일 파고: ${firstSea?.waveMinAm ?? firstSea?.waveMin}m');
 
-// 중기기온조회 (서울: '11B10101') & 중기해상예보조회 (서해중부: '12A20000')
-final tempResult = await client.midTerm
-    .findTemperatureByRegion(regionId: '11B10101')
-    .run();
-final seaResult = await client.midTerm
-    .findSeaByRegion(regionId: '12A20000')
+// 예보버전 조회 (ForecastFileType Enum)
+final version = await client.shortTerm
+    .findVersionByFileType(fileType: ForecastFileType.shrt)
+    .runOrThrow();
+print('단기예보 버전: ${version.items.firstOrNull?.version}');
+
+// 2) Enum에 없는 세부 시군구 코드는 동일 메서드의 regionId(String)로 직접 조회
+final customCityTemp = await client.midTerm
+    .findTemperatureByRegion(regionId: '11B20702')
     .run();
 ```
 
-### 4. 커스텀 `Dio` 인스턴스 주입 & 로그 콜백
+### 4. 커스텀 `Dio` 주입 — 로깅·캐싱·재시도 (트래픽 한도 절약)
+
+공공데이터포털은 일일 호출 한도(기본 1,000~10,000건)가 있으므로, `DioDataPortalClient(dio: ...)`에 캐싱이나 재시도 인터셉터를 붙여 트래픽을 절약할 수 있습니다.
 
 ```dart
-final customDio = Dio()..interceptors.add(LogInterceptor());
+import 'package:dio/dio.dart';
+
+import 'package:korea_weather_api/korea_weather_api.dart';
+
+final cache = <Uri, Response<dynamic>>{};
+final customDio = Dio()
+  ..interceptors.add(
+    InterceptorsWrapper(
+      onRequest: (options, handler) {
+        final cached = cache[options.uri];
+        if (cached != null) return handler.resolve(cached);
+        handler.next(options);
+      },
+      onResponse: (response, handler) {
+        cache[response.requestOptions.uri] = response;
+        handler.next(response);
+      },
+    ),
+  );
 
 final client = KoreaWeatherClient(
   serviceKey: 'YOUR_DATA_GO_KR_SERVICE_KEY',
@@ -173,6 +209,7 @@ final client = KoreaWeatherClient(
 
 ```diff
 - import 'dart:io';
+-
   import 'package:korea_weather_api/korea_weather_api.dart';
 
   void main() {

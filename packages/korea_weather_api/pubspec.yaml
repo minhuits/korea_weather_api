@@ -1,5 +1,5 @@
 name: korea_weather_api
-version: 2.0.2
+version: 2.1.0
 description: Pure Dart client for Korea Meteorological Administration (KMA) short-term and mid-term forecast Open APIs on data.go.kr.
 repository: https://github.com/minhuits/korea_weather_api
 resolution: workspace
@@ -11,7 +11,7 @@ dependencies:
   dart_mappable: ^4.6.0
   equatable: '>=2.0.7 <4.0.0'
   fpdart: ^1.2.0
-  korea_data_core: ^1.0.2
+  korea_data_core: ^1.1.0
   luthor: ^1.1.0
   string_extensions: ^0.8.4
   superclass: ^0.8.0

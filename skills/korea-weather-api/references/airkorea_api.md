@@ -12,7 +12,7 @@ Create `AirKoreaClient` and access endpoints through `airPollution` and `station
 | Method | AirKorea Operation | Key Parameters | Return Item |
 | :--- | :--- | :--- | :--- |
 | `findByStation` | `getMsrstnAcctoRltmMesureDnsty` | `stationName`, `dataTerm` (`AirDataTerm`) | `AirMeasurementItem` |
-| `findBySido` | `getCtprvnRltmMesureDnsty` | `sidoName` (e.g. `'서울'`, `'전국'`) | `AirMeasurementItem` |
+| `findBySido` | `getCtprvnRltmMesureDnsty` | `sido` (`AirSido`) or `sidoName` (`'서울'`, `'전국'`) | `AirMeasurementItem` |
 | `findAllForecasts` | `getMinuDustFrcstDspth` | `searchDate` (`DateTime?`), `informCode` (`AirPollutantCode?`) | `AirForecastItem` |
 
 ### Monitoring Stations (`client.station.*`)
@@ -31,10 +31,23 @@ try {
   final tmResult = await client.station.findTmCoordinateByUmd(umdName: '역삼동').run();
 
   // 2. Find nearest monitoring station using tmX / tmY
-  // 3. Fetch real-time PM10 / PM2.5 measurements for that station
+  // 3. Fetch real-time PM10 / PM2.5 measurements (or by typed AirSido)
+  final sidoAir = await client.airPollution
+      .findBySido(sido: AirSido.seoul)
+      .runOrThrow();
+
   final airResult = await client.airPollution
       .findByStation(stationName: '강남구', dataTerm: AirDataTerm.daily)
       .run();
+
+  // 4. Fetch pollutant forecasts with AirPollutantCode
+  final forecast = await client.airPollution
+      .findAllForecasts(
+        searchDate: DateTime.now(),
+        informCode: AirPollutantCode.pm10,
+      )
+      .runOrThrow();
+  print(forecast.items.firstOrNull?.regionalGrades[AirSido.seoul.queryValue]);
 
   airResult.match(
     (error) => print('Failed: ${error.message}'),

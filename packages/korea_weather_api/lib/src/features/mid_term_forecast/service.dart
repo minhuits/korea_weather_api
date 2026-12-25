@@ -1,5 +1,10 @@
 import 'package:korea_data_core/korea_data_core.dart'
-    show DataPortalClient, DataPortalGateway, DataPortalResponseTask, DataType;
+    show
+        DataPortalClient,
+        DataPortalException,
+        DataPortalGateway,
+        DataPortalResponseTask,
+        DataType;
 import 'package:korea_weather_api/src/index.dart'
     show
         KmaApiConfig,
@@ -9,7 +14,11 @@ import 'package:korea_weather_api/src/index.dart'
         MidRegionRequestQuery,
         MidSeaItem,
         MidTemperatureItem,
+        MidTermLandRegion,
         MidTermQuery,
+        MidTermSeaRegion,
+        MidTermStation,
+        MidTermTemperatureRegion,
         WeatherBaseTime;
 
 /// Thin endpoint facade for KMA 중기예보 조회서비스 (`MidFcstInfoService`).
@@ -31,11 +40,14 @@ final class MidTermForecastService {
   /// Default response format (`JSON` or `XML`).
   final DataType defaultDataType;
 
-  /// Finds 중기전망조회 (`getMidFcst`) by [stationId].
+  /// Finds 중기전망조회 (`getMidFcst`) by [station] or raw [stationId].
   ///
-  /// [stationId] defaults to `'108'` (전국).
+  /// Defaults to [MidTermStation.nationwide] (`'108'`) when both are omitted.
+  /// Returns `Left(DataPortalException.validation)` if both are provided.
   DataPortalResponseTask<MidOutlookItem> findOutlookByStation({
-    String stationId = '108',
+    MidTermStation? station,
+    String? stationId,
+    DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
@@ -47,8 +59,14 @@ final class MidTermForecastService {
       dataType: effectiveType,
       buildQuery: () => _query
           .buildOutlook(
-            stationId: stationId,
-            baseTime: baseTime,
+            stationId: _resolveCode(
+              enumCode: station?.code,
+              rawCode: stationId,
+              enumParam: 'station',
+              rawParam: 'stationId',
+              defaultCode: MidTermStation.nationwide.code,
+            ),
+            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -58,18 +76,23 @@ final class MidTermForecastService {
     );
   }
 
-  /// Finds 중기육상예보조회 (`getMidLandFcst`) by [regionId].
+  /// Finds 중기육상예보조회 (`getMidLandFcst`) by [region] or raw [regionId].
   ///
-  /// Example [regionId]: `'11B00000'` (서울·인천·경기도).
+  /// Example: `region: MidTermLandRegion.seoulIncheonGyeonggi` or
+  /// `regionId: '11B00000'`.
   DataPortalResponseTask<MidLandItem> findLandByRegion({
-    required String regionId,
+    MidTermLandRegion? region,
+    String? regionId,
+    DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
   }) => _findRegion(
     path: KmaApiConfig.midTermLandPath,
+    enumCode: region?.code,
     regionId: regionId,
+    dateTime: dateTime,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
@@ -77,18 +100,23 @@ final class MidTermForecastService {
     fromMap: MidLandItem.fromMap,
   );
 
-  /// Finds 중기기온조회 (`getMidTa`) by [regionId].
+  /// Finds 중기기온조회 (`getMidTa`) by [region] or raw [regionId].
   ///
-  /// Example [regionId]: `'11B10101'` (서울).
+  /// Example: `region: MidTermTemperatureRegion.seoul` or
+  /// `regionId: '11B10101'`.
   DataPortalResponseTask<MidTemperatureItem> findTemperatureByRegion({
-    required String regionId,
+    MidTermTemperatureRegion? region,
+    String? regionId,
+    DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
   }) => _findRegion(
     path: KmaApiConfig.midTermTemperaturePath,
+    enumCode: region?.code,
     regionId: regionId,
+    dateTime: dateTime,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
@@ -96,18 +124,23 @@ final class MidTermForecastService {
     fromMap: MidTemperatureItem.fromMap,
   );
 
-  /// Finds 중기해상예보조회 (`getMidSeaFcst`) by [regionId].
+  /// Finds 중기해상예보조회 (`getMidSeaFcst`) by [region] or raw [regionId].
   ///
-  /// Example [regionId]: `'12A20000'` (서해중부).
+  /// Example: `region: MidTermSeaRegion.westSeaCentral` or
+  /// `regionId: '12A20000'`.
   DataPortalResponseTask<MidSeaItem> findSeaByRegion({
-    required String regionId,
+    MidTermSeaRegion? region,
+    String? regionId,
+    DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
   }) => _findRegion(
     path: KmaApiConfig.midTermSeaPath,
+    enumCode: region?.code,
     regionId: regionId,
+    dateTime: dateTime,
     baseTime: baseTime,
     pageNo: pageNo,
     numOfRows: numOfRows,
@@ -117,7 +150,9 @@ final class MidTermForecastService {
 
   DataPortalResponseTask<T> _findRegion<T>({
     required String path,
-    required String regionId,
+    required String? enumCode,
+    required String? regionId,
+    required DateTime? dateTime,
     required WeatherBaseTime? baseTime,
     required int pageNo,
     required int numOfRows,
@@ -130,8 +165,13 @@ final class MidTermForecastService {
       dataType: effectiveType,
       buildQuery: () => _query
           .buildRegion(
-            regionId: regionId,
-            baseTime: baseTime,
+            regionId: _resolveCode(
+              enumCode: enumCode,
+              rawCode: regionId,
+              enumParam: 'region',
+              rawParam: 'regionId',
+            ),
+            baseTime: _resolveBaseTime(dateTime: dateTime, baseTime: baseTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
@@ -139,5 +179,39 @@ final class MidTermForecastService {
           .toQuery(),
       fromMap: fromMap,
     );
+  }
+
+  WeatherBaseTime? _resolveBaseTime({
+    required DateTime? dateTime,
+    required WeatherBaseTime? baseTime,
+  }) {
+    if (dateTime != null && baseTime != null) {
+      throw DataPortalException.validation(
+        'Specify either dateTime or baseTime, not both.',
+      );
+    }
+    if (dateTime != null) return WeatherBaseTime.auto(dateTime);
+    return baseTime;
+  }
+
+  String _resolveCode({
+    required String? enumCode,
+    required String? rawCode,
+    required String enumParam,
+    required String rawParam,
+    String? defaultCode,
+  }) {
+    if (enumCode != null && rawCode != null) {
+      throw DataPortalException.validation(
+        'Specify either $enumParam or $rawParam, not both.',
+      );
+    }
+    final resolved = enumCode ?? rawCode ?? defaultCode;
+    if (resolved == null) {
+      throw DataPortalException.validation(
+        'Either $enumParam or $rawParam is required.',
+      );
+    }
+    return resolved;
   }
 }

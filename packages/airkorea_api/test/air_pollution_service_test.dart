@@ -241,5 +241,62 @@ void main() {
         );
       },
     );
+
+    test(
+      'findBySido supports both AirSido and raw String and validates conflicts',
+      () async {
+        var requestCount = 0;
+        final fakeClient = _FakeClient((_) async {
+          requestCount++;
+          return DataPortalRawResponse.make(
+            statusCode: 200,
+            body: '''
+            {
+              "response": {
+                "header": {"resultCode": "00", "resultMsg": "NORMAL_SERVICE"},
+                "body": {
+                  "totalCount": 0,
+                  "items": [],
+                  "pageNo": 1,
+                  "numOfRows": 100
+                }
+              }
+            }
+            ''',
+          );
+        });
+
+        final client = AirKoreaClient(
+          serviceKey: 'test-key',
+          client: fakeClient,
+        );
+
+        final response = await client.airPollution
+            .findBySido(sido: AirSido.seoul)
+            .runOrThrow();
+
+        expect(fakeClient.lastUri?.queryParameters['sidoName'], '서울');
+        expect(response.items, isEmpty);
+
+        final bothProvided = await client.airPollution
+            .findBySido(sido: AirSido.seoul, sidoName: '부산')
+            .run();
+        bothProvided.match(
+          (err) => expect(err.type, DataPortalErrorType.validation),
+          (_) => fail('Expected Left when both sido and sidoName provided'),
+        );
+
+        final neitherProvided = await client.airPollution.findBySido().run();
+        neitherProvided.match(
+          (err) => expect(err.type, DataPortalErrorType.validation),
+          (_) => fail('Expected Left when neither sido nor sidoName provided'),
+        );
+
+        expect(requestCount, 1);
+        expect(AirSido.fromName('부산'), AirSido.busan);
+        expect(AirSido.fromName('전국'), AirSido.nationwide);
+        expect(AirSido.fromName('알수없음'), isNull);
+      },
+    );
   });
 }

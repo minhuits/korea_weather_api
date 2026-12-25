@@ -287,5 +287,140 @@ void main() {
         );
       },
     );
+
+    test(
+      'supports both enum and raw String parameters via private bridge and validates conflicts',
+      () async {
+        var requestCount = 0;
+        final fakeHttp = _FakeHttpClient((_) async {
+          requestCount++;
+          return DataPortalRawResponse.make(
+            statusCode: 200,
+            body: '''
+          {
+            "response": {
+              "header": {"resultCode": "00", "resultMsg": "NORMAL_SERVICE"},
+              "body": {
+                "dataType": "JSON",
+                "items": {"item": []},
+                "pageNo": 1,
+                "numOfRows": 10,
+                "totalCount": 0
+              }
+            }
+          }
+          ''',
+          );
+        });
+
+        final client = KoreaWeatherClient(
+          serviceKey: 'test-key',
+          client: fakeHttp,
+        );
+        final baseTime = WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0));
+
+        // Defaults to nationwide ('108') when both omitted
+        await client.midTerm
+            .findOutlookByStation(baseTime: baseTime)
+            .runOrThrow();
+        expect(fakeHttp.lastUri?.queryParameters['stnId'], '108');
+
+        // Typed enum parameters directly
+        await client.midTerm
+            .findOutlookByStation(
+              station: MidTermStation.seoulIncheonGyeonggi,
+              baseTime: baseTime,
+            )
+            .runOrThrow();
+        expect(fakeHttp.lastUri?.queryParameters['stnId'], '109');
+
+        await client.midTerm
+            .findLandByRegion(
+              region: MidTermLandRegion.busanUlsanGyeongnam,
+              baseTime: baseTime,
+            )
+            .runOrThrow();
+        expect(fakeHttp.lastUri?.queryParameters['regId'], '11H20000');
+
+        await client.midTerm
+            .findTemperatureByRegion(
+              region: MidTermTemperatureRegion.seoul,
+              baseTime: baseTime,
+            )
+            .runOrThrow();
+        expect(fakeHttp.lastUri?.queryParameters['regId'], '11B10101');
+
+        await client.midTerm
+            .findSeaByRegion(
+              region: MidTermSeaRegion.eastSeaCentral,
+              baseTime: baseTime,
+            )
+            .runOrThrow();
+        expect(fakeHttp.lastUri?.queryParameters['regId'], '12C20000');
+
+        final countBeforeErrors = requestCount;
+
+        // Both provided -> Left(validation) without HTTP call
+        final bothProvided = await client.midTerm
+            .findLandByRegion(
+              region: MidTermLandRegion.jeju,
+              regionId: '11B00000',
+            )
+            .run();
+        bothProvided.match(
+          (err) => expect(err.type, DataPortalErrorType.validation),
+          (_) => fail('Expected Left when both region and regionId provided'),
+        );
+
+        // Neither provided -> Left(validation) without HTTP call
+        final neitherProvided = await client.midTerm.findLandByRegion().run();
+        neitherProvided.match(
+          (err) => expect(err.type, DataPortalErrorType.validation),
+          (_) =>
+              fail('Expected Left when neither region nor regionId provided'),
+        );
+
+        // Explicit empty stationId must not silently fall back to '108'
+        final emptyStation = await client.midTerm
+            .findOutlookByStation(stationId: '')
+            .run();
+        emptyStation.match(
+          (err) => expect(err.type, DataPortalErrorType.validation),
+          (_) => fail('Expected Left on explicit empty stationId'),
+        );
+
+        // Both dateTime and baseTime -> Left(validation) without HTTP call
+        final timeConflict = await client.midTerm
+            .findOutlookByStation(
+              dateTime: DateTime(2026, 12, 24, 12, 0),
+              baseTime: baseTime,
+            )
+            .run();
+        timeConflict.match(
+          (err) => expect(err.type, DataPortalErrorType.validation),
+          (_) => fail('Expected Left when both dateTime and baseTime provided'),
+        );
+
+        expect(requestCount, countBeforeErrors);
+
+        // dateTime resolves automatically via MidTermSchedule
+        await client.midTerm
+            .findOutlookByStation(dateTime: DateTime(2026, 12, 24, 12, 0))
+            .runOrThrow();
+        expect(fakeHttp.lastUri?.queryParameters['tmFc'], '202612240600');
+
+        expect(MidTermStation.fromCode('108'), MidTermStation.nationwide);
+        expect(MidTermStation.fromCode('999'), isNull);
+        expect(
+          MidTermLandRegion.fromCode('11B00000'),
+          MidTermLandRegion.seoulIncheonGyeonggi,
+        );
+        expect(
+          MidTermTemperatureRegion.fromCode('11H20201'),
+          MidTermTemperatureRegion.busan,
+        );
+        expect(MidTermSeaRegion.fromCode('12B10500'), MidTermSeaRegion.jejuSea);
+      },
+    );
   });
 }
