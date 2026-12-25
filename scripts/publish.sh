@@ -135,7 +135,19 @@ for pkg in "${TARGET_PACKAGES[@]}"; do
     (cd "$pkg_dir" && dart pub publish --dry-run)
   else
     log "Publishing $pkg ($version) to pub.dev"
-    (cd "$pkg_dir" && dart pub publish --force)
+    set +e
+    publish_output="$(cd "$pkg_dir" && dart pub publish --force 2>&1)"
+    publish_status=$?
+    set -e
+    printf '%s\n' "$publish_output"
+
+    if [[ $publish_status -ne 0 ]]; then
+      if [[ "$publish_output" == *"already exists"* ]]; then
+        log "$pkg ($version) already exists on pub.dev; skipping."
+      else
+        die "Failed to publish $pkg ($version) (exit code $publish_status)."
+      fi
+    fi
 
     if [[ "$CREATE_TAGS" == true ]]; then
       tag_name="${pkg}-v${version}"
