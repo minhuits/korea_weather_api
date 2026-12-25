@@ -9,14 +9,13 @@ final class AirKoreaNullableIntHook extends MappingHook {
   const AirKoreaNullableIntHook();
 
   @override
-  Object? beforeDecode(Object? value) {
-    if (value is String) {
-      final trimmed = value.trim();
-      if (trimmed.isEmpty || trimmed == '-') return null;
-      return int.tryParse(trimmed);
-    }
-    return Payload.coerceInt(value);
-  }
+  Object? beforeDecode(Object? value) => switch (value) {
+    final String text => switch (text.trim()) {
+      '' || '-' => null,
+      final normalized => int.tryParse(normalized),
+    },
+    _ => Payload.coerceInt(value),
+  };
 }
 
 /// `dart_mappable` field [MappingHook] that safely coerces JSON `num`,
@@ -43,10 +42,8 @@ final class AirKoreaNullableStringHook extends MappingHook {
   const AirKoreaNullableStringHook();
 
   @override
-  Object? beforeDecode(Object? value) {
-    if (value == null) return null;
-    final trimmed = value.toString().trim();
-    if (trimmed.isEmpty || trimmed == '-') return null;
-    return trimmed;
-  }
+  Object? beforeDecode(Object? value) => switch (value?.toString().trim()) {
+    null || '' || '-' => null,
+    final normalized => normalized,
+  };
 }
