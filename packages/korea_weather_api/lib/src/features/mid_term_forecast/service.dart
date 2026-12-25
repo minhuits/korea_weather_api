@@ -76,16 +76,23 @@ final class MidTermForecastService {
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _findRegion(
-    path: KmaApiConfig.midTermLandPath,
-    regionId: region.code,
-    dateTime: dateTime,
-    baseTime: baseTime,
-    pageNo: pageNo,
-    numOfRows: numOfRows,
-    dataType: dataType,
-    fromMap: MidLandItem.fromMap,
-  );
+  }) {
+    final effectiveType = dataType ?? defaultDataType;
+    return _gateway.fetch(
+      path: KmaApiConfig.midTermLandPath,
+      dataType: effectiveType,
+      buildQuery: () => _query
+          .buildRegion(
+            regionId: region.code,
+            baseTime: baseTime.resolveWith(dateTime),
+            pageNo: pageNo,
+            numOfRows: numOfRows,
+            dataType: effectiveType,
+          )
+          .toQuery(),
+      fromMap: MidLandItem.fromMap,
+    );
+  }
 
   /// Finds 중기기온조회 (`getMidTa`) by [region].
   ///
@@ -98,16 +105,23 @@ final class MidTermForecastService {
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _findRegion(
-    path: KmaApiConfig.midTermTemperaturePath,
-    regionId: region.code,
-    dateTime: dateTime,
-    baseTime: baseTime,
-    pageNo: pageNo,
-    numOfRows: numOfRows,
-    dataType: dataType,
-    fromMap: MidTemperatureItem.fromMap,
-  );
+  }) {
+    final effectiveType = dataType ?? defaultDataType;
+    return _gateway.fetch(
+      path: KmaApiConfig.midTermTemperaturePath,
+      dataType: effectiveType,
+      buildQuery: () => _query
+          .buildRegion(
+            regionId: region.code,
+            baseTime: baseTime.resolveWith(dateTime),
+            pageNo: pageNo,
+            numOfRows: numOfRows,
+            dataType: effectiveType,
+          )
+          .toQuery(),
+      fromMap: MidTemperatureItem.fromMap,
+    );
+  }
 
   /// Finds 중기해상예보조회 (`getMidSeaFcst`) by [region].
   ///
@@ -119,41 +133,21 @@ final class MidTermForecastService {
     int pageNo = 1,
     int numOfRows = 10,
     DataType? dataType,
-  }) => _findRegion(
-    path: KmaApiConfig.midTermSeaPath,
-    regionId: region.code,
-    dateTime: dateTime,
-    baseTime: baseTime,
-    pageNo: pageNo,
-    numOfRows: numOfRows,
-    dataType: dataType,
-    fromMap: MidSeaItem.fromMap,
-  );
-
-  DataPortalResponseTask<T> _findRegion<T>({
-    required String path,
-    required String regionId,
-    required DateTime? dateTime,
-    required WeatherBaseTime? baseTime,
-    required int pageNo,
-    required int numOfRows,
-    required DataType? dataType,
-    required T Function(Map<String, dynamic> map) fromMap,
   }) {
     final effectiveType = dataType ?? defaultDataType;
     return _gateway.fetch(
-      path: path,
+      path: KmaApiConfig.midTermSeaPath,
       dataType: effectiveType,
       buildQuery: () => _query
           .buildRegion(
-            regionId: regionId,
+            regionId: region.code,
             baseTime: baseTime.resolveWith(dateTime),
             pageNo: pageNo,
             numOfRows: numOfRows,
             dataType: effectiveType,
           )
           .toQuery(),
-      fromMap: fromMap,
+      fromMap: MidSeaItem.fromMap,
     );
   }
 }
