@@ -50,13 +50,12 @@ final class ExactWeatherBaseTime extends WeatherBaseTime {
 extension WeatherBaseTimeResolution on WeatherBaseTime? {
   /// Returns `WeatherBaseTime.auto(dateTime)` when [dateTime] is provided,
   /// or `this` otherwise; throws [DataPortalException] if both are non-null.
-  WeatherBaseTime? resolveWith(DateTime? dateTime) {
-    if (dateTime != null && this != null) {
-      throw DataPortalException.validation(
-        'Specify either dateTime or baseTime, not both.',
-      );
-    }
-    if (dateTime != null) return WeatherBaseTime.auto(dateTime);
-    return this;
-  }
+  WeatherBaseTime? resolveWith(DateTime? dateTime) =>
+      switch ((this, dateTime)) {
+        (_?, _?) => throw DataPortalException.validation(
+          'Specify either dateTime or baseTime, not both.',
+        ),
+        (null, final dt?) => WeatherBaseTime.auto(dt),
+        (final baseTime, null) => baseTime,
+      };
 }
