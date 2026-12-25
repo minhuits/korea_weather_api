@@ -55,6 +55,6 @@ Use [`scripts/publish.sh`](scripts/publish.sh) to validate and publish workspace
 # Dry-run a single package
 ./scripts/publish.sh --package korea_data_core
 
-# Publish all packages and create per-package git tags
-./scripts/publish.sh --publish --tag
+# Publish all packages, create per-package git tags, and push to origin
+./scripts/publish.sh --publish --tag --push
 ```

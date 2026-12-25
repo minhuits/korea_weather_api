@@ -10,6 +10,7 @@ ALL_PACKAGES=(
 
 MODE="dry-run"
 CREATE_TAGS=false
+PUSH_REMOTE=false
 SKIP_CHECKS=false
 TARGET_PACKAGES=()
 
@@ -27,13 +28,14 @@ Options:
   --publish             Actually publish packages to pub.dev
   --package <name>      Target a specific package (repeatable)
   --tag                 Create annotated git tags (<pkg>-v<version>) after publish
+  --push                Push current branch and tags (`git push origin <branch> --follow-tags`) after publish
   --skip-checks         Skip format, analyze, and test pre-flight checks
   -h, --help            Show this help message
 
 Examples:
   scripts/publish.sh
   scripts/publish.sh --package korea_data_core
-  scripts/publish.sh --publish --tag
+  scripts/publish.sh --publish --tag --push
 EOF
 }
 
@@ -79,6 +81,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --tag)
       CREATE_TAGS=true
+      shift
+      ;;
+    --push)
+      PUSH_REMOTE=true
       shift
       ;;
     --skip-checks)
@@ -142,5 +148,11 @@ for pkg in "${TARGET_PACKAGES[@]}"; do
     fi
   fi
 done
+
+if [[ "$MODE" == "publish" && "$PUSH_REMOTE" == true ]]; then
+  branch="$(git rev-parse --abbrev-ref HEAD)"
+  log "Pushing $branch and tags to origin"
+  git push origin "$branch" --follow-tags
+fi
 
 log "Completed ($MODE) for: ${TARGET_PACKAGES[*]}"
