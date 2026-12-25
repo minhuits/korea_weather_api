@@ -16,7 +16,7 @@ Shared Pure Dart 3 core utilities for Korean Public Data Portal (`apis.data.go.k
 
 ```yaml
 dependencies:
-  korea_data_core: ^1.0.0
+  korea_data_core: ^1.1.0
 ```
 
 ## Agent Skill (Recommended)

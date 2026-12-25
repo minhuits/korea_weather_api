@@ -3,7 +3,7 @@
 기상청 단기예보(`VilageFcstInfoService_2.0`) 및 중기예보(`MidFcstInfoService`) 조회서비스 Open API를 Pure Dart 3로 연동하는 패키지입니다.  
 Flutter(iOS, Android, Web, macOS, Windows, Linux)와 Dart 서버/CLI 모든 플랫폼에서 사용할 수 있습니다.
 
-## 주요 특징 (v2.0.0)
+## 주요 특징 (v3.0.0)
 
 - **Pure Dart 3 패키지**: `flutter` SDK 및 `WeatherHttpOverrides`(전역 SSL 우회) 제거
 - **서비스 네임스페이스 API (JPA `findAll` / `findBy` / `find` 규칙)**:
