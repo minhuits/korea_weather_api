@@ -46,14 +46,31 @@ To regenerate `dart_mappable` / `superclass` outputs:
 
 ## Publishing
 
-Use [`scripts/publish.sh`](scripts/publish.sh) to validate and publish workspace packages in dependency order (`korea_data_core` → `korea_weather_api` → `airkorea_api`):
+Use [`scripts/publish.sh`](scripts/publish.sh) to validate and publish workspace packages in dependency order (`korea_data_core` → `korea_weather_api` → `airkorea_api`).
+
+### Options
+
+| Option | Default | Description |
+| :--- | :--- | :--- |
+| `--dry-run` | Enabled | Runs `dart pub publish --dry-run` without publishing, tagging, or pushing. |
+| `--publish` | Off | Publishes packages to `pub.dev` (`dart pub publish --force`). Fails fast if the Git working tree has uncommitted changes. |
+| `--package <name>` | All packages | Targets a specific workspace package (`korea_data_core`, `korea_weather_api`, `airkorea_api`). Repeatable to select multiple packages. |
+| `--tag` | Off | Creates annotated Git tags (`<package>-v<version>`) after publishing. Skips tags that already exist. *(Ignored in `--dry-run`.)* |
+| `--push` | Off | Pushes the current branch and annotated tags (`git push origin <branch> --follow-tags`) after publishing. *(Ignored in `--dry-run`.)* |
+| `--skip-checks` | Off | Skips pre-flight `dart pub get`, `dart format`, `dart analyze`, and `dart test` checks. |
+| `-h`, `--help` | — | Prints CLI usage and exits. |
+
+### Examples
 
 ```bash
 # Dry-run all packages (runs format, analyze, test, and pub publish --dry-run)
 ./scripts/publish.sh
 
-# Dry-run a single package
-./scripts/publish.sh --package korea_data_core
+# Dry-run specific packages only
+./scripts/publish.sh --package korea_data_core --package korea_weather_api
+
+# Dry-run without re-running pre-flight checks
+./scripts/publish.sh --skip-checks
 
 # Publish all packages, create per-package git tags, and push to origin
 ./scripts/publish.sh --publish --tag --push
