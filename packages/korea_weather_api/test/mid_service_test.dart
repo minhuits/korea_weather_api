@@ -23,12 +23,12 @@ final class _FakeHttpClient implements DataPortalClient {
 }
 
 void main() {
-  group('MidTermForecastService', () {
+  group('MidForecastService', () {
     test(
       'fetches and parses MidOutlookItem JSON response (getMidFcst)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
           {
@@ -58,7 +58,7 @@ void main() {
 
         final result = await client.midTerm
             .findOutlookByStation(
-              station: MidTermStation.nationwide,
+              station: MidStation.nationwide,
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -78,7 +78,7 @@ void main() {
       'fetches and parses MidLandItem JSON and converts to daily forecasts',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
           {
@@ -124,7 +124,7 @@ void main() {
 
         final result = await client.midTerm
             .findLandByRegion(
-              region: MidTermLandRegion.seoulIncheonGyeonggi,
+              region: MidLandRegion.seoulIncheonGyeonggi,
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 18, 0)),
             )
             .run();
@@ -148,7 +148,7 @@ void main() {
       'fetches and parses MidTemperatureItem XML (Parker int coercion)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -185,7 +185,7 @@ void main() {
 
         final result = await client.midTerm
             .findTemperatureByRegion(
-              region: MidTermTemperatureRegion.seoul,
+              region: MidTemperatureRegion.seoul,
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -208,7 +208,7 @@ void main() {
       'fetches and parses MidSeaItem XML (Parker double coercion)',
       () async {
         final fakeHttp = _FakeHttpClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -246,7 +246,7 @@ void main() {
 
         final result = await client.midTerm
             .findSeaByRegion(
-              region: MidTermSeaRegion.westSeaCentral,
+              region: MidSeaRegion.westSeaCentral,
               baseTime: WeatherBaseTime.exact(DateTime(2026, 12, 24, 6, 0)),
             )
             .run();
@@ -266,12 +266,12 @@ void main() {
         final client = KoreaWeatherClient(
           serviceKey: 'test-key',
           client: _FakeHttpClient(
-            (_) async => DataPortalRawResponse.make(statusCode: 200, body: ''),
+            (_) async => const DataPortalRawResponse(statusCode: 200, body: ''),
           ),
         );
 
         final blankStn = await client.midTerm
-            .findOutlookByStation(station: const MidTermStationCode.query('  '))
+            .findOutlookByStation(station: const MidStationCode.query('  '))
             .run();
         blankStn.match(
           (err) => expect(err.type, DataPortalErrorType.validation),
@@ -279,9 +279,7 @@ void main() {
         );
 
         final blankReg = await client.midTerm
-            .findTemperatureByRegion(
-              region: const MidTermTemperatureCode.query(''),
-            )
+            .findTemperatureByRegion(region: const MidTemperatureCode.query(''))
             .run();
         blankReg.match(
           (err) => expect(err.type, DataPortalErrorType.validation),
@@ -296,7 +294,7 @@ void main() {
         var requestCount = 0;
         final fakeHttp = _FakeHttpClient((_) async {
           requestCount++;
-          return DataPortalRawResponse.make(
+          return const DataPortalRawResponse(
             statusCode: 200,
             body: '''
           {
@@ -330,7 +328,7 @@ void main() {
         // Enum values directly
         await client.midTerm
             .findOutlookByStation(
-              station: MidTermStation.seoulIncheonGyeonggi,
+              station: MidStation.seoulIncheonGyeonggi,
               baseTime: baseTime,
             )
             .runOrThrow();
@@ -338,7 +336,7 @@ void main() {
 
         await client.midTerm
             .findLandByRegion(
-              region: MidTermLandRegion.busanUlsanGyeongnam,
+              region: MidLandRegion.busanUlsanGyeongnam,
               baseTime: baseTime,
             )
             .runOrThrow();
@@ -347,7 +345,7 @@ void main() {
         // Custom raw code via .query()
         await client.midTerm
             .findTemperatureByRegion(
-              region: const MidTermTemperatureCode.query('11B20702'),
+              region: const MidTemperatureCode.query('11B20702'),
               baseTime: baseTime,
             )
             .runOrThrow();
@@ -355,7 +353,7 @@ void main() {
 
         await client.midTerm
             .findSeaByRegion(
-              region: MidTermSeaRegion.eastSeaCentral,
+              region: MidSeaRegion.eastSeaCentral,
               baseTime: baseTime,
             )
             .runOrThrow();
@@ -377,27 +375,27 @@ void main() {
 
         expect(requestCount, countBeforeErrors);
 
-        // dateTime resolves automatically via MidTermSchedule
+        // dateTime resolves automatically via MidSchedule
         await client.midTerm
             .findOutlookByStation(dateTime: DateTime(2026, 12, 24, 12, 0))
             .runOrThrow();
         expect(fakeHttp.lastUri?.queryParameters['tmFc'], '202612240600');
 
         expect(
-          const MidTermTemperatureCode.query('11B20702'),
-          equals(const MidTermTemperatureCode.query('11B20702')),
+          const MidTemperatureCode.query('11B20702'),
+          equals(const MidTemperatureCode.query('11B20702')),
         );
-        expect(MidTermStation.fromCode('108'), MidTermStation.nationwide);
-        expect(MidTermStation.fromCode('999'), isNull);
+        expect(MidStation.fromCode('108'), MidStation.nationwide);
+        expect(MidStation.fromCode('999'), isNull);
         expect(
-          MidTermLandRegion.fromCode('11B00000'),
-          MidTermLandRegion.seoulIncheonGyeonggi,
+          MidLandRegion.fromCode('11B00000'),
+          MidLandRegion.seoulIncheonGyeonggi,
         );
         expect(
-          MidTermTemperatureRegion.fromCode('11H20201'),
-          MidTermTemperatureRegion.busan,
+          MidTemperatureRegion.fromCode('11H20201'),
+          MidTemperatureRegion.busan,
         );
-        expect(MidTermSeaRegion.fromCode('12B10500'), MidTermSeaRegion.jejuSea);
+        expect(MidSeaRegion.fromCode('12B10500'), MidSeaRegion.jejuSea);
       },
     );
   });

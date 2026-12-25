@@ -2,20 +2,18 @@ import 'package:equatable/equatable.dart';
 
 /// Type-safe KMA station code union for 중기전망조회 (`getMidFcst`).
 ///
-/// Use [MidTermStation] enum values for official stations, or
-/// [MidTermStationCode.query] for a custom raw `stnId`.
-sealed class MidTermStationCode {
+/// Use [MidStation] enum values for official stations, or
+/// [MidStationCode.query] for a custom raw `stnId`.
+sealed class MidStationCode {
   /// Official or raw KMA station code (`stnId`).
   String get code;
 
   /// Wraps a raw KMA station code (`stnId`) for direct querying.
-  const factory MidTermStationCode.query(String code) =
-      _QueryMidTermStationCode;
+  const factory MidStationCode.query(String code) = _QueryMidStationCode;
 }
 
-final class _QueryMidTermStationCode extends Equatable
-    implements MidTermStationCode {
-  const _QueryMidTermStationCode(this.code);
+final class _QueryMidStationCode extends Equatable implements MidStationCode {
+  const _QueryMidStationCode(this.code);
 
   @override
   final String code;
@@ -28,7 +26,7 @@ final class _QueryMidTermStationCode extends Equatable
 }
 
 /// Official KMA station IDs (`stnId`) for 중기전망조회 (`getMidFcst`).
-enum MidTermStation implements MidTermStationCode {
+enum MidStation implements MidStationCode {
   /// 전국 (`108`).
   nationwide('108', '전국'),
 
@@ -59,7 +57,7 @@ enum MidTermStation implements MidTermStationCode {
   /// 제주도 (`184`).
   jeju('184', '제주도');
 
-  const MidTermStation(this.code, this.label);
+  const MidStation(this.code, this.label);
 
   /// Official KMA station code (`stnId`).
   @override
@@ -68,8 +66,8 @@ enum MidTermStation implements MidTermStationCode {
   /// Korean display name of the forecast station.
   final String label;
 
-  /// Maps a raw `stnId` string to [MidTermStation], or `null` if unrecognized.
-  static MidTermStation? fromCode(String? raw) {
+  /// Maps a raw `stnId` string to [MidStation], or `null` if unrecognized.
+  static MidStation? fromCode(String? raw) {
     final normalized = raw?.trim();
     if (normalized == null || normalized.isEmpty) return null;
     for (final value in values) {
@@ -81,18 +79,18 @@ enum MidTermStation implements MidTermStationCode {
 
 /// Type-safe KMA land forecast region code union for 중기육상예보조회 (`getMidLandFcst`).
 ///
-/// Use [MidTermLandRegion] enum values for official land regions, or
-/// [MidTermLandCode.query] for a custom raw `regId`.
-sealed class MidTermLandCode {
+/// Use [MidLandRegion] enum values for official land regions, or
+/// [MidLandCode.query] for a custom raw `regId`.
+sealed class MidLandCode {
   /// Official or raw KMA land region code (`regId`).
   String get code;
 
   /// Wraps a raw KMA land region code (`regId`) for direct querying.
-  const factory MidTermLandCode.query(String code) = _QueryMidTermLandCode;
+  const factory MidLandCode.query(String code) = _QueryMidLandCode;
 }
 
-final class _QueryMidTermLandCode extends Equatable implements MidTermLandCode {
-  const _QueryMidTermLandCode(this.code);
+final class _QueryMidLandCode extends Equatable implements MidLandCode {
+  const _QueryMidLandCode(this.code);
 
   @override
   final String code;
@@ -105,7 +103,7 @@ final class _QueryMidTermLandCode extends Equatable implements MidTermLandCode {
 }
 
 /// Official KMA land forecast region codes (`regId`) for 중기육상예보조회 (`getMidLandFcst`).
-enum MidTermLandRegion implements MidTermLandCode {
+enum MidLandRegion implements MidLandCode {
   /// 서울·인천·경기도 (`11B00000`).
   seoulIncheonGyeonggi('11B00000', '서울·인천·경기도'),
 
@@ -136,7 +134,7 @@ enum MidTermLandRegion implements MidTermLandCode {
   /// 제주도 (`11G00000`).
   jeju('11G00000', '제주도');
 
-  const MidTermLandRegion(this.code, this.label);
+  const MidLandRegion(this.code, this.label);
 
   /// Official KMA land region code (`regId`).
   @override
@@ -145,8 +143,8 @@ enum MidTermLandRegion implements MidTermLandCode {
   /// Korean display name of the land forecast region.
   final String label;
 
-  /// Maps a raw `regId` string to [MidTermLandRegion], or `null` if unrecognized.
-  static MidTermLandRegion? fromCode(String? raw) {
+  /// Maps a raw `regId` string to [MidLandRegion], or `null` if unrecognized.
+  static MidLandRegion? fromCode(String? raw) {
     final normalized = raw?.trim();
     if (normalized == null || normalized.isEmpty) return null;
     for (final value in values) {
@@ -158,20 +156,20 @@ enum MidTermLandRegion implements MidTermLandCode {
 
 /// Type-safe KMA temperature forecast region code union for 중기기온조회 (`getMidTa`).
 ///
-/// Use [MidTermTemperatureRegion] for major cities, or
-/// [MidTermTemperatureCode.query] for any other KMA city `regId`.
-sealed class MidTermTemperatureCode {
+/// Use [MidTemperatureRegion] for major cities, or
+/// [MidTemperatureCode.query] for any other KMA city `regId`.
+sealed class MidTemperatureCode {
   /// Official or raw KMA temperature region code (`regId`).
   String get code;
 
   /// Wraps a raw KMA temperature region code (`regId`) for direct querying.
-  const factory MidTermTemperatureCode.query(String code) =
-      _QueryMidTermTemperatureCode;
+  const factory MidTemperatureCode.query(String code) =
+      _QueryMidTemperatureCode;
 }
 
-final class _QueryMidTermTemperatureCode extends Equatable
-    implements MidTermTemperatureCode {
-  const _QueryMidTermTemperatureCode(this.code);
+final class _QueryMidTemperatureCode extends Equatable
+    implements MidTemperatureCode {
+  const _QueryMidTemperatureCode(this.code);
 
   @override
   final String code;
@@ -186,8 +184,8 @@ final class _QueryMidTermTemperatureCode extends Equatable
 /// Major KMA temperature forecast region codes (`regId`) for 중기기온조회 (`getMidTa`).
 ///
 /// Covers major metropolitan cities and provincial capitals. For smaller cities
-/// not listed here, pass `MidTermTemperatureCode.query('...')`.
-enum MidTermTemperatureRegion implements MidTermTemperatureCode {
+/// not listed here, pass `MidTemperatureCode.query('...')`.
+enum MidTemperatureRegion implements MidTemperatureCode {
   /// 서울 (`11B10101`).
   seoul('11B10101', '서울'),
 
@@ -254,7 +252,7 @@ enum MidTermTemperatureRegion implements MidTermTemperatureCode {
   /// 서귀포 (`11G00401`).
   seogwipo('11G00401', '서귀포');
 
-  const MidTermTemperatureRegion(this.code, this.label);
+  const MidTemperatureRegion(this.code, this.label);
 
   /// Official KMA temperature region code (`regId`).
   @override
@@ -263,8 +261,8 @@ enum MidTermTemperatureRegion implements MidTermTemperatureCode {
   /// Korean display name of the city.
   final String label;
 
-  /// Maps a raw `regId` string to [MidTermTemperatureRegion], or `null` if unrecognized.
-  static MidTermTemperatureRegion? fromCode(String? raw) {
+  /// Maps a raw `regId` string to [MidTemperatureRegion], or `null` if unrecognized.
+  static MidTemperatureRegion? fromCode(String? raw) {
     final normalized = raw?.trim();
     if (normalized == null || normalized.isEmpty) return null;
     for (final value in values) {
@@ -276,18 +274,18 @@ enum MidTermTemperatureRegion implements MidTermTemperatureCode {
 
 /// Type-safe KMA sea forecast region code union for 중기해상예보조회 (`getMidSeaFcst`).
 ///
-/// Use [MidTermSeaRegion] enum values for official sea regions, or
-/// [MidTermSeaCode.query] for a custom raw `regId`.
-sealed class MidTermSeaCode {
+/// Use [MidSeaRegion] enum values for official sea regions, or
+/// [MidSeaCode.query] for a custom raw `regId`.
+sealed class MidSeaCode {
   /// Official or raw KMA sea region code (`regId`).
   String get code;
 
   /// Wraps a raw KMA sea region code (`regId`) for direct querying.
-  const factory MidTermSeaCode.query(String code) = _QueryMidTermSeaCode;
+  const factory MidSeaCode.query(String code) = _QueryMidSeaCode;
 }
 
-final class _QueryMidTermSeaCode extends Equatable implements MidTermSeaCode {
-  const _QueryMidTermSeaCode(this.code);
+final class _QueryMidSeaCode extends Equatable implements MidSeaCode {
+  const _QueryMidSeaCode(this.code);
 
   @override
   final String code;
@@ -300,7 +298,7 @@ final class _QueryMidTermSeaCode extends Equatable implements MidTermSeaCode {
 }
 
 /// Official KMA sea forecast region codes (`regId`) for 중기해상예보조회 (`getMidSeaFcst`).
-enum MidTermSeaRegion implements MidTermSeaCode {
+enum MidSeaRegion implements MidSeaCode {
   /// 서해북부 (`12A10000`).
   westSeaNorth('12A10000', '서해북부'),
 
@@ -328,7 +326,7 @@ enum MidTermSeaRegion implements MidTermSeaCode {
   /// 동해북부 (`12C30000`).
   eastSeaNorth('12C30000', '동해북부');
 
-  const MidTermSeaRegion(this.code, this.label);
+  const MidSeaRegion(this.code, this.label);
 
   /// Official KMA sea region code (`regId`).
   @override
@@ -337,8 +335,8 @@ enum MidTermSeaRegion implements MidTermSeaCode {
   /// Korean display name of the sea forecast region.
   final String label;
 
-  /// Maps a raw `regId` string to [MidTermSeaRegion], or `null` if unrecognized.
-  static MidTermSeaRegion? fromCode(String? raw) {
+  /// Maps a raw `regId` string to [MidSeaRegion], or `null` if unrecognized.
+  static MidSeaRegion? fromCode(String? raw) {
     final normalized = raw?.trim();
     if (normalized == null || normalized.isEmpty) return null;
     for (final value in values) {

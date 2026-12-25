@@ -1,6 +1,6 @@
 # `korea_weather_api` Reference
 
-Use `korea_weather_api` (`^3.0.0`) for Korea Meteorological Administration (KMA)
+Use `korea_weather_api` (`^4.0.0`) for Korea Meteorological Administration (KMA)
 Short-term (`VilageFcstInfoService_2.0`) and Mid-term (`MidFcstInfoService`)
 Open APIs.
 
@@ -19,10 +19,10 @@ Create `KoreaWeatherClient` and access endpoints through `shortTerm` and `midTer
 ### Mid-term (`client.midTerm.*`)
 | Method | KMA Operation | Key Parameter (`sealed class` union) | Return Item |
 | :--- | :--- | :--- | :--- |
-| `findOutlookByStation` | `getMidFcst` (중기전망) | `station` (`MidTermStation` or `MidTermStationCode.query`, default `nationwide`) | `MidOutlookItem` |
-| `findLandByRegion` | `getMidLandFcst` (중기육상) | `region` (`MidTermLandRegion` or `MidTermLandCode.query`) | `MidLandItem` |
-| `findTemperatureByRegion` | `getMidTa` (중기기온) | `region` (`MidTermTemperatureRegion` or `MidTermTemperatureCode.query`) | `MidTemperatureItem` |
-| `findSeaByRegion` | `getMidSeaFcst` (중기해상) | `region` (`MidTermSeaRegion` or `MidTermSeaCode.query`) | `MidSeaItem` |
+| `findOutlookByStation` | `getMidFcst` (중기전망) | `station` (`MidStation` or `MidStationCode.query`, default `nationwide`) | `MidOutlookItem` |
+| `findLandByRegion` | `getMidLandFcst` (중기육상) | `region` (`MidLandRegion` or `MidLandCode.query`) | `MidLandItem` |
+| `findTemperatureByRegion` | `getMidTa` (중기기온) | `region` (`MidTemperatureRegion` or `MidTemperatureCode.query`) | `MidTemperatureItem` |
+| `findSeaByRegion` | `getMidSeaFcst` (중기해상) | `region` (`MidSeaRegion` or `MidSeaCode.query`) | `MidSeaItem` |
 
 ## 2. Base Time Control (`dateTime` / `WeatherBaseTime`)
 
@@ -45,16 +45,16 @@ final forecast = await client.shortTerm
 
 // Typed enums for mid-term forecasts and version lookup
 final outlook = await client.midTerm
-    .findOutlookByStation(station: MidTermStation.nationwide)
+    .findOutlookByStation(station: MidStation.nationwide)
     .runOrThrow();
 final land = await client.midTerm
-    .findLandByRegion(region: MidTermLandRegion.seoulIncheonGyeonggi)
+    .findLandByRegion(region: MidLandRegion.seoulIncheonGyeonggi)
     .runOrThrow();
 final temp = await client.midTerm
-    .findTemperatureByRegion(region: MidTermTemperatureRegion.seoul)
+    .findTemperatureByRegion(region: MidTemperatureRegion.seoul)
     .runOrThrow();
 final sea = await client.midTerm
-    .findSeaByRegion(region: MidTermSeaRegion.westSeaCentral)
+    .findSeaByRegion(region: MidSeaRegion.westSeaCentral)
     .runOrThrow();
 final version = await client.shortTerm
     .findVersionByFileType(fileType: ForecastFileType.shrt)

@@ -18,7 +18,7 @@
 
 ```yaml
 dependencies:
-  airkorea_api: ^2.0.0
+  airkorea_api: ^3.0.0
 ```
 
 ## AI 에이전트 스킬 설치 (권장)

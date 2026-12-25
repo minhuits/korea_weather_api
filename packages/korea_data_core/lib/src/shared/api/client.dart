@@ -8,21 +8,8 @@ final class DataPortalRawResponse extends Equatable {
   const DataPortalRawResponse({
     required this.statusCode,
     required this.body,
-    required this.headers,
+    this.headers = const {},
   });
-
-  /// Convenience factory with default empty [headers].
-  factory DataPortalRawResponse.make({
-    required int statusCode,
-    required String body,
-    Map<String, String> headers = const {},
-  }) {
-    return DataPortalRawResponse(
-      statusCode: statusCode,
-      body: body,
-      headers: headers,
-    );
-  }
 
   /// HTTP status code (e.g. `200`, `404`, `500`).
   final int statusCode;

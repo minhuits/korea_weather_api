@@ -10,7 +10,7 @@ import 'package:korea_data_core/korea_data_core.dart'
         PaginationQuery,
         ServiceKey;
 import 'package:korea_weather_api/src/index.dart'
-    show KmaBaseRequest, MidTermSchedule, WeatherBaseTime;
+    show KmaBaseRequest, MidSchedule, WeatherBaseTime;
 
 part 'request.superclass.dart';
 
@@ -63,8 +63,8 @@ extension MidRegionRequestQuery on MidRegionRequest {
 }
 
 /// Builds `luthor`-validated `superclass` request DTOs for KMA `MidFcstInfoService`.
-final class MidTermQuery {
-  MidTermQuery({required String serviceKey})
+final class MidQuery {
+  MidQuery({required String serviceKey})
     : _serviceKey = ServiceKey.normalize(serviceKey);
 
   static final _codeValidator = l
@@ -91,7 +91,7 @@ final class MidTermQuery {
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: MidTermSchedule.find(baseTime ?? WeatherBaseTime.auto()),
+      baseDateTime: MidSchedule.find(baseTime ?? WeatherBaseTime.auto()),
       stnId: normalizedStationId,
     );
   }
@@ -110,7 +110,7 @@ final class MidTermQuery {
       pageNo: pageNo,
       numOfRows: numOfRows,
       dataType: dataType,
-      baseDateTime: MidTermSchedule.find(baseTime ?? WeatherBaseTime.auto()),
+      baseDateTime: MidSchedule.find(baseTime ?? WeatherBaseTime.auto()),
       regId: normalizedRegionId,
     );
   }

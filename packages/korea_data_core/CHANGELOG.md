@@ -1,3 +1,7 @@
+## 2.0.0
+
+* **BREAKING**: Removed `DataPortalRawResponse.make` factory and unified `headers = const {}` default into the `const DataPortalRawResponse(...)` default constructor.
+
 ## 1.1.0
 
 * **FEAT**: Added `DataPortalTaskExecution.runOrThrow()` extension on `DataPortalTask<R>` / `DataPortalResponseTask<T>` for imperative `async`/`await` + `try/catch` callers.

@@ -50,14 +50,14 @@ Future<void> main() async {
         .runOrThrow();
     stdout.writeln('Version: ${version.items.firstOrNull?.version}');
 
-    // 3) 중기예보: MidTermStation / MidTermLandRegion / MidTermTemperatureRegion
+    // 3) 중기예보: MidStation / MidLandRegion / MidTemperatureRegion
     final outlook = await client.midTerm
-        .findOutlookByStation(station: MidTermStation.nationwide)
+        .findOutlookByStation(station: MidStation.nationwide)
         .runOrThrow();
     stdout.writeln('\n[중기전망]\n${outlook.items.firstOrNull?.summary}');
 
     final land = await client.midTerm
-        .findLandByRegion(region: MidTermLandRegion.seoulIncheonGyeonggi)
+        .findLandByRegion(region: MidLandRegion.seoulIncheonGyeonggi)
         .runOrThrow();
     final firstLandDay = land.items.firstOrNull?.toDailyForecasts().firstOrNull;
     stdout.writeln(
@@ -66,7 +66,7 @@ Future<void> main() async {
     );
 
     final temp = await client.midTerm
-        .findTemperatureByRegion(region: MidTermTemperatureRegion.seoul)
+        .findTemperatureByRegion(region: MidTemperatureRegion.seoul)
         .runOrThrow();
     final firstTempDay = temp.items.firstOrNull?.toDailyForecasts().firstOrNull;
     stdout.writeln(

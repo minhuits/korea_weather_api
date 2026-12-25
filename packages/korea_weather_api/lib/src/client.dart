@@ -6,7 +6,7 @@ import 'package:korea_data_core/korea_data_core.dart'
         DataType,
         DioDataPortalClient;
 import 'package:korea_weather_api/src/index.dart'
-    show MidTermForecastService, ShortTermForecastService;
+    show MidForecastService, ShortTermForecastService;
 
 /// Top-level facade client for Korea Meteorological Administration (KMA) Open APIs.
 ///
@@ -32,7 +32,7 @@ final class KoreaWeatherClient {
         defaultDataType: dataType,
         timeout: timeout,
       ),
-      midTerm: MidTermForecastService(
+      midTerm: MidForecastService(
         serviceKey: serviceKey,
         client: resolvedClient,
         defaultDataType: dataType,
@@ -56,7 +56,7 @@ final class KoreaWeatherClient {
   final ShortTermForecastService shortTerm;
 
   /// 중기예보 조회서비스 (`MidFcstInfoService`) service namespace.
-  final MidTermForecastService midTerm;
+  final MidForecastService midTerm;
 
   /// Releases the underlying client if owned by this instance.
   void close() {

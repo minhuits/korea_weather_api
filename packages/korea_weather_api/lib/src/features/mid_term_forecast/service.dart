@@ -3,35 +3,35 @@ import 'package:korea_data_core/korea_data_core.dart'
 import 'package:korea_weather_api/src/index.dart'
     show
         KmaApiConfig,
+        MidLandCode,
         MidLandItem,
         MidOutlookItem,
         MidOutlookRequestQuery,
+        MidQuery,
         MidRegionRequestQuery,
+        MidSeaCode,
         MidSeaItem,
+        MidStation,
+        MidStationCode,
+        MidTemperatureCode,
         MidTemperatureItem,
-        MidTermLandCode,
-        MidTermQuery,
-        MidTermSeaCode,
-        MidTermStation,
-        MidTermStationCode,
-        MidTermTemperatureCode,
         WeatherBaseTime,
         WeatherBaseTimeResolution;
 
 /// Thin endpoint facade for KMA 중기예보 조회서비스 (`MidFcstInfoService`).
 ///
-/// Delegates request validation/assembly to [MidTermQuery] and
+/// Delegates request validation/assembly to [MidQuery] and
 /// HTTP dispatch/parsing/error boundaries to [DataPortalGateway].
-final class MidTermForecastService {
-  MidTermForecastService({
+final class MidForecastService {
+  MidForecastService({
     required String serviceKey,
     required DataPortalClient client,
     this.defaultDataType = DataType.json,
     Duration? timeout,
-  }) : _query = MidTermQuery(serviceKey: serviceKey),
+  }) : _query = MidQuery(serviceKey: serviceKey),
        _gateway = DataPortalGateway(client: client, timeout: timeout);
 
-  final MidTermQuery _query;
+  final MidQuery _query;
   final DataPortalGateway _gateway;
 
   /// Default response format (`JSON` or `XML`).
@@ -39,10 +39,10 @@ final class MidTermForecastService {
 
   /// Finds 중기전망조회 (`getMidFcst`) by [station].
   ///
-  /// Accepts [MidTermStation] enum values or [MidTermStationCode.query].
-  /// Defaults to [MidTermStation.nationwide] (`'108'`).
+  /// Accepts [MidStation] enum values or [MidStationCode.query].
+  /// Defaults to [MidStation.nationwide] (`'108'`).
   DataPortalResponseTask<MidOutlookItem> findOutlookByStation({
-    MidTermStationCode station = MidTermStation.nationwide,
+    MidStationCode station = MidStation.nationwide,
     DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -68,9 +68,9 @@ final class MidTermForecastService {
 
   /// Finds 중기육상예보조회 (`getMidLandFcst`) by [region].
   ///
-  /// Accepts `MidTermLandRegion` enum values or [MidTermLandCode.query].
+  /// Accepts `MidLandRegion` enum values or [MidLandCode.query].
   DataPortalResponseTask<MidLandItem> findLandByRegion({
-    required MidTermLandCode region,
+    required MidLandCode region,
     DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -96,10 +96,10 @@ final class MidTermForecastService {
 
   /// Finds 중기기온조회 (`getMidTa`) by [region].
   ///
-  /// Accepts `MidTermTemperatureRegion` enum values or
-  /// [MidTermTemperatureCode.query].
+  /// Accepts `MidTemperatureRegion` enum values or
+  /// [MidTemperatureCode.query].
   DataPortalResponseTask<MidTemperatureItem> findTemperatureByRegion({
-    required MidTermTemperatureCode region,
+    required MidTemperatureCode region,
     DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,
@@ -125,9 +125,9 @@ final class MidTermForecastService {
 
   /// Finds 중기해상예보조회 (`getMidSeaFcst`) by [region].
   ///
-  /// Accepts `MidTermSeaRegion` enum values or [MidTermSeaCode.query].
+  /// Accepts `MidSeaRegion` enum values or [MidSeaCode.query].
   DataPortalResponseTask<MidSeaItem> findSeaByRegion({
-    required MidTermSeaCode region,
+    required MidSeaCode region,
     DateTime? dateTime,
     WeatherBaseTime? baseTime,
     int pageNo = 1,

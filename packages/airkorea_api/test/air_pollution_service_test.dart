@@ -28,7 +28,7 @@ void main() {
       'findByStation parses direct JSON List items and handles "-" missing values',
       () async {
         final fakeClient = _FakeClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
             {
@@ -99,7 +99,7 @@ void main() {
 
     test('findBySido parses XML response via xml2json Parker', () async {
       final fakeClient = _FakeClient(
-        (_) async => DataPortalRawResponse.make(
+        (_) async => const DataPortalRawResponse(
           statusCode: 200,
           body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -161,7 +161,7 @@ void main() {
       'findAllForecasts formats yyyy-MM-dd searchDate and parses regionalGrades',
       () async {
         final fakeClient = _FakeClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
             {
@@ -222,7 +222,7 @@ void main() {
         final client = AirKoreaClient(
           serviceKey: 'test-key',
           client: _FakeClient(
-            (_) async => DataPortalRawResponse.make(statusCode: 200, body: ''),
+            (_) async => const DataPortalRawResponse(statusCode: 200, body: ''),
           ),
         );
 
@@ -248,7 +248,7 @@ void main() {
       'findBySido supports both AirSido enum and AirSidoCode.query union',
       () async {
         final fakeClient = _FakeClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
             {

@@ -7,7 +7,7 @@ import 'package:korea_weather_api/src/index.dart'
 /// - `00:00 ~ 05:59` -> previous day `18:00` (`YYYYMMDD1800`)
 /// - `06:00 ~ 17:59` -> same day `06:00` (`YYYYMMDD0600`)
 /// - `18:00 ~ 23:59` -> same day `18:00` (`YYYYMMDD1800`)
-abstract final class MidTermSchedule {
+abstract final class MidSchedule {
   static const int _morningReleaseHour = 6;
   static const int _eveningReleaseHour = 18;
 

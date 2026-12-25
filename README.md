@@ -6,9 +6,9 @@ Dart Pub Workspace monorepo for Korean Public Data Portal (`apis.data.go.kr`) Pu
 
 | Package | Version | Description | Status |
 | :--- | :--- | :--- | :--- |
-| [`korea_data_core`](packages/korea_data_core) | `1.1.0` | Shared HTTP abstraction, `serviceKey` normalization, JSON/XML (`xml2json`) parsing, `error_guard` + `fpdart` error handling, compact datetime formatting, and KMA grid conversion. | Phase 1 Complete |
-| [`korea_weather_api`](packages/korea_weather_api) | `3.0.0` | Korea Meteorological Administration (KMA) Forecast Open APIs — Short-term (`VilageFcstInfoService_2.0`) & Mid-term (`MidFcstInfoService`). | Phase 1–2 Complete |
-| [`airkorea_api`](packages/airkorea_api) | `2.0.0` | Korea Environment Corporation AirKorea Open APIs (`ArpltnInforInqireSvc`, `MsrstnInfoInqireSvc`). | Phase 3 Complete |
+| [`korea_data_core`](packages/korea_data_core) | `2.0.0` | Shared HTTP abstraction, `serviceKey` normalization, JSON/XML (`xml2json`) parsing, `error_guard` + `fpdart` error handling, compact datetime formatting, and KMA grid conversion. | Phase 1 Complete |
+| [`korea_weather_api`](packages/korea_weather_api) | `4.0.0` | Korea Meteorological Administration (KMA) Forecast Open APIs — Short-term (`VilageFcstInfoService_2.0`) & Mid-term (`MidFcstInfoService`). | Phase 1–2 Complete |
+| [`airkorea_api`](packages/airkorea_api) | `3.0.0` | Korea Environment Corporation AirKorea Open APIs (`ArpltnInforInqireSvc`, `MsrstnInfoInqireSvc`). | Phase 3 Complete |
 
 ## Agent Skill (Recommended)
 

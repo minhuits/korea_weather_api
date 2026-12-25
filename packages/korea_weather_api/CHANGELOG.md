@@ -1,3 +1,9 @@
+## 4.0.0
+
+* **BREAKING**: Unified mid-term symbols under `Mid*` (`MidForecastService`, `MidSchedule`, `MidStationCode` / `MidStation`, `MidLandCode` / `MidLandRegion`, `MidTemperatureCode` / `MidTemperatureRegion`, `MidSeaCode` / `MidSeaRegion`).
+* **BREAKING**: Upgraded `korea_data_core` dependency to `^2.0.0` (removed `DataPortalRawResponse.make` in favor of `const DataPortalRawResponse`).
+* **REFACTOR**: Renamed internal `mid_term_region.dart` to `mid_code.dart`.
+
 ## 3.0.0
 
 * **BREAKING / FEAT**: Replaced raw `String` `stationId` / `regionId` parameters in `MidTermForecastService` with compile-time safe `sealed class` + `enum implements` unions (`MidTermStationCode` / `MidTermStation`, `MidTermLandCode` / `MidTermLandRegion`, `MidTermTemperatureCode` / `MidTermTemperatureRegion`, `MidTermSeaCode` / `MidTermSeaRegion`). Pass enum values directly or wrap custom codes with `.query('...')`.

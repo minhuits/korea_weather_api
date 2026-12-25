@@ -1,3 +1,8 @@
+## 3.0.0
+
+* **BREAKING**: Upgraded `korea_data_core` dependency to `^2.0.0` (re-exported `DataPortalRawResponse` now uses `const DataPortalRawResponse(...)` without `.make`).
+* **REFACTOR**: Renamed internal `air_grade.dart` to `air_types.dart`.
+
 ## 2.0.0
 
 * **BREAKING / FEAT**: Replaced raw `String sidoName` parameter in `AirPollutionService.findBySido` with compile-time safe `sealed class` + `enum implements` union (`AirSidoCode` / `AirSido`). Pass `AirSido.seoul` directly or wrap custom names with `AirSidoCode.query('...')`.

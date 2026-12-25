@@ -23,9 +23,9 @@ corresponding reference files:
 
 | Use Case | Package | Reference |
 | :--- | :--- | :--- |
-| Shared core (HTTP, XML/JSON, errors, grid, datetime) | `korea_data_core: ^1.1.0` | [Core Guide](./references/korea_data_core.md) |
-| KMA Short-term & Mid-term Weather Forecasts | `korea_weather_api: ^3.0.0` | [Weather Guide](./references/korea_weather_api.md) |
-| AirKorea Air Quality & Monitoring Stations | `airkorea_api: ^2.0.0` | [AirKorea Guide](./references/airkorea_api.md) |
+| Shared core (HTTP, XML/JSON, errors, grid, datetime) | `korea_data_core: ^2.0.0` | [Core Guide](./references/korea_data_core.md) |
+| KMA Short-term & Mid-term Weather Forecasts | `korea_weather_api: ^4.0.0` | [Weather Guide](./references/korea_weather_api.md) |
+| AirKorea Air Quality & Monitoring Stations | `airkorea_api: ^3.0.0` | [AirKorea Guide](./references/airkorea_api.md) |
 | Environment Key Management (`flutter_dotenv`) & `Dio` Caching | All packages | [Env & Caching Guide](./references/env_guide.md) |
 
 `korea_weather_api` and `airkorea_api` re-export the core types

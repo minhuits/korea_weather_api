@@ -26,7 +26,7 @@ void main() {
   group('StationService', () {
     test('findAllNearby parses nearby station list in JSON', () async {
       final fakeClient = _FakeClient(
-        (_) async => DataPortalRawResponse.make(
+        (_) async => const DataPortalRawResponse(
           statusCode: 200,
           body: '''
           {
@@ -76,7 +76,7 @@ void main() {
       'findAll omits null optional filters and parses StationItem',
       () async {
         final fakeClient = _FakeClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
           {
@@ -134,7 +134,7 @@ void main() {
       'findTmCoordinateByUmd parses XML response via xml2json Parker',
       () async {
         final fakeClient = _FakeClient(
-          (_) async => DataPortalRawResponse.make(
+          (_) async => const DataPortalRawResponse(
             statusCode: 200,
             body: '''
           <?xml version="1.0" encoding="UTF-8"?>
@@ -195,7 +195,7 @@ void main() {
         final client = AirKoreaClient(
           serviceKey: 'test-key',
           client: _FakeClient(
-            (_) async => DataPortalRawResponse.make(statusCode: 200, body: ''),
+            (_) async => const DataPortalRawResponse(statusCode: 200, body: ''),
           ),
         );
 

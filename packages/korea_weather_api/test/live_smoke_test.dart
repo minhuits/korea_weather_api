@@ -33,7 +33,7 @@ void main() {
       addTearDown(client.close);
 
       final response = await client.midTerm
-          .findOutlookByStation(station: MidTermStation.nationwide)
+          .findOutlookByStation(station: MidStation.nationwide)
           .runOrThrow();
 
       expect(response.header.resultCode, '00');

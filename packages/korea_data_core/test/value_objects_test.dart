@@ -83,17 +83,17 @@ void main() {
     });
 
     test('DataPortalRawResponse compares headers map deeply', () {
-      final a = DataPortalRawResponse.make(
+      final a = const DataPortalRawResponse(
         statusCode: 200,
         body: '{}',
         headers: {'content-type': 'application/json'},
       );
-      final b = DataPortalRawResponse.make(
+      final b = const DataPortalRawResponse(
         statusCode: 200,
         body: '{}',
         headers: {'content-type': 'application/json'},
       );
-      final c = DataPortalRawResponse.make(
+      final c = const DataPortalRawResponse(
         statusCode: 200,
         body: '{}',
         headers: {'content-type': 'application/xml'},

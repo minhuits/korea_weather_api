@@ -31,7 +31,7 @@ void main() {
       'builds HTTPS URI, forwards timeout, and parses JSON response',
       () async {
         final client = _StubHttpClient(
-          (_, _) async => DataPortalRawResponse.make(
+          (_, _) async => const DataPortalRawResponse(
             statusCode: 200,
             body:
                 '{"response":{"header":{"resultCode":"00","resultMsg":"NORMAL_SERVICE"},'
@@ -72,7 +72,7 @@ void main() {
     test('maps non-2xx HTTP response to DataPortalErrorType.http', () async {
       final client = _StubHttpClient(
         (_, _) async =>
-            DataPortalRawResponse.make(statusCode: 503, body: 'Unavailable'),
+            const DataPortalRawResponse(statusCode: 503, body: 'Unavailable'),
       );
       final gateway = DataPortalGateway(client: client);
 
@@ -97,7 +97,7 @@ void main() {
         var called = false;
         final client = _StubHttpClient((_, _) async {
           called = true;
-          return DataPortalRawResponse.make(statusCode: 200, body: '');
+          return const DataPortalRawResponse(statusCode: 200, body: '');
         });
         final gateway = DataPortalGateway(client: client);
 
@@ -143,7 +143,7 @@ void main() {
 
     test('never swallows Dart Error thrown in buildQuery', () async {
       final client = _StubHttpClient(
-        (_, _) async => DataPortalRawResponse.make(statusCode: 200, body: ''),
+        (_, _) async => const DataPortalRawResponse(statusCode: 200, body: ''),
       );
       final gateway = DataPortalGateway(client: client);
 
@@ -162,7 +162,7 @@ void main() {
 
     test('runOrThrow returns response on Right', () async {
       final client = _StubHttpClient(
-        (_, _) async => DataPortalRawResponse.make(
+        (_, _) async => const DataPortalRawResponse(
           statusCode: 200,
           body:
               '{"response":{"header":{"resultCode":"00","resultMsg":"NORMAL_SERVICE"},'
@@ -187,7 +187,7 @@ void main() {
     test('runOrThrow throws DataPortalException on Left', () async {
       final client = _StubHttpClient(
         (_, _) async =>
-            DataPortalRawResponse.make(statusCode: 500, body: 'Server Error'),
+            const DataPortalRawResponse(statusCode: 500, body: 'Server Error'),
       );
       final gateway = DataPortalGateway(client: client);
 
