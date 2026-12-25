@@ -54,7 +54,9 @@ Future<void> main() async {
         )
         .runOrThrow();
     final today = forecast.items.firstOrNull;
-    stdout.writeln('서울 PM10 예보: ${today?.regionalGrades['서울']}');
+    stdout.writeln(
+      '서울 PM10 예보: ${today?.regionalGrades[AirSido.seoul.queryValue]}',
+    );
   } on DataPortalException catch (e) {
     stderr.writeln('API failed (${e.type.name}): ${e.message}');
   } finally {
